@@ -25,6 +25,8 @@ Open `index.html` in any modern browser. Everything is in that one file; it only
 - **Planned colours / Current colours**: flip the walls between today's paint (red dining room, purple bedroom 1) and the planned colours
 - **Render photos**: save rendered views of the rooms
 
+**Plan view on a phone:** pinch to zoom, drag with one finger to move around.
+
 **Moving furniture (living and dining rooms)**
 - Drag pieces in plan view, or select one and use **Move with keys (G)**
 - The selected-item panel has rotate, duplicate, delete, colour and exact-position controls

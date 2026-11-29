@@ -2808,6 +2808,7 @@ function setView(v){
   ceilGroup.visible=(v==='walk');$('pad').classList.toggle('hidden',v!=='walk');grid.visible=(v==='plan');marker.visible=(v==='plan');
   lamp.castShadow=true;
   $('vWalk').classList.toggle('on',v==='walk');$('vPlan').classList.toggle('on',v==='plan');
+  var mh=$('mhint');if(mh)mh.textContent=v==='plan'?'Pinch to zoom · drag to move around':'Swipe to look · double-tap to move forward';
   resize();updateHud();
 }
 $('vWalk').onclick=function(){setView('walk');};
@@ -2889,6 +2890,20 @@ function floorPoint(e){
 }
 var drag=null;
 var cv=renderer.domElement;
+/* two-finger pinch on phones/tablets: zoom the plan view around the fingers, and pan with the midpoint */
+var touches={},pinching=false,pinch0=null;
+function tList(){return Object.keys(touches).map(function(k){return touches[k];});}
+cv.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;touches[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(tList().length===2){pinching=true;var t=tList();pinch0={d:Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y),mx:(t[0].x+t[1].x)/2,my:(t[0].y+t[1].y)/2};if(drag){drag.item=null;}}},true);
+cv.addEventListener('pointermove',function(e){if(e.pointerType!=='touch'||!touches[e.pointerId])return;touches[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(!pinching||tList().length<2)return;var t=tList(),d=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y),mx=(t[0].x+t[1].x)/2,my=(t[0].y+t[1].y)/2;
+  if(view==='plan'&&pinch0&&pinch0.d>0){var r=cv.getBoundingClientRect(),w=(camPlan.right-camPlan.left),h=(camPlan.top-camPlan.bottom);
+    var z0=camPlan.zoom,z1=clamp(z0*d/pinch0.d,0.6,8),ux=((mx-r.left)/r.width-0.5),uy=((my-r.top)/r.height-0.5);
+    camPlan.position.x+=ux*w*(1/z0-1/z1);camPlan.position.z+=uy*h*(1/z0-1/z1);camPlan.zoom=z1;
+    var k=w/z1/(r.width||1);camPlan.position.x-=(mx-pinch0.mx)*k;camPlan.position.z-=(my-pinch0.my)*k;camPlan.updateProjectionMatrix();}
+  pinch0={d:d,mx:mx,my:my};},true);
+function tEnd(e){if(e.pointerType!=='touch')return;delete touches[e.pointerId];if(tList().length<2){if(pinching){pinching=false;pinch0=null;if(drag)drag=null;}}}
+cv.addEventListener('pointerup',tEnd,true);cv.addEventListener('pointercancel',tEnd,true);
 cv.addEventListener('pointerdown',function(e){
   cv.focus();
   /* on phones and tablets furniture can't be grabbed: touch is only for looking around (walk) or panning (plan) */
@@ -2902,7 +2917,7 @@ cv.addEventListener('pointerdown',function(e){
   try{cv.setPointerCapture(e.pointerId);}catch(err){}
 });
 cv.addEventListener('pointermove',function(e){
-  if(!drag)return;
+  if(!drag||pinching)return;
   if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>4)drag.moved=true;
   if(drag.item){
     var it=getSel(),p=floorPoint(e);
@@ -2951,7 +2966,7 @@ cv.addEventListener('wheel',function(e){
     /* zoom toward the cursor so the spot under it stays put */
     var r=cv.getBoundingClientRect(),w=(camPlan.right-camPlan.left),h=(camPlan.top-camPlan.bottom);
     var ux=((e.clientX-r.left)/r.width-0.5),uy=((e.clientY-r.top)/r.height-0.5);
-    var z0=camPlan.zoom,z1=clamp(z0*(e.deltaY<0?1.1:0.9),0.6,6);
+    var z0=camPlan.zoom,z1=clamp(z0*(e.deltaY<0?1.1:0.9),0.6,8);
     camPlan.position.x+=ux*w*(1/z0-1/z1);camPlan.position.z+=uy*h*(1/z0-1/z1);
     camPlan.zoom=z1;camPlan.updateProjectionMatrix();
   }
