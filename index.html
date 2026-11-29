@@ -434,7 +434,7 @@ function makeWall(len,holes,thick,mat){
   var geo=new THREE.ExtrudeGeometry(s,{depth:thick||6,bevelEnabled:false,curveSegments:24});
   var m=new THREE.Mesh(geo,mat||wallMat);m.receiveShadow=true;m.castShadow=true;return m;
 }
-var WINDOWS=[{x:16,y:32,w:40,h:50,cols:2,rows:5},{x:74,y:32,w:40,h:50,cols:2,rows:5}];
+var WINDOWS=[{x:18,y:24,w:36,h:56,cols:2,rows:5},{x:82,y:24,w:36,h:56,cols:2,rows:5}];   /* real sizes: 36 in wide, sill 24 in, top 80 in; walls 18 / 28 / 10 in */
 var ARCH_W={x:31,y:0,w:74,h:84,r:22,custom:'archnotch'};      /* local x = z along west wall */
 var ARCH_E={x:1,y:0,w:39,h:82,r:19};      /* local x = 180 - z along east wall (z 118..166) */
 
@@ -522,15 +522,16 @@ function curtain(cx,w,top,bot){
   var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xefe6d6,roughness:1,side:THREE.DoubleSide}));
   m.position.set(cx,bot+h/2,3.8);m.castShadow=true;m.receiveShadow=true;room.add(m);return m;
 }
-(function(){var c1=curtain(8,14,89,3);curtain(65,14,89,3);var c3=curtain(122,14,89,3);
-  /* outer panels draw across their windows (16-56 and 74-114); the middle panel stays on the mullion */
-  regCurt(c1,'x','x',8,1,57.5);regCurt(c3,'x','x',122,72.5,129);})();
+(function(){/* three 54 in panels hung just under the cove: the ends draw across their windows, the middle one stays on the 28 in wall */
+  var c1=curtain(16,12,88,0.6);curtain(68,14,88,0.6);var c3=curtain(122,12,88,0.6);
+  regCurt(c1,'x','x',16,10,57);regCurt(c3,'x','x',122,79,128);})();
 
 
 (function(){
-  var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,122,10),new THREE.MeshStandardMaterial({color:0x1a1512}));
-  rod.rotation.z=Math.PI/2;rod.position.set(65,90,4.2);room.add(rod);
-  [4,126].forEach(function(fx){var fin=new THREE.Mesh(new THREE.SphereGeometry(1.7,12,10),new THREE.MeshStandardMaterial({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,90,4.2);room.add(fin);});
+  var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,118,10),new THREE.MeshStandardMaterial({color:0x1a1512}));
+  rod.rotation.z=Math.PI/2;rod.position.set(69,89.5,4.2);room.add(rod);
+  /* one 118 in rod: 8 in past the left window, a small end cap 2 in from the right-hand corner */
+  [[10,1.7],[128,0.9]].forEach(function(fa){var fx=fa[0];var fin=new THREE.Mesh(new THREE.SphereGeometry(fa[1],12,10),new THREE.MeshStandardMaterial({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,89.5,4.2);room.add(fin);});
 })();
 
 /* beyond the arches */
