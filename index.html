@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#mhint{display:none}
 @media (hover:none) and (pointer:coarse){#hud,#btnCat,#catalog{display:none!important}#mhint{display:block;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:none;white-space:nowrap}}
+body.touchdev #hud,body.touchdev #btnCat,body.touchdev #catalog{display:none!important}body.touchdev #mhint{display:block;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:none;white-space:nowrap}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -175,6 +176,9 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){try{var ua=navigator.userAgent||'',mob=/Mobi|Android|iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),m=window.matchMedia&&window.matchMedia('(hover:none) and (pointer:coarse)').matches;if(mob||m)document.body.classList.add('touchdev');}catch(e){}})();
+</script>
 <script>
 (function(){
 "use strict";
