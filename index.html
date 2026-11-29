@@ -2715,6 +2715,11 @@ function load(){
       if(!mgdk){var dk2=null;arr.forEach(function(a){if(a.type==='desk'&&a.x<0&&!dk2)dk2=a;});
         if(dk2)arr.forEach(function(a){if(a.type==='mcmchair'&&a.name==='Desk chair'&&Math.hypot(a.x-dk2.x,a.z-dk2.z)<40){var ang=dk2.rot||0,fx=Math.sin(ang),fz=Math.cos(ang),off=dk2.d/2-8;a.x=dk2.x+fx*off;a.z=dk2.z+fz*off;a.rot=ang+Math.PI;}});
         try{localStorage.setItem('rp_mig_deskchair_in','1');localStorage.setItem('roomplanner.v29',JSON.stringify(arr));}catch(e){}}
+      /* living-room desk went missing: put it (and its chair) back (once) */
+      var mgdb=false;try{mgdb=localStorage.getItem('rp_mig_desk_back')==='1';}catch(e){}
+      if(!mgdb){if(!arr.some(function(a){return a.type==='desk'&&a.x<0;})){PRESET.forEach(function(p){if(p.type==='desk'&&p.x<0)arr.push(Object.assign({},p));});}
+        if(!arr.some(function(a){return a.name==='Desk chair';})){PRESET.forEach(function(p){if(p.name==='Desk chair')arr.push(Object.assign({},p));});}
+        try{localStorage.setItem('rp_mig_desk_back','1');localStorage.setItem('roomplanner.v29',JSON.stringify(arr));}catch(e){}}
       /* arc lamp replaced by a paper sculpture lamp on the other side of the couch */
       arr=arr.filter(function(a){return a.type!=='arclamp';});
       arr.forEach(addItem);
@@ -2726,6 +2731,8 @@ function load(){
   return false;
 }
 function loadPreset(){PRESET.forEach(function(p){addItem(Object.assign({},p));});}
+function markMigrated(){/* a fresh layout from the preset is already up to date: mark every one-time layout fix as done */try{localStorage.setItem('rp_mig_barcart','1');localStorage.setItem('rp_mig_barcart_round','1');localStorage.setItem('rp_mig_chairs4','1');localStorage.setItem('rp_mig_chairs_even','1');localStorage.setItem('rp_mig_chest','1');localStorage.setItem('rp_mig_chest_living','1');localStorage.setItem('rp_mig_chest_pull','1');localStorage.setItem('rp_mig_daybed','1');localStorage.setItem('rp_mig_daybed2','1');localStorage.setItem('rp_mig_desk56','1');localStorage.setItem('rp_mig_desk_back','1');localStorage.setItem('rp_mig_deskchair_in','1');localStorage.setItem('rp_mig_deskhutch2','1');localStorage.setItem('rp_mig_dining_arch','1');localStorage.setItem('rp_mig_dining_centre','1');localStorage.setItem('rp_mig_dining_plants','1');localStorage.setItem('rp_mig_dining_rug','1');localStorage.setItem('rp_mig_dining_rug_rust','1');localStorage.setItem('rp_mig_leaf_table','1');localStorage.setItem('rp_mig_leathersofa','1');localStorage.setItem('rp_mig_living_rug_undo','1');localStorage.setItem('rp_mig_living_style','1');localStorage.setItem('rp_mig_narrowbook_art','1');localStorage.setItem('rp_mig_oval_table','1');localStorage.setItem('rp_mig_pouf_only','1');localStorage.setItem('rp_mig_rug_jute','1');localStorage.setItem('rp_mig_rug_pattern','1');localStorage.setItem('rp_mig_swivel_table','1');localStorage.setItem('rp_mig_table_centre','1');localStorage.setItem('rp_mig_table_win','1');}catch(e){}}
+
 
 /* ---------- properties panel ---------- */
 var F={name:$('pName'),w:$('pW'),d:$('pD'),h:$('pH'),x:$('pX'),z:$('pZ'),rot:$('pRot'),color:$('pColor')};
@@ -2791,7 +2798,7 @@ function toggleGrab(){
   });
 })();
 $('btnCat').onclick=function(){$('catalog').classList.toggle('hidden');};
-$('btnReset').onclick=function(){items.slice().forEach(function(i){removeItem(i.id);});loadPreset();save();toast('Restored your current layout');};
+$('btnReset').onclick=function(){items.slice().forEach(function(i){removeItem(i.id);});loadPreset();markMigrated();save();toast('Restored your current layout');};
 $('btnClear').onclick=function(){items.slice().forEach(function(i){removeItem(i.id);});save();toast('Room cleared');};
 
 /* ---------- photos modal ---------- */
@@ -3061,6 +3068,9 @@ function step(dt){
 function startOver(){setView('walk');px=-75;pz=104;yaw=-0.5;pitch=-0.05;
   if(curtClosed)toggleCurtains();if(night)setNight(false);if(nowCols)setNowColours(false);
   var lt=leafTable();if(lt&&lt.leafIn)toggleLeaf(lt);
+  /* put back any furniture from the standard layout that has gone missing (moved pieces stay where you put them) */
+  var need={},have={};PRESET.forEach(function(p){var k=p.type+'|'+p.name;need[k]=(need[k]||0)+1;});items.forEach(function(a){var k=a.type+'|'+a.name;have[k]=(have[k]||0)+1;});
+  var added=0;PRESET.forEach(function(p){var k=p.type+'|'+p.name;if((have[k]||0)<need[k]){addItem(Object.assign({},p));have[k]=(have[k]||0)+1;added++;}});if(added)save();
   DOORS.forEach(function(d){var o=d.o;var want=o.open?d.a1:d.a0;d.target=want;});
   if(typeof select==='function')select(null);toast('Back at the front door');}
 (function(){var bs=document.getElementById('btnStart');if(bs)bs.addEventListener('click',function(e){e.preventDefault();startOver();bs.blur();});})();
@@ -3198,7 +3208,7 @@ function syncChairs(){
 }
 
 /* ---------- start ---------- */
-if(!load())loadPreset();
+if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
 requestAnimationFrame(frame);
 })();
