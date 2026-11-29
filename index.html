@@ -1149,11 +1149,21 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     B(room,0.7,ch-2*t-0.6,w-2*t-0.6,oak2,nx-d/2+1.2,lg+t+0.3,nz,{roughness:0.55});
     B(room,0.9,1.1,4.6,'#5f4e3d',nx-d/2+0.4,lg+ch/2-0.3,nz,{roughness:0.5});
     h=h-0.0;
-    var sh=new THREE.Mesh(new THREE.CylinderGeometry(3.6,5,7,18,1,true),new THREE.MeshStandardMaterial({color:0xf1e4c4,side:THREE.DoubleSide,roughness:0.8}));sh.position.set(nx+2,h+14.5,nz);room.add(sh);
+    /* your vintage cork-and-chrome lamps (5 in base): clear/chrome foot, cork drum, chrome dome, chrome neck, brass socket and harp,
+       off-white linen drum shade 11 in across */
+    var lx=nx+1.5,chM=new THREE.MeshStandardMaterial({color:0xd6dade,metalness:0.45,roughness:0.18,emissive:0x2a2c2e}),brM=new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.8,roughness:0.3});
+    if(!window._corkTex)window._corkTex=tex(128,128,function(g,w,hh){g.fillStyle='#9a7048';g.fillRect(0,0,w,hh);
+      for(var q=0;q<1400;q++){var r=Math.random();g.fillStyle=r<0.35?'rgba(60,38,20,0.55)':(r<0.7?'rgba(196,150,100,0.5)':'rgba(120,84,50,0.6)');g.beginPath();g.arc(Math.random()*w,Math.random()*hh,0.6+Math.random()*2.2,0,7);g.fill();}},2,1);
+    var foot=new THREE.Mesh(new THREE.CylinderGeometry(2.75,2.75,0.6,28),new THREE.MeshStandardMaterial({color:0xcfd6da,metalness:0.6,roughness:0.15,transparent:true,opacity:0.85}));foot.position.set(lx,h+0.3,nz);room.add(foot);
+    var cork=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,4.6,28),new THREE.MeshStandardMaterial({map:window._corkTex,roughness:1}));cork.position.set(lx,h+0.6+2.3,nz);cork.castShadow=true;room.add(cork);
+    var dome=new THREE.Mesh(new THREE.CylinderGeometry(0.45,2.6,1.8,28),chM);dome.position.set(lx,h+5.2+0.9,nz);room.add(dome);
+    var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,2.2,12),chM);neck.position.set(lx,h+7.1+1.1,nz);room.add(neck);
+    var sock=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,1.8,14),brM);sock.position.set(lx,h+9.3+0.9,nz);room.add(sock);
+    [-1,1].forEach(function(sg){var hp=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,8.6,6),brM);hp.position.set(lx,h+14.3,nz+sg*1.1);hp.rotation.x=sg*0.2;room.add(hp);});
+    var sh=new THREE.Mesh(new THREE.CylinderGeometry(5.5,5.5,8,28,1,true),new THREE.MeshStandardMaterial({color:0xf1e8d6,side:THREE.DoubleSide,roughness:0.9}));sh.position.set(lx,h+10.5+4,nz);sh.castShadow=true;room.add(sh);
+    var fin=new THREE.Mesh(new THREE.SphereGeometry(0.45,10,8),brM);fin.position.set(lx,h+18.95,nz);room.add(fin);
     /* bedside lamp comes on at night: glowing shade + warm light */
-    fxAdd({mat:sh.material,e:0xffc27a,ei:0.75});nightLight(room,nx+2,h+12.5,nz,0xffd29a,0.5,150);
-    var bs=new THREE.Mesh(new THREE.SphereGeometry(3,14,10),new THREE.MeshStandardMaterial({color:0x2f6f6a,roughness:0.35}));bs.scale.set(1,1.3,1);bs.position.set(nx+2,h+4,nz);room.add(bs);
-    B(room,0.8,4,0.8,'#c9a24a',nx+2,h+7.5,nz,{metalness:0.7});
+    fxAdd({mat:sh.material,e:0xffc27a,ei:0.75});nightLight(room,lx,h+12.5,nz,0xffd29a,0.5,150);
   });B(room,0.8,8,14,'#f2eee4',541.6,3,98);B(room,0.4,6,12,'#3a3a3a',541.3,4,98);
   var zr=tex(512,440,function(g,w,h){/* oatmeal wool with a soft olive diamond lattice, rust dot at each crossing, olive border */
     g.fillStyle='#d6c9ae';g.fillRect(0,0,w,h);
