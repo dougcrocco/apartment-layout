@@ -412,7 +412,7 @@ function updateDoors(dt){DOORS.forEach(function(d){var df=d.target-d.cur;if(Math
 
 /* ---------- room shell ---------- */
 var room=new THREE.Group();scene.add(room);
-var wallMat=new THREE.MeshStandardMaterial({color:0xc1bca7,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});   /* dining walls: Sherwin-Williams Grassland SW 6163 (tried: BM Spanish Olive 0xc5c3ae, deeper sage 0x8d9f80) */
+var wallMat=new THREE.MeshStandardMaterial({color:0x8d9f80,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});   /* dining walls: original sage (also tried BM Spanish Olive 0xc5c3ae, SW Grassland 0xc1bca7) */
 var creamMat=new THREE.MeshStandardMaterial({color:0xeee3cf,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
 
 function holePath(h){
@@ -1385,9 +1385,9 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
   var a=new THREE.Mesh(new THREE.PlaneGeometry(31,23),new THREE.MeshStandardMaterial({map:t,roughness:0.8}));a.rotation.y=-Math.PI/2;a.position.set(-9.85,55,-2.5);room.add(a);
 })();
 /* door, picture, switch, vent */
-B(room,2,2.2,34,'#c1bca7',1,80,156,{roughness:0.9});B(room,2,80,2.2,'#c1bca7',1,0,139.9,{roughness:0.9});B(room,2,80,2.2,'#c1bca7',1,0,172.1,{roughness:0.9});
+B(room,2,2.2,34,'#8d9f80',1,80,156,{roughness:0.9});B(room,2,80,2.2,'#8d9f80',1,0,139.9,{roughness:0.9});B(room,2,80,2.2,'#8d9f80',1,0,172.1,{roughness:0.9});
 /* small reach-in closet behind the dining room door (x -33 to -9, z 137 to 176): door hinged on the south jamb, swings out into the dining room */
-mkDoor(room,{x:-1,z:171,w:30,h:79.5,color:'#c1bca7',flat:true,knob:0xc9a24a,a0:Math.PI/2,a1:0.08,open:false});
+mkDoor(room,{x:-1,z:171,w:30,h:79.5,color:'#8d9f80',flat:true,knob:0xc9a24a,a0:Math.PI/2,a1:0.08,open:false});
 (function(){var X0=-33,X1=-9,Z0=137,Z1=176,cm=new THREE.MeshStandardMaterial({color:0xeee3cf,roughness:0.95});
   /* everything stays behind the wall (x <= -9) so nothing pokes through the dining room face; only the floor runs through the doorway */
   var fl=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0,Z1-Z0),new THREE.MeshStandardMaterial({map:floorTex(X1-X0,Z1-Z0),roughness:0.5}));fl.rotation.x=-Math.PI/2;fl.position.set((X0+X1)/2,0.02,(Z0+Z1)/2);room.add(fl);
@@ -1533,9 +1533,9 @@ var nowCols=false,_paint=null;
 function setNowColours(on){nowCols=on;
   if(!_paint){_paint={din:[wallMat],bed:[]};var v=new THREE.Vector3(),seen=new Set([wallMat]);
     scene.traverse(function(o){if(!o.isMesh||!o.material||Array.isArray(o.material)||!o.material.color)return;var m=o.material,hx=m.color.getHex();if(seen.has(m))return;
-      if(hx===0xc1bca7){o.getWorldPosition(v);if(v.x>-4&&v.x<134&&v.z>-12&&v.z<192){_paint.din.push(m);seen.add(m);}}
+      if(hx===0x8d9f80){o.getWorldPosition(v);if(v.x>-4&&v.x<134&&v.z>-12&&v.z<192){_paint.din.push(m);seen.add(m);}}
       else if(hx===0x9c7567){_paint.bed.push(m);seen.add(m);}});}
-  _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0xc1bca7);});
+  _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0x8d9f80);});
   _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:0x9c7567);});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
 /* ---------- night mode: daylight off, window views go dark blue, every lamp and fixture glows brighter (N key or the Night button) ---------- */
