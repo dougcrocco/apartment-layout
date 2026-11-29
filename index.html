@@ -586,8 +586,8 @@ var LIV=new THREE.Group(),LIVC=new THREE.Group();LIV.position.set(-3,0,-36);LIVC
   B(room,1,5,LZ,TRIM,LX0+0.5,0,LZ/2);
   B(room,1,5,67,TRIM,LX1-0.5,0,33.5);B(room,1,5,26,TRIM,LX1-0.5,0,154);
   /* front door (south wall) */
-  B(room,32,80,1.8,'#f2efe8',-189,0,LZ+1.5,{roughness:0.6});
-  B(room,22,26,0.6,'#e3ded4',-189,46,LZ+0.4,{roughness:0.7});B(room,22,26,0.6,'#e3ded4',-189,10,LZ+0.4,{roughness:0.7});
+  B(room,32,80,1.8,'#f2efe8',-189,0,LZ+1.5,{roughness:0.6}).userData.paint='door';
+  B(room,22,26,0.6,'#e3ded4',-189,46,LZ+0.4,{roughness:0.7}).userData.paint='doorp';B(room,22,26,0.6,'#e3ded4',-189,10,LZ+0.4,{roughness:0.7}).userData.paint='doorp';
   B(room,36,2.2,2.4,TRIM,-189,80,LZ-1.2);B(room,2.2,80,2.4,TRIM,-206.1,0,LZ-1.2);B(room,2.2,80,2.4,TRIM,-171.9,0,LZ-1.2);
   var kb=new THREE.Mesh(new THREE.SphereGeometry(1.3,10,8),new THREE.MeshStandardMaterial({color:0x6b4a2a,metalness:0.5,roughness:0.4}));
   kb.position.set(-179,38,LZ-0.6);room.add(kb);
@@ -1531,13 +1531,20 @@ var winLight=new THREE.PointLight(0xaccaff,0.35,165,1);winLight.position.set(62,
 /* ---------- current vs planned paint: "Current colours" shows the walls as they are today (red dining room, purple bedroom 1) ---------- */
 var nowCols=false,_paint=null;
 function setNowColours(on){nowCols=on;
-  if(!_paint){_paint={din:[wallMat],bed:[]};var v=new THREE.Vector3(),seen=new Set([wallMat]);
+  if(!_paint){_paint={din:[wallMat],bed:[],bath:[],door:[],doorp:[]};var v=new THREE.Vector3(),seen=new Set([wallMat]);
     scene.traverse(function(o){if(!o.isMesh||!o.material||Array.isArray(o.material)||!o.material.color)return;var m=o.material,hx=m.color.getHex();if(seen.has(m))return;
       if(hx===0x8d9f80){o.getWorldPosition(v);if(v.x>-4&&v.x<134&&v.z>-12&&v.z<192){_paint.din.push(m);seen.add(m);}}
-      else if(hx===0x9c7567){_paint.bed.push(m);seen.add(m);}});}
+      else if(hx===0x9c7567){_paint.bed.push(m);seen.add(m);}
+      else if(hx===0xf4dfb3){_paint.bath.push(m);seen.add(m);}
+      else if(o.userData.paint==='door'||o.userData.paint==='doorp'){_paint[o.userData.paint].push(m);seen.add(m);}});}
   _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0x8d9f80);});
   _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:0x9c7567);});
+  /* planned: pale warm sage in the bathroom and laundry (today: butter yellow); front door inside face in a dark olive-bronze like SW Urbane Bronze (today: white) */
+  _paint.bath.forEach(function(m){m.color.setHex(on?0xf4dfb3:0xd2d5bb);});
+  _paint.door.forEach(function(m){m.color.setHex(on?0xf2efe8:0x54504a);});
+  _paint.doorp.forEach(function(m){m.color.setHex(on?0xe3ded4:0x5e5a53);});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
+setNowColours(false);
 /* ---------- night mode: daylight off, window views go dark blue, every lamp and fixture glows brighter (N key or the Night button) ---------- */
 var night=false,_nightBase=null;
 function setNight(on){night=on;
