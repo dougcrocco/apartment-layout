@@ -103,6 +103,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
       <button id="vPlan">Plan</button>
     </div>
     <button class="chip" id="btnCat">Furniture</button>
+    <button class="chip" id="btnStart" title="Back to the front door: daytime, curtains open, table round, planned colours">Start over</button>
     <button class="chip" id="btnCurt" title="Open or close all curtains (C)">Curtains</button>
     <button class="chip" id="btnNight" title="Day / night (N)">Night</button>
     <button class="chip" id="btnLeaf" title="Add or remove the dining table leaf (L)">Table leaf</button>
@@ -3027,6 +3028,13 @@ function step(dt){
     
   }
 }
+/* start over: back to the starting spot by the front door, walk view, daytime, curtains open, table without its leaf, planned colours (your furniture layout is kept) */
+function startOver(){setView('walk');px=-75;pz=104;yaw=-0.5;pitch=-0.05;
+  if(curtClosed)toggleCurtains();if(night)setNight(false);if(nowCols)setNowColours(false);
+  var lt=leafTable();if(lt&&lt.leafIn)toggleLeaf(lt);
+  DOORS.forEach(function(d){var o=d.o;var want=o.open?d.a1:d.a0;d.target=want;});
+  if(typeof select==='function')select(null);toast('Back at the front door');}
+(function(){var bs=document.getElementById('btnStart');if(bs)bs.addEventListener('click',function(e){e.preventDefault();startOver();bs.blur();});})();
 (function(){var bc=document.getElementById('btnCurt'),bn=document.getElementById('btnNight');
   if(bc)bc.addEventListener('click',function(e){e.preventDefault();toggleCurtains();bc.blur();});
   if(bn)bn.addEventListener('click',function(e){e.preventDefault();setNight(!night);bn.blur();});

@@ -15,6 +15,7 @@ Open `index.html` in any modern browser. Everything is in that one file; it only
 - **E**, or click a door, to open or close it
 
 **Top bar**
+- **Start over**: jump back to the front door in daytime, with curtains open, the table round and the planned colours (your furniture layout is kept)
 - **Walk / Plan**: switch between the walkthrough and the top-down floor plan
 - **Furniture**: open the furniture catalog to add pieces
 - **Curtains** (**C**): open or close every curtain in the house
