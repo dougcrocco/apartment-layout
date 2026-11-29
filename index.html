@@ -2826,7 +2826,7 @@ window.addEventListener('resize',resize);
 function updateHud(){
   var t;
   if(grab&&getSel()){t='<b>Moving '+getSel().name+'</b> · WASD slide · Q/E turn · G or Esc to finish';}
-  else if(view==='walk'){t='<b>WASD</b> / <b>arrow keys</b> walk (left/right arrows turn) · <b>trackpad scroll</b> look up/down · <b>Shift</b> run · <b>E</b> or click a door to open/close · <b>C</b> curtains · <b>N</b> night · <b>L</b> table leaf · click furniture to select · <b>Tab</b> plan view';}
+  else if(view==='walk'){t='<b>WASD</b> / <b>arrow keys</b> walk (left/right arrows turn) · <b>trackpad scroll</b> look up/down · <b>Shift</b> run · <b>E</b> or click a door to open/close · on a phone: swipe to look, <b>double-tap</b> to step forward · <b>C</b> curtains · <b>N</b> night · <b>L</b> table leaf · click furniture to select · <b>Tab</b> plan view';}
   else{t='<b>Plan view</b> · drag furniture to move · <b>R</b> rotate · <b>Del</b> remove · <b>Tab</b> walk view';}
   $('hudText').innerHTML=t;
 }
@@ -2888,7 +2888,8 @@ var drag=null;
 var cv=renderer.domElement;
 cv.addEventListener('pointerdown',function(e){
   cv.focus();
-  var id=pickItem(e);
+  /* on phones and tablets furniture can't be grabbed: touch is only for looking around (walk) or panning (plan) */
+  var id=(e.pointerType==='touch')?null:pickItem(e);
   drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,item:null,hitId:id};
   if(id!==null){
     select(id);
@@ -2926,11 +2927,15 @@ function endDrag(e){
   drag=null;
 }
 cv.addEventListener('pointerup',endDrag);
-/* click a door in walk view to open or close it */
+/* click a door in walk view to open or close it; on touch screens a double tap walks you forward */
+var lastTap=0,lastTapXY=[0,0],tapWalk=0;
 (function(){var d0=null;
   cv.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY];},true);
   cv.addEventListener('pointerup',function(e){
-    if(view!=='walk'||!d0)return;var mv=Math.hypot(e.clientX-d0[0],e.clientY-d0[1]);d0=null;if(mv>6)return;
+    if(view!=='walk'||!d0)return;var mv=Math.hypot(e.clientX-d0[0],e.clientY-d0[1]);d0=null;if(mv>(e.pointerType==='touch'?12:6))return;
+    if(e.pointerType==='touch'){var now=performance.now();
+      if(now-lastTap<350&&Math.hypot(e.clientX-lastTapXY[0],e.clientY-lastTapXY[1])<45){lastTap=0;tapWalk=1.1;return;}
+      lastTap=now;lastTapXY=[e.clientX,e.clientY];}
     var r=cv.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
     var rc=new THREE.Raycaster();rc.setFromCamera(v,camWalk);var all=[];DOORS.forEach(function(d){all=all.concat(d.meshes);});
     var hit=rc.intersectObjects(all,false)[0];if(hit&&hit.distance<220){toggleDoor(hit.object.userData.door);}
@@ -3001,7 +3006,7 @@ function collide(x,z){
 var last=performance.now(),propTick=0;
 function step(dt){
   var run=keys.ShiftLeft||keys.ShiftRight;
-  var f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+  var f=(keys.KeyW||keys.ArrowUp||keys.TapW?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
   var it=getSel();
   if(grab&&it){
     var h=(view==='walk')?yaw:0;
@@ -3041,6 +3046,7 @@ function startOver(){setView('walk');px=-75;pz=104;yaw=-0.5;pitch=-0.05;
   var bw=document.getElementById('btnNow');if(bw)bw.addEventListener('click',function(e){e.preventDefault();setNowColours(!nowCols);bw.blur();});})();
 function frame(now){
   var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(tapWalk>0){tapWalk-=dt;keys.TapW=tapWalk>0;}
   step(dt);updateDoors(dt);updateCurtains(dt);
   syncChairs();camWalk.position.set(px,EYE,pz);camWalk.rotation.set(pitch,yaw,0);
   marker.position.x=px;marker.position.z=pz;marker.rotation.y=yaw;
