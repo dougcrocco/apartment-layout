@@ -225,14 +225,7 @@ function buildingView(w,h,trees,left){
     if(trees){
       /* a couple of trees between the buildings, lower part of the view */
       var seed=42;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
-      [[110,S*0.98]].forEach(function(t){
-        var tx=t[0],base=t[1],th=170;
-        g.fillStyle='#5a4330';g.fillRect(tx-8,base-th,16,th);
-        var cy=base-th-70;
-        for(var b=0;b<34;b++){var a2=rnd()*6.283,d=rnd()*95,bx2=tx+Math.cos(a2)*d*1.1,by2=cy+Math.sin(a2)*d*0.8,br=22+rnd()*26;
-          g.fillStyle='rgb('+((40+rnd()*30)|0)+','+((95+rnd()*55)|0)+','+((40+rnd()*25)|0)+')';g.beginPath();g.arc(bx2,by2,br,0,7);g.fill();}
-        for(var hh=0;hh<16;hh++){var a3=rnd()*6.283,d3=rnd()*100;g.fillStyle='rgba(170,210,120,0.35)';g.beginPath();g.arc(tx+Math.cos(a3)*d3-8,cy+Math.sin(a3)*d3*0.8-10,15,0,7);g.fill();}
-      });
+      paintTree(g,rnd,110,S*0.99,95,13,[[26,44,26],[150,180,92]]);
     }
     _bvTex[key]=new THREE.CanvasTexture(bc);_bvTex[key].wrapS=THREE.RepeatWrapping;_bvTex[key].wrapT=THREE.ClampToEdgeWrapping;
   }
@@ -275,26 +268,76 @@ function garageView(w,h){
   return new THREE.MeshBasicMaterial({map:t,color:0xeeeeee});
 }
 var _treeViews=[],_tvN=0;
-function treeView(){
-  if(_treeViews.length<4){
-    var k=_treeViews.length,S=512,c=mkCanvas(S,S),g=c.getContext('2d'),seed=k*977+13;
-    function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
-    var gr=g.createLinearGradient(0,0,0,S);gr.addColorStop(0,'#9fc6e8');gr.addColorStop(0.55,'#d9e9f5');gr.addColorStop(1,'#e8f0e4');g.fillStyle=gr;g.fillRect(0,0,S,S);
-    /* far tree line */
-    for(var i=0;i<40;i++){var x=rnd()*S,y=S*0.62+rnd()*30,r=26+rnd()*30;g.fillStyle='rgba('+(88+rnd()*30|0)+','+(120+rnd()*30|0)+','+(92+rnd()*20|0)+',0.9)';g.beginPath();g.arc(x,y,r,0,7);g.fill();}
-    g.fillStyle='#7c9a72';g.fillRect(0,S*0.7,S,S*0.3);
-    /* big trees */
-    var n=2+(k%2);
-    for(var t=0;t<n;t++){
-      var tx=S*(0.15+0.7*(t+rnd()*0.6)/n),base=S*(0.86+rnd()*0.1),th=S*(0.25+rnd()*0.12);
-      g.fillStyle='#5a4330';g.fillRect(tx-7,base-th,14,th);
-      g.strokeStyle='#5a4330';g.lineWidth=5;g.beginPath();g.moveTo(tx,base-th*0.7);g.lineTo(tx-30,base-th*1.1);g.moveTo(tx,base-th*0.8);g.lineTo(tx+34,base-th*1.15);g.stroke();
-      var cy=base-th-S*0.12;
-      for(var b=0;b<26;b++){var a=rnd()*6.283,d=rnd()*S*0.17,bx=tx+Math.cos(a)*d*1.15,by=cy+Math.sin(a)*d*0.85,br=S*(0.05+rnd()*0.05);
-        var gg=(90+rnd()*60)|0;g.fillStyle='rgb('+((40+rnd()*30)|0)+','+gg+','+((40+rnd()*25)|0)+')';g.beginPath();g.arc(bx,by,br,0,7);g.fill();}
-      for(var h=0;h<14;h++){var a2=rnd()*6.283,d2=rnd()*S*0.15;g.fillStyle='rgba(170,210,120,0.35)';g.beginPath();g.arc(tx+Math.cos(a2)*d2-8,cy+Math.sin(a2)*d2*0.8-10,S*0.03,0,7);g.fill();}
+/* shared tree painter for the window views */
+function paintTree(g,rnd,tx,base,trunkLen,trunkW,pal){
+  function rr(a,b){return a+(b-a)*rnd();}
+  function mix(c1,c2,t){return 'rgb('+[0,1,2].map(function(i){return Math.round(c1[i]+(c2[i]-c1[i])*t);}).join(',')+')';}
+    /* a tree grows by recursive branching: thick tapered trunk, limbs that spread out then turn upward, twigs at the tips */
+    var tips=[];
+    function branch(x,y,ang,len,w,depth){
+      var ex=x+Math.cos(ang)*len,ey=y+Math.sin(ang)*len,bend=rr(-0.18,0.18)*len,mx=(x+ex)/2+Math.cos(ang+1.57)*bend,my=(y+ey)/2+Math.sin(ang+1.57)*bend;
+      g.strokeStyle=mix([58,46,38],[92,78,64],rnd()*0.4);g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(mx,my,ex,ey);g.stroke();
+      if(w>4){g.strokeStyle='rgba(175,160,140,0.32)';g.lineWidth=w*0.22;g.beginPath();g.moveTo(x-w*0.28,y);g.quadraticCurveTo(mx-w*0.28,my,ex-w*0.2,ey);g.stroke();}
+      if(depth<=4)tips.push([ex,ey,depth]);
+      if(depth<=0)return;
+      var nb=depth>=5?(rnd()<0.6?2:3):(rnd()<0.55?2:3),spread=depth>=5?0.7:0.8;
+      for(var j=0;j<nb;j++){var na=ang+(j-(nb-1)/2)*spread+rr(-0.25,0.25);
+        na+=(-Math.PI/2-na)*0.18; /* limbs keep reaching upward */
+        branch(ex,ey,na,len*rr(0.66,0.8),Math.max(1.2,w*0.64),depth-1);}
     }
-    var t2=new THREE.CanvasTexture(c);
+    function crown(tipsArr,dark,light){
+      var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;tipsArr.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});
+      var cx=(x0+x1)/2,cy=(y0+y1)/2,RX=(x1-x0)/2+1,RY=(y1-y0)/2+1;
+      /* fill the body of the crown so it reads as a full rounded canopy, not a lid on bare sticks; leave a few gaps */
+      tipsArr=tipsArr.slice();for(var f=0;f<90;f++){var fa=rr(0,6.283),fr=Math.sqrt(rnd())*0.85,fx=cx+Math.cos(fa)*fr*RX,fy=cy-RY*0.15+Math.sin(fa)*fr*RY*0.9;if(rnd()<0.12)continue;tipsArr.push([fx,fy,1]);}
+      /* three passes: deep shade, mid leaves, sunlit leaves; each a cloud of small leaf dabs around the twig tips */
+      [[0,0.35,22,9],[0.25,0.8,26,7],[0.55,1,14,5]].forEach(function(pass){
+        tipsArr.forEach(function(p){
+          var cl=rr(16,30)*(p[2]===0?1:1.25);
+          for(var d=0;d<pass[2];d++){var a=rr(0,6.283),rd=Math.sqrt(rnd())*cl,lx=p[0]+Math.cos(a)*rd,ly=p[1]+Math.sin(a)*rd*0.85-pass[0]*8;
+            var lit=0.55-0.45*((ly-cy)/RY)-0.25*((lx-cx)/RX)+rr(-0.2,0.2);
+            lit=pass[0]+(pass[1]-pass[0])*Math.max(0,Math.min(1,lit));
+            g.fillStyle=mix(dark,light,lit);g.beginPath();g.ellipse(lx,ly,rr(2.5,pass[3]),rr(1.8,pass[3]*0.6),rr(0,3.14),0,7);g.fill();}
+        });
+      });
+    }
+  tips=[];
+  g.fillStyle='rgba(30,45,25,0.3)';g.beginPath();g.ellipse(tx+trunkLen*0.17,base+3,trunkLen*0.85,trunkLen*0.1,0,0,7);g.fill();
+  branch(tx,base,-Math.PI/2+rr(-0.06,0.06),trunkLen,trunkW,7);
+  crown(tips,pal[0],pal[1]);
+}
+function treeView(){
+  /* painted garden view: soft sky and clouds, hazy distant trees, then 2-3 near trees with branching trunks and
+     clumped, sun-lit foliage (light from upper left, shade underneath), a hedge and a lawn */
+  if(_treeViews.length<4){
+    var k=_treeViews.length,S=1024,c=mkCanvas(S,S),g=c.getContext('2d'),seed=k*977+13;
+    function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+    function rr(a,b){return a+(b-a)*rnd();}
+    function mix(c1,c2,t){return 'rgb('+[0,1,2].map(function(i){return Math.round(c1[i]+(c2[i]-c1[i])*t);}).join(',')+')';}
+    /* sky */
+    var gr=g.createLinearGradient(0,0,0,S*0.75);gr.addColorStop(0,'#8fb9e0');gr.addColorStop(0.6,'#c7dcef');gr.addColorStop(1,'#e6eef2');g.fillStyle=gr;g.fillRect(0,0,S,S);
+    for(var cl=0;cl<5;cl++){var cx=rr(0,S),cy=rr(S*0.05,S*0.35),cw=rr(90,200);
+      for(var q=0;q<14;q++){var rg=g.createRadialGradient(cx+rr(-cw,cw),cy+rr(-18,14),0,cx,cy,cw*0.6);
+        g.fillStyle='rgba(255,255,255,0.10)';g.beginPath();g.ellipse(cx+rr(-cw,cw)*0.8,cy+rr(-16,12),rr(30,70),rr(14,28),0,0,7);g.fill();}}
+    /* distant tree line: hazy, bluish, many small soft blobs */
+    var hz=S*0.6;
+    for(var i=0;i<420;i++){var x=rr(-20,S+20),top=hz-rr(10,90)*(0.6+0.4*Math.sin(x*0.013+k)),y=rr(top,hz+30),r=rr(8,22);
+      var t=(y-top)/(hz+30-top);g.fillStyle=mix([150,170,160],[112,136,120],t);g.globalAlpha=0.55;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+    g.globalAlpha=1;
+    /* lawn with mowing stripes and speckle */
+    var lg=g.createLinearGradient(0,hz+20,0,S);lg.addColorStop(0,'#8ea676');lg.addColorStop(1,'#5f7d49');g.fillStyle=lg;g.fillRect(0,hz+20,S,S);
+    for(var st=0;st<8;st++){g.fillStyle=st%2?'rgba(255,255,255,0.018)':'rgba(0,0,0,0.018)';g.beginPath();g.moveTo(S*st/8-200,S);g.lineTo(S*(st+1)/8-200,S);g.lineTo(S*0.5+(st-3.5)*40+20,hz+20);g.lineTo(S*0.5+(st-4.5)*40+20,hz+20);g.fill();}
+    for(var sp=0;sp<3000;sp++){var yy=rr(hz+22,S);g.fillStyle=rnd()<0.5?'rgba(40,60,30,0.25)':'rgba(190,210,150,0.18)';g.fillRect(rr(0,S),yy,1.5,1.5+(yy-hz)/200);}
+    /* low hedge along the lawn */
+    for(var hh=0;hh<260;hh++){var hx=rr(-10,S+10),hy=hz+rr(8,40);g.fillStyle=mix([58,84,48],[110,140,80],rnd()*rnd());g.beginPath();g.arc(hx,hy,rr(8,16),0,7);g.fill();}
+    var n=2+(k%2),palettes=[[[26,44,26],[150,180,92]],[[24,42,32],[126,166,98]],[[34,50,24],[170,184,96]]];
+    for(var tr=0;tr<n;tr++){
+      var tx=S*(0.1+0.8*(tr+rr(0.2,0.8))/n),base=S*rr(0.9,0.97),sc=rr(1.15,1.4);
+      paintTree(g,rnd,tx,base,S*0.14*sc,22*sc,palettes[(tr+k)%palettes.length]);
+    }
+    /* a touch of atmospheric haze over everything */
+    var hg=g.createLinearGradient(0,0,0,S);hg.addColorStop(0,'rgba(230,240,250,0.10)');hg.addColorStop(1,'rgba(230,240,250,0)');g.fillStyle=hg;g.fillRect(0,0,S,S);
+    var t2=new THREE.CanvasTexture(c);t2.anisotropy=4;
     _treeViews.push(new THREE.MeshBasicMaterial({map:t2,color:0xeeeeee}));
   }
   return _treeViews[(_tvN++)%_treeViews.length];
@@ -1701,12 +1744,48 @@ var BUILD={
     return g;
   },
   plant:function(it){
-    var w=it.w,h=it.h,g=new THREE.Group(),R=rng(it.id||3);
-    var pot=new THREE.Mesh(new THREE.CylinderGeometry(w*0.38,w*0.3,h*0.3,14),new THREE.MeshStandardMaterial({color:0x8a4b2d,roughness:0.9}));
-    pot.position.y=h*0.15;g.add(pot);
-    for(var i=0;i<6;i++){
-      var s=new THREE.Mesh(new THREE.SphereGeometry(w*(0.22+R()*0.12),10,8),new THREE.MeshStandardMaterial({color:it.color,roughness:1}));
-      s.position.set((R()-0.5)*w*0.5,h*0.45+R()*h*0.45,(R()-0.5)*w*0.5);g.add(s);
+    /* tall plants (64 in) are fiddle-leaf figs: a slim trunk with big leathery fiddle-shaped leaves spiralling up it;
+       shorter ones are bushy rubber-plant style clumps: arching stems from the soil, glossy oval leaves.
+       Leaves are curved, folded along the midrib and drooping at the tip; pots are glazed ceramic with a rim and soil. */
+    var w=it.w,h=it.h,g=new THREE.Group(),R=rng(it.id||3),tall=h>=56;
+    var potCols=[0xe9e4da,0x3b3936,0xb36a48],pc=potCols[Math.floor(R()*3)];
+    var potH=Math.min(tall?15:12,h*0.28),pr=w*0.33;
+    var potM=new THREE.MeshStandardMaterial({color:pc,roughness:pc===0xb36a48?0.85:0.35});
+    var pot=new THREE.Mesh(new THREE.CylinderGeometry(pr,pr*0.8,potH,28),potM);pot.position.y=potH/2;pot.castShadow=true;pot.receiveShadow=true;g.add(pot);
+    var rim=new THREE.Mesh(new THREE.TorusGeometry(pr,0.7,8,28),potM);rim.rotation.x=Math.PI/2;rim.position.y=potH;g.add(rim);
+    var soil=new THREE.Mesh(new THREE.CircleGeometry(pr-0.5,24),new THREE.MeshStandardMaterial({color:0x2e2219,roughness:1}));soil.rotation.x=-Math.PI/2;soil.position.y=potH-0.8;g.add(soil);
+    var base=new THREE.Color(it.color||'#3f7a45');
+    var leafMats=[0.72,0.9,1.08,1.22].map(function(f){var c=base.clone().multiplyScalar(f);return new THREE.MeshStandardMaterial({color:c,roughness:0.5,metalness:0,side:THREE.DoubleSide});});
+    function leafGeo(len,wid,fiddle){
+      var RW=12,CW=6,pos=[],idx=[];
+      for(var r=0;r<=RW;r++){var t=r/RW,prof=fiddle?Math.pow(Math.sin(Math.PI*Math.min(1,t*1.05)),0.7)*(0.45+0.75*t)*(1-0.12*Math.exp(-Math.pow((t-0.55)/0.08,2))):Math.pow(Math.sin(Math.PI*t),0.85);
+        for(var c=0;c<=CW;c++){var u=c/CW*2-1,x=u*prof*wid/2,y=t*len,z=0.16*len*t*t+Math.abs(u)*prof*wid*0.16-0.03*len*Math.sin(Math.PI*t)*(1-u*u);pos.push(x,y,z);}}
+      for(var r2=0;r2<RW;r2++)for(var c2=0;c2<CW;c2++){var i0=r2*(CW+1)+c2;idx.push(i0,i0+1,i0+CW+1,i0+1,i0+CW+2,i0+CW+1);}
+      var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();return gg;}
+    var stemM=new THREE.MeshStandardMaterial({color:tall?0x6b5644:0x4f6b3a,roughness:0.8});
+    function addLeaf(px,py,pz,az,elev,geo,scale){
+      var piv=new THREE.Group();piv.position.set(px,py,pz);piv.rotation.order='YXZ';piv.rotation.y=az;piv.rotation.x=Math.PI/2-elev;piv.rotation.z=(R()-0.5)*0.5;
+      var m=new THREE.Mesh(geo,leafMats[Math.floor(R()*leafMats.length)]);m.scale.setScalar(scale);m.castShadow=true;piv.add(m);g.add(piv);}
+    function stem(x0,y0,z0,x1,y1,z1,r){var v=new THREE.Vector3(x1-x0,y1-y0,z1-z0),L=v.length(),m=new THREE.Mesh(new THREE.CylinderGeometry(r*0.75,r,L,6),stemM);
+      m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());m.castShadow=true;g.add(m);}
+    if(tall){
+      /* trunk with a gentle lean, then leaves on short petioles, golden-angle spiral, bigger and more upright toward the top */
+      var top=h-6,lean=(R()-0.5)*4,lean2=(R()-0.5)*4,segs=5,pts=[];
+      for(var k=0;k<=segs;k++){var t=k/segs;pts.push([lean*t*t+Math.sin(t*3)*0.6,potH-1+(top-potH+1)*t,lean2*t*t]);}
+      for(var k2=0;k2<segs;k2++)stem(pts[k2][0],pts[k2][1],pts[k2][2],pts[k2+1][0],pts[k2+1][1],pts[k2+1][2],1.1-0.6*k2/segs);
+      var lg=leafGeo(11,9.5,true),nL=Math.round(26+R()*6);
+      for(var i=0;i<nL;i++){var t2=0.32+0.68*Math.pow(i/(nL-1),0.85),k3=Math.min(segs-1,Math.floor(t2*segs)),f=t2*segs-k3,a=pts[k3],bq=pts[k3+1];
+        var tx=a[0]+(bq[0]-a[0])*f,ty=a[1]+(bq[1]-a[1])*f,tz=a[2]+(bq[2]-a[2])*f,az=i*2.39996+R()*0.4;
+        var elev=0.15+t2*0.75+(R()-0.5)*0.3,sc=(0.75+0.45*t2)*(h/64)*(0.85+R()*0.3),pl=1.5;
+        addLeaf(tx+Math.sin(az)*pl,ty,tz+Math.cos(az)*pl,az,elev,lg,sc);}
+      addLeaf(pts[segs][0],pts[segs][1],pts[segs][2],R()*6,1.35,lg,0.8*(h/64));
+    }else{
+      /* bushy clump: arching stems from the soil, a few leaves near each tip */
+      var lg2=leafGeo(7,3.8,false),nS=Math.round(9+R()*4);
+      for(var s2=0;s2<nS;s2++){var az2=s2*2.39996+R()*0.5,out=w*(0.12+R()*0.28),hy=potH+(h-potH)*(0.45+R()*0.5);
+        var ex=Math.sin(az2)*out,ez=Math.cos(az2)*out,mx=ex*0.4,mz=ez*0.4,my=potH+(hy-potH)*0.7;
+        stem(Math.sin(az2)*1.2,potH-0.8,Math.cos(az2)*1.2,mx,my,mz,0.45);stem(mx,my,mz,ex,hy,ez,0.35);
+        for(var l=0;l<3;l++){var la=az2+(l-1)*0.9+(R()-0.5)*0.4;addLeaf(ex,hy-l*1.5,ez,la,0.25+R()*0.7-l*0.1,lg2,(h/42)*(0.75+R()*0.4));}}
     }
     return g;
   },
