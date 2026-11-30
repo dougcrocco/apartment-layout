@@ -2070,6 +2070,13 @@ BUILD.tvconsole=function(it){
     B(g,14,1.2,7,'#111111',0,32,0,{metalness:0.3});
     B(g,tw,th,1.6,'#09090c',0,33.4,0,{roughness:0.2,metalness:0.3});
     B(g,tw+0.6,0.5,1.8,'#1a1a1a',0,33.4,0);
+    /* mid-century mushroom table lamp on the fig-side end: frosted white glass dome on a slim stem */
+    (function(){var mx=35,mz=-1,glass=new THREE.MeshStandardMaterial({color:0xfaf4e8,emissive:0xffe2b0,emissiveIntensity:0.55,roughness:0.6,side:THREE.DoubleSide});
+      var base=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.6,0.9,28),glass);base.position.set(mx,32.45,mz);g.add(base);
+      var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.9,1.6,7,20),glass);stem.position.set(mx,36.4,mz);g.add(stem);
+      var dome=new THREE.Mesh(new THREE.SphereGeometry(6,32,16,0,Math.PI*2,0,Math.PI/2),glass);dome.scale.set(1,0.78,1);dome.position.set(mx,39.6,mz);dome.castShadow=true;g.add(dome);
+      var under=new THREE.Mesh(new THREE.CircleGeometry(6,32),new THREE.MeshBasicMaterial({color:0xfff1d6,side:THREE.DoubleSide}));under.rotation.x=Math.PI/2;under.position.set(mx,39.6,mz);g.add(under);
+      var pl=new THREE.PointLight(0xffd9a0,0.35,120,1.5);pl.position.set(mx,40,mz+2);g.add(pl);})();
     return g;}
   var w=it.w,d=it.d,c=it.color,ch=22,lg=7,g=new THREE.Group();
   var lm=new THREE.MeshStandardMaterial({color:lighten(c,-0.08),roughness:0.5});
