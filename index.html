@@ -1958,6 +1958,27 @@ BUILD.mcmchair=function(it){
   return g;
 };
 BUILD.credenza=function(it){
+  if(it.rosewood){ /* your Danish rosewood sideboard: four doors (book-matched swirl pair in the middle), little double-square recessed pulls, recessed plinth on four tapered dark legs */
+    var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),lg=10,ch=h-lg;
+    function rose(seed,swirl){var c=mkCanvas(256,256),x=c.getContext('2d'),R=rng(seed);x.fillStyle='#6b2e17';x.fillRect(0,0,256,256);
+      if(swirl){for(var e=0;e<46;e++){var rx=8+e*6.5+R()*3,ry=rx*0.42;x.strokeStyle=R()<0.5?'rgba(205,104,50,'+(0.22+R()*0.3)+')':'rgba(38,12,5,'+(0.25+R()*0.35)+')';x.lineWidth=1+R()*4;x.beginPath();x.ellipse(40+R()*6,128+R()*6,rx,ry,0,0,Math.PI*2);x.stroke();}}
+      for(var i=0;i<(swirl?25:70);i++){var y0=R()*256,a=swirl?18+R()*30:3+R()*5,f=swirl?0.018+R()*0.02:0.01+R()*0.02,ph=R()*6;
+        x.strokeStyle=R()<0.45?'rgba(196,96,44,'+(0.18+R()*0.3)+')':'rgba(40,14,6,'+(0.2+R()*0.35)+')';x.lineWidth=0.8+R()*3.5;x.beginPath();
+        for(var xx=0;xx<=256;xx+=4){var yy=y0+Math.sin(xx*f+ph)*a*(swirl?Math.sin(xx/256*Math.PI):1);if(xx===0)x.moveTo(xx,yy);else x.lineTo(xx,yy);}x.stroke();}
+      var t=new THREE.CanvasTexture(c);return t;}
+    var plain=rose(11,false),sw=rose(29,true),sw2=sw.clone();sw2.needsUpdate=true;sw2.wrapS=THREE.RepeatWrapping;sw2.repeat.x=-1;
+    var caseM=new THREE.MeshStandardMaterial({map:plain,roughness:0.35}),dark=new THREE.MeshStandardMaterial({color:0x2a140b,roughness:0.45});
+    var top=new THREE.Mesh(new THREE.BoxGeometry(w,1.2,d),caseM);top.position.y=h-0.6;top.castShadow=true;g.add(top);
+    var body=new THREE.Mesh(new THREE.BoxGeometry(w,ch-1.2,d-0.4),caseM);body.position.set(0,lg+(ch-1.2)/2,-0.2);body.castShadow=true;body.receiveShadow=true;g.add(body);
+    B(g,w-10,3,d-4,'#4a2312',0,lg-3,-1,{roughness:0.45}); /* recessed plinth */
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){var L=lg-2.6,m=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.45,L,12),dark);m.position.set(q[0]*(w/2-9),L/2,q[1]*(d/2-4));m.rotation.z=q[0]*0.05;m.castShadow=true;g.add(m);});
+    var ow=w*0.2,mw=(w-2*ow)/2,dh=ch-2.6,dy=lg+1.2+dh/2,fz=d/2+0.06;
+    var doors=[[-w/2+ow/2,ow,new THREE.MeshStandardMaterial({map:plain,roughness:0.32})],[-mw/2,mw,new THREE.MeshStandardMaterial({map:sw2,roughness:0.3})],[mw/2,mw,new THREE.MeshStandardMaterial({map:sw,roughness:0.3})],[w/2-ow/2,ow,new THREE.MeshStandardMaterial({map:plain,roughness:0.32})]];
+    doors.forEach(function(dd){var m=new THREE.Mesh(new THREE.BoxGeometry(dd[1]-0.25,dh,0.5),dd[2]);m.position.set(dd[0],dy,fz);g.add(m);});
+    B(g,0.25,dh,0.5,'#1e0d06',-w/2+ow,dy-dh/2,fz+0.02);B(g,0.25,dh,0.5,'#1e0d06',w/2-ow,dy-dh/2,fz+0.02);B(g,0.12,dh,0.5,'#1e0d06',0,dy-dh/2,fz+0.03);
+    function pull(px){[-0.75,0.75].forEach(function(o){B(g,1.2,1.2,0.3,'#e0a46a',px+o,h-5.2,fz+0.2,{roughness:0.4});B(g,0.8,0.8,0.3,'#1a0a04',px+o,h-5,fz+0.32,{roughness:0.6});});}
+    pull(-w/2+ow-2.2);pull(-2);pull(2);pull(w/2-ow+2.2);
+    return g;}
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),c=it.color,lg=8;
   var lm=new THREE.MeshStandardMaterial({color:lighten(c,-0.08),roughness:0.5});
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
@@ -2684,7 +2705,7 @@ var PRESET=[
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'credenza',name:'Walnut credenza',x:65,z:171,rot:Math.PI,w:60,d:18,h:30,color:'#6b4423'},
+  {type:'credenza',name:'Rosewood sideboard (79 in)',x:65,z:171,rot:Math.PI,w:79,d:18,h:30,color:'#6b2e17',rosewood:true},
   {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'MCM desk',x:-19,z:-2,rot:-Math.PI/2,w:56,d:20,h:30,color:'#9a5a2a'},
@@ -3446,6 +3467,7 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
+try{if(!localStorage.getItem('rp_rosewood')){localStorage.setItem('rp_rosewood','1');items.forEach(function(c){if(c.type==='credenza'&&c.x>0&&c.x<130&&c.z>140){c.rosewood=true;c.name='Rosewood sideboard (79 in)';c.w=79;c.d=18;c.h=30;c.color='#6b2e17';c.x=65;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
