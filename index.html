@@ -2726,7 +2726,7 @@ var PRESET=[
   
   {type:'globelamp',name:'Globe floor lamp',x:-66,z:-4,rot:0,w:22,d:22,h:66,color:'#d4d8db'},
   {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e'},
-  {type:'lamp',name:'Floor lamp',x:-212,z:150,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
+  {type:'lamp',name:'Floor lamp',x:-36,z:152,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
   {type:'plant',name:'Plant',x:-218,z:-10,rot:0,w:16,d:16,h:48,color:'#3f7a45'},
   {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f'},
   {type:'daybed',name:'Walnut daybed (under front window)',x:-207.5,z:47.5,rot:Math.PI/2,w:75,d:32,h:17,color:'#80461f'}
@@ -3484,6 +3484,7 @@ try{if(!localStorage.getItem('rp_hutch_din')){localStorage.setItem('rp_hutch_din
 try{if(!localStorage.getItem('rp_no_sb60')){localStorage.setItem('rp_no_sb60','1');items.filter(function(c){return c.type==='credenza'&&!c.rosewood;}).slice().forEach(function(c){removeItem(c.id);});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_tv_fp')){localStorage.setItem('rp_tv_fp','1');items.forEach(function(c){if(c.type==='tvconsole'){c.x=-115.5;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_tv_cheat')){localStorage.setItem('rp_tv_cheat','1');items.forEach(function(c){if(c.type==='tvconsole'){c.x=-100;buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_lamp_left')){localStorage.setItem('rp_lamp_left','1');items.forEach(function(c){if(c.type==='lamp'&&c.name==='Floor lamp'&&c.x<-150){c.x=-36;c.z=152;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
