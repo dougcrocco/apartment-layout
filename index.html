@@ -2789,7 +2789,7 @@ var PRESET=[
   
   
   {type:'globelamp',name:'Globe floor lamp',x:-66,z:-4,rot:0,w:22,d:22,h:66,color:'#d4d8db'},
-  {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e'},
+  {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e',hidden:true},
   {type:'plant',name:'Plant',x:-218,z:-10,rot:0,w:16,d:16,h:48,color:'#3f7a45'},
   {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f'},
   {type:'daybed',name:'Walnut daybed (under front window)',x:-207.5,z:47.5,rot:Math.PI/2,w:75,d:32,h:17,color:'#80461f'}
@@ -2806,7 +2806,7 @@ function buildGroup(it){
   var fn=BUILD[it.type]||BUILD.box;
   var g=fn(it);g.userData.id=it.id;
   g.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  g.position.set(it.x,0,it.z);g.rotation.y=it.rot;
+  g.position.set(it.x,0,it.z);g.rotation.y=it.rot;if(it.hidden)g.visible=false; /* parked pieces stay in the layout but aren't shown */
   scene.add(g);groups[it.id]=g;
 }
 function footprint(it){
@@ -3213,7 +3213,7 @@ function setRay(e){
 }
 function pickItem(e){
   setRay(e);
-  var hits=ray.intersectObjects(Object.keys(groups).map(function(k){return groups[k];}),true);
+  var hits=ray.intersectObjects(Object.keys(groups).map(function(k){return groups[k];}).filter(function(g){return g.visible;}),true);
   for(var i=0;i<hits.length;i++){
     var o=hits[i].object;
     while(o&&(o.userData.id===undefined))o=o.parent;
@@ -3558,6 +3558,7 @@ try{if(!localStorage.getItem('rp_lowplant')){localStorage.setItem('rp_lowplant',
 try{if(!localStorage.getItem('rp_appot')){localStorage.setItem('rp_appot','1');
   items.filter(function(c){return c.name==='Low plant (by the leaner)';}).slice().forEach(function(c){removeItem(c.id);});
   if(!items.some(function(c){return c.type==='appot';})){addItem({type:'appot',name:'Architectural Pottery cylinder on walnut stand',x:-51,z:122,rot:0,w:10,d:10,h:28,stand:14,color:'#f2efe8',style:'cyl'});addItem({type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-15,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'});}save();}}catch(e){}
+try{if(!localStorage.getItem('rp_hide_chest')){localStorage.setItem('rp_hide_chest','1');items.forEach(function(c){if(c.type==='chest'){c.hidden=true;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
