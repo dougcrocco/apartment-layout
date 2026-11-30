@@ -3571,7 +3571,27 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
-try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];if(_tt&&!_tt.rect){if(_tt.leafIn)toggleLeaf(_tt);toggleTableShape();}}catch(e){}
+/* dining room: put everything back to the settled layout (63x34 table, four Coronet chairs, 8x10 rug, hutch) - runs once, and again whenever the table isn't the 63x34 */
+function normalizeDining(){
+  var inD=function(c){return c.x>0&&c.x<130;};
+  var t=items.filter(function(c){return c.type==='mcmtable'||c.type==='table';}).filter(inD)[0];
+  if(!t){t=addItem({type:'mcmtable',name:'x',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423'});}
+  Object.assign(t,{type:'mcmtable',rect:true,x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',name:'Mid-century table with sculpted base (63 x 34 in)',leafIn:false});delete t.leaf;delete t._round;
+  var ch=items.filter(function(c){return (c.type==='mcmchair'||c.type==='chair')&&inD(c)&&!/desk/i.test(c.name);});
+  ch.slice(4).forEach(function(c){removeItem(c.id);});ch=ch.slice(0,4);
+  while(ch.length<4)ch.push(addItem({type:'mcmchair',name:'x',x:67,z:68}));
+  var spots=[[49,68,Math.PI/2],[85,68,-Math.PI/2],[67,36,0],[67,100,Math.PI]];
+  ch.forEach(function(c,i){Object.assign(c,{type:'mcmchair',name:'Coronet folding chair',coronet:true,w:19.5,d:19.5,h:31,color:'#1c1a19',x:spots[i][0],z:spots[i][1],rot:spots[i][2]});delete c.extraRect;delete c.extraLeaf;buildGroup(c);});
+  var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
+  rugs.slice(1).forEach(function(c){removeItem(c.id);});
+  var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});
+  Object.assign(r,{type:'rug',name:"Striped-border flatweave rug (8' x 10')",x:65,z:68,rot:0,w:96,d:120,h:0.3,color:'#a88f6c',round:false,pattern:'sunburst'});delete r._round;buildGroup(r);
+  items.forEach(function(c){if(!inD(c))return;
+    if(c.type==='hutch'){Object.assign(c,{x:65,z:172,rot:Math.PI});buildGroup(c);}
+    });
+  items.filter(function(c){return c.type==='credenza'&&inD(c);}).slice().forEach(function(c){removeItem(c.id);});
+  buildGroup(t);if(typeof _tst!=='undefined')_tst[t.id]=tstate(t);save();
+}
 try{if(!localStorage.getItem('rp_rosewood')){localStorage.setItem('rp_rosewood','1');items.forEach(function(c){if(c.type==='credenza'&&c.x>0&&c.x<130&&c.z>140){c.rosewood=true;c.name='Rosewood sideboard (79 in)';c.w=79;c.d=18;c.h=30;c.color='#6b2e17';c.x=65;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rose88c')){localStorage.setItem('rp_rose88c','1');items.forEach(function(c){if(c.type==='credenza'&&c.rosewood){c.w=88;c.d=20;c.h=32;c.z=170;c.name='Rosewood sideboard (88 x 20 x 32 in)';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rose_tv')){localStorage.setItem('rp_rose_tv','1');items.forEach(function(c){
@@ -3601,7 +3621,8 @@ try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch
   if(!items.some(function(c){return c.type==='lamp'&&c.name==='Floor lamp';}))addItem({type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_fig','1');items.forEach(function(c){if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-216;c.z=116;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
+try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
+try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];if(!localStorage.getItem('rp_dining_norm1')||!_tt||!_tt.rect){localStorage.setItem('rp_dining_norm1','1');normalizeDining();}}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>
