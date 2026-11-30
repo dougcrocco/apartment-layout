@@ -1909,6 +1909,31 @@ BUILD.mcmtable=function(it){
   return g;
 };
 BUILD.mcmchair=function(it){
+  if(it.coronet){ /* your Coronet (Norquist / Stakmore) folding chairs, c. 1960s: walnut frame, black vinyl seat and button-tufted back, brass hinges (front = +z) */
+    var g=new THREE.Group(),W=it.w,D=it.d,H=it.h,sh=17;
+    var wal=new THREE.MeshStandardMaterial({color:0x5a321a,roughness:0.42}),vin=new THREE.MeshStandardMaterial({color:0x1b1a19,roughness:0.38,metalness:0.05}),brass=new THREE.MeshStandardMaterial({color:0xc9a24a,roughness:0.3,metalness:0.6,emissive:0x2a1d05});
+    function beam(a,b,r0,r1){var va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]),L=va.distanceTo(vb),m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,L,10),wal);
+      m.position.copy(va).add(vb).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vb.clone().sub(va).normalize());m.castShadow=true;g.add(m);return m;}
+    var hx=W/2-1.2,fz=D/2-1.5,bz=-D/2+2.5;
+    [-1,1].forEach(function(sx){var x=sx*hx;
+      beam([x,0,fz],[x,sh-1.2,fz-2.2],0.6,0.85);                 /* front leg, raked forward at the floor */
+      beam([x,0,bz+1.5],[x,sh-1.2,bz+0.3],0.6,0.85);              /* back leg */
+      beam([x,sh-1.2,bz-0.2],[x,H,bz-3.2],0.85,0.7);              /* back post, leaning back */
+      BM(g,1.3,1.8,D-4,wal,x,sh-2.4,-0.6);                         /* seat side rail */
+      var hn=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.35,16),brass);hn.rotation.z=Math.PI/2;hn.position.set(x+sx*0.8,sh-1.5,bz+0.8);g.add(hn); /* folding hinge */
+      var hn2=hn.clone();hn2.position.z=fz-2.4;g.add(hn2);});
+    beam([-hx,4.5,fz-0.6],[hx,4.5,fz-0.6],0.45,0.45);beam([-hx,4.5,bz+1.2],[hx,4.5,bz+1.2],0.45,0.45); /* low stretchers */
+    /* black vinyl seat pad with rounded edges */
+    var sw=W-2.6,sd=D-4.2,r=1.6,ss=new THREE.Shape();ss.moveTo(-sw/2+r,-sd/2);ss.lineTo(sw/2-r,-sd/2);ss.quadraticCurveTo(sw/2,-sd/2,sw/2,-sd/2+r);ss.lineTo(sw/2,sd/2-r);ss.quadraticCurveTo(sw/2,sd/2,sw/2-r,sd/2);ss.lineTo(-sw/2+r,sd/2);ss.quadraticCurveTo(-sw/2,sd/2,-sw/2,sd/2-r);ss.lineTo(-sw/2,-sd/2+r);ss.quadraticCurveTo(-sw/2,-sd/2,-sw/2+r,-sd/2);
+    var seat=new THREE.Mesh(new THREE.ExtrudeGeometry(ss,{depth:1.2,bevelEnabled:true,bevelThickness:0.5,bevelSize:0.5,bevelSegments:3}),vin);seat.rotation.x=-Math.PI/2;seat.position.set(0,sh-0.7,-0.6);seat.castShadow=true;g.add(seat);
+    /* curved, button-tufted vinyl back between the posts */
+    var bw=W-2.2,bh=7.5,yb=H-9.5,ang=Math.atan2(3.0,H-sh+1.2),cz=bz-0.2-3.0*(yb+bh/2-(sh-1.2))/(H-(sh-1.2));
+    var back=new THREE.Mesh(new THREE.CylinderGeometry(22,22,bh,24,1,true,Math.PI-Math.asin(bw/44),2*Math.asin(bw/44)),vin);back.material=vin.clone();back.material.side=THREE.DoubleSide;
+    var bg=new THREE.Group();back.position.set(0,0,21.2);bg.add(back);
+    var pad=new THREE.Mesh(new THREE.CylinderGeometry(21.2,21.2,bh,24,1,true,Math.PI-Math.asin(bw/42.4),2*Math.asin(bw/42.4)),new THREE.MeshStandardMaterial({color:0x4a2a16,roughness:0.5,side:THREE.DoubleSide}));pad.position.set(0,0,21.2+0.9);bg.add(pad);
+    [-bw/4,0,bw/4].forEach(function(bx){[-bh/5,bh/5].forEach(function(by){if(bx===0&&by>0)return;var bt=new THREE.Mesh(new THREE.SphereGeometry(0.32,8,6),vin);var zz=21.2-Math.sqrt(22*22-bx*bx)-0.1;bt.position.set(bx,by+(bx===0?bh/5:0),zz);bg.add(bt);});});
+    bg.position.set(0,yb+bh/2,cz);bg.rotation.x=-ang;g.add(bg);
+    return g;}
   /* mid-century dining chair: walnut frame, tapered splayed legs, stretchers, rounded upholstered seat, curved walnut back on two posts (front = +z) */
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),sh=Math.min(17.5,h*0.55),c=it.color;
   var wal=new THREE.MeshStandardMaterial({color:0x6b3d1e,roughness:0.45});
@@ -2652,10 +2677,10 @@ var CATALOG=[
 var PRESET=[
   {type:'rug',name:'Sunburst border flatweave rug (8\' round)',x:65,z:68,rot:0,w:96,d:96,h:0.3,color:'#a88f6c',round:true,pattern:'sunburst'},
   {type:'mcmtable',name:'Round table with leaf (54″ round, 72″ with leaf)',x:65,z:68,rot:0,w:54,d:54,h:30,color:'#6b4423',leaf:18,leafIn:false},
-  {type:'mcmchair',name:'Mustard chair',x:65,z:43,rot:0,w:18,d:19,h:32,color:'#d19a2a'},
-  {type:'mcmchair',name:'Mustard chair',x:90,z:68,rot:-Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
-  {type:'mcmchair',name:'Mustard chair',x:65,z:93,rot:Math.PI,w:18,d:19,h:32,color:'#d19a2a'},
-  {type:'mcmchair',name:'Mustard chair',x:40,z:68,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
+  {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1b1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1b1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1b1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1b1a19',coronet:true},
   {type:'credenza',name:'Walnut credenza',x:65,z:171,rot:Math.PI,w:60,d:18,h:30,color:'#6b4423'},
   {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
@@ -3418,6 +3443,7 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
+try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1b1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
 })();
