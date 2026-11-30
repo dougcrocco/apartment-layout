@@ -1490,6 +1490,22 @@ mkDoor(room,{x:-1,z:171,w:30,h:79.5,color:'#8d9f80',flat:true,knob:0xc9a24a,a0:M
 })();
 /* dining light switch: 5 in from the hall arch (arch edge at z 140) */B(room,0.6,4.6,2.8,'#efe7d8',129.7,47,133.6);
 B(room,0.6,8,14,'#ece8e0',129.7,5,108);
+/* small framed print above the blanket basket (living room TV wall, between the sideboard and the floor lamp) */
+(function(){
+  var g=new THREE.Group();g.position.set(-46,43,130.6);g.rotation.y=Math.PI;room.add(g);
+  var fw=13,fh=18,c=mkCanvas(260,360),x=c.getContext('2d');
+  x.fillStyle='#efe6d4';x.fillRect(0,0,260,360);
+  x.fillStyle='#c4562f';x.beginPath();x.arc(130,120,62,Math.PI,0);x.fill();             /* rust half-sun */
+  x.fillStyle='#d9a531';x.fillRect(58,150,144,26);                                        /* mustard band */
+  x.fillStyle='#2f6f6a';x.beginPath();x.moveTo(58,300);x.quadraticCurveTo(130,180,202,300);x.fill(); /* teal hill */
+  x.strokeStyle='#2a2420';x.lineWidth=4;x.beginPath();x.moveTo(40,312);x.lineTo(220,312);x.stroke();
+  [80,130,180].forEach(function(px){x.beginPath();x.moveTo(px,312);x.lineTo(px-6,338);x.stroke();});
+  var t=new THREE.CanvasTexture(c);
+  var fr=new THREE.MeshStandardMaterial({color:0x3a2416,roughness:0.5});
+  var back=new THREE.Mesh(new THREE.BoxGeometry(fw+1.6,fh+1.6,1),fr);back.castShadow=true;g.add(back);
+  var mat=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({color:0xf6f1e6,roughness:0.9}));mat.position.z=0.52;g.add(mat);
+  var pr=new THREE.Mesh(new THREE.PlaneGeometry(fw-3.4,fh-4.4),new THREE.MeshStandardMaterial({map:t,roughness:0.85}));pr.position.z=0.54;g.add(pr);
+})();
 /* starburst mirror over the walnut sideboard in the living room */
 (function(){
   var g=new THREE.Group();g.position.set(-40.5,62,130.3);g.rotation.y=Math.PI;room.add(g);g.visible=false; /* hidden for now */ /* now over the 60 in sideboard beside the TV */
@@ -2739,7 +2755,7 @@ var PRESET=[
   /* living room */
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
   {type:'plant',name:'Tall plant (TV wall)',x:-171,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
-  {type:'basket',name:'Blanket basket',x:-153,z:122,rot:0,w:16,d:16,h:14,color:'#b08a55'},
+  {type:'basket',name:'Blanket basket',x:-46,z:122,rot:0,w:16,d:16,h:14,color:'#b08a55'},
   {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-100,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
   {type:'leathersofa',name:'Brown leather sofa',x:-118.5,z:9,rot:0,w:84,d:40,h:32,color:'#6e4224'},
   {type:'noguchi',name:'Noguchi-style glass coffee table',x:-118.5,z:64,rot:-0.2,w:50,d:36,h:16,color:'#5a3118'},
@@ -2747,7 +2763,7 @@ var PRESET=[
   
   {type:'globelamp',name:'Globe floor lamp',x:-66,z:-4,rot:0,w:22,d:22,h:66,color:'#d4d8db'},
   {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e'},
-  {type:'lamp',name:'Floor lamp',x:-36,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
+  {type:'lamp',name:'Floor lamp',x:-24,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
   {type:'plant',name:'Plant',x:-218,z:-10,rot:0,w:16,d:16,h:48,color:'#3f7a45'},
   {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f'},
   {type:'daybed',name:'Walnut daybed (under front window)',x:-207.5,z:47.5,rot:Math.PI/2,w:75,d:32,h:17,color:'#80461f'}
@@ -3507,7 +3523,8 @@ try{if(!localStorage.getItem('rp_tv_fp')){localStorage.setItem('rp_tv_fp','1');i
 try{if(!localStorage.getItem('rp_tv_cheat')){localStorage.setItem('rp_tv_cheat','1');items.forEach(function(c){if(c.type==='tvconsole'){c.x=-100;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_lamp_left')){localStorage.setItem('rp_lamp_left','1');items.forEach(function(c){if(c.type==='lamp'&&c.name==='Floor lamp'&&c.x<-150){c.x=-36;c.z=124;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_lamp_fix')){localStorage.setItem('rp_lamp_fix','1');items.forEach(function(c){if(c.type==='lamp'&&c.name==='Floor lamp'&&c.z>124&&c.x<-4){c.z=124;clampItem(c);buildGroup(c);}});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_basket')){localStorage.setItem('rp_basket','1');if(!items.some(function(c){return c.type==='basket';}))addItem({type:'basket',name:'Blanket basket',x:-153,z:122,rot:0,w:16,d:16,h:14,color:'#b08a55'});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_basket')){localStorage.setItem('rp_basket','1');if(!items.some(function(c){return c.type==='basket';}))addItem({type:'basket',name:'Blanket basket',x:-46,z:122,rot:0,w:16,d:16,h:14,color:'#b08a55'});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_basket_left')){localStorage.setItem('rp_basket_left','1');items.forEach(function(c){if(c.type==='basket'){c.x=-46;clampItem(c);buildGroup(c);}if(c.type==='lamp'&&c.name==='Floor lamp'&&c.x>-60&&c.x<-4){c.x=-24;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
