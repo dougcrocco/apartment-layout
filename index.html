@@ -2705,7 +2705,7 @@ var PRESET=[
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'credenza',name:'Rosewood sideboard (88 x 20 in)',x:65,z:170,rot:Math.PI,w:88,d:20,h:30,color:'#6b2e17',rosewood:true},
+  {type:'credenza',name:'Rosewood sideboard (88 x 20 x 32 in)',x:65,z:170,rot:Math.PI,w:88,d:20,h:32,color:'#6b2e17',rosewood:true},
   {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'MCM desk',x:-19,z:-2,rot:-Math.PI/2,w:56,d:20,h:30,color:'#9a5a2a'},
@@ -3468,7 +3468,7 @@ function syncChairs(){
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
 try{if(!localStorage.getItem('rp_rosewood')){localStorage.setItem('rp_rosewood','1');items.forEach(function(c){if(c.type==='credenza'&&c.x>0&&c.x<130&&c.z>140){c.rosewood=true;c.name='Rosewood sideboard (79 in)';c.w=79;c.d=18;c.h=30;c.color='#6b2e17';c.x=65;buildGroup(c);}});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_rose88b')){localStorage.setItem('rp_rose88b','1');items.forEach(function(c){if(c.type==='credenza'&&c.rosewood){c.w=88;c.d=20;c.z=170;c.name='Rosewood sideboard (88 x 20 in)';buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_rose88c')){localStorage.setItem('rp_rose88c','1');items.forEach(function(c){if(c.type==='credenza'&&c.rosewood){c.w=88;c.d=20;c.h=32;c.z=170;c.name='Rosewood sideboard (88 x 20 x 32 in)';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
