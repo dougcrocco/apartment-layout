@@ -2962,7 +2962,7 @@ function toggleTableShape(){
     t._round={w:t.w,d:t.d,z:t.z,name:t.name,leaf:t.leaf,rugz:rug?rug.z:null,chairs:chairs.map(function(c){return {id:c.id,x:c.x,z:c.z,rot:c.rot};})};
     t.rect=true;t.w=34;t.d=63; /* stays centred on the living-room arch (z 68) */
     t.name='Mid-century table with sculpted base (63 x 34 in)';delete t.leaf;
-    var spots=[[t.x-24,t.z-15,Math.PI/2],[t.x-24,t.z+15,Math.PI/2],[t.x+24,t.z-15,-Math.PI/2],[t.x+24,t.z+15,-Math.PI/2],[t.x,t.z-38,0],[t.x,t.z+38,Math.PI]];
+    var spots=[[t.x-21,t.z-13,Math.PI/2],[t.x-21,t.z+13,Math.PI/2],[t.x+21,t.z-13,-Math.PI/2],[t.x+21,t.z+13,-Math.PI/2]]; /* four chairs, pushed in, two per long side */
     spots.forEach(function(sp,i){var c=chairs[i];if(!c){c=addItem(Object.assign({},chairs[0],{id:undefined}));delete c.extraLeaf;c.extraRect=true;}c.x=sp[0];c.z=sp[1];c.rot=sp[2];buildGroup(c);});
     if(rug){rug._round={round:rug.round,w:rug.w,d:rug.d,name:rug.name};rug.round=false;rug.w=96;rug.d=120;rug.rot=0;rug.z=t.z;rug.name="Striped-border flatweave rug (8' x 10')";buildGroup(rug);}
   }else{
@@ -2975,7 +2975,7 @@ function toggleTableShape(){
   buildGroup(t);_tst[t.id]=tstate(t); /* chairs were placed by hand: stop the chair-follows-table sync from re-tucking them */
   save();
   var b=document.getElementById('btnTableShape');if(b)b.classList.toggle('on',toRect);
-  toast(toRect?'63 × 34″ table, seats six, on an 8 × 10 rug':'Back to the 54″ round table');
+  toast(toRect?'63 × 34″ table with four chairs, on an 8 × 10 rug':'Back to the 54″ round table');
 }
 (function(){var b=document.getElementById('btnTableShape');if(b){b.addEventListener('click',function(e){e.preventDefault();toggleTableShape();});
   var t=items.filter(function(a){return a.type==='mcmtable';})[0];if(t&&t.rect)b.classList.add('on');}})();
@@ -3418,7 +3418,7 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
-try{if(!localStorage.getItem('rp_show_rect3')){localStorage.setItem('rp_show_rect3','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
+try{if(!localStorage.getItem('rp_show_rect4')){localStorage.setItem('rp_show_rect4','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>
