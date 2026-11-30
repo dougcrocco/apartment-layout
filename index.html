@@ -2024,6 +2024,28 @@ BUILD.leaner=function(it){ /* tall leaner mirror: thin walnut frame, leaning bac
   BM(p,w-2*fw,h-2*fw,0.5,new THREE.MeshStandardMaterial({color:0x2c2622}),0,fw,-0.4);
   return g;
 };
+BUILD.appot=function(it){ /* Architectural Pottery-style planters on stands (1960s LA): 'cyl' = white glazed cylinder on a walnut 3-leg stand; 'bullet' = glazed bullet planter on a black iron tripod */
+  var g=new THREE.Group(),r=it.w/2,H=it.h;
+  if(it.style==='bullet'){
+    var iron=new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:0.5,metalness:0.4}),sh=H*0.45;
+    for(var k=0;k<3;k++){var a=k*Math.PI*2/3,lg=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,sh+1,6),iron);lg.position.set(Math.cos(a)*r*0.75,sh/2,Math.sin(a)*r*0.75);lg.rotation.set(Math.sin(a)*0.12,0,-Math.cos(a)*0.12);g.add(lg);}
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(r*0.7,0.25,6,24),iron);ring.rotation.x=Math.PI/2;ring.position.y=sh;g.add(ring);
+    var pts=[];for(var i=0;i<=16;i++){var t=i/16;pts.push(new THREE.Vector2(r*Math.sin(t*Math.PI/2)*0.98+0.01,(H-sh)*(t)));}
+    var pot=new THREE.Mesh(new THREE.LatheGeometry(pts.map(function(v,i){var t=i/16;return new THREE.Vector2(r*Math.pow(t,0.45),(H-sh)*t);}),32),new THREE.MeshStandardMaterial({color:it.color||0xc4562f,roughness:0.25}));pot.position.y=sh-1;pot.castShadow=true;g.add(pot);
+    var soil=new THREE.Mesh(new THREE.CircleGeometry(r*0.92,24),new THREE.MeshStandardMaterial({color:0x3a2a1c}));soil.rotation.x=-Math.PI/2;soil.position.y=H-1.6;g.add(soil);
+    var gm=new THREE.MeshStandardMaterial({color:0x5f8a4a,roughness:0.7});
+    [[0,0,6],[2,1,4.5],[-1.8,-1,5]].forEach(function(c){var m=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.3,c[2],10),gm);m.position.set(c[0],H-1.6+c[2]/2,c[1]);g.add(m);var tp=new THREE.Mesh(new THREE.SphereGeometry(1.1,10,8),gm);tp.position.set(c[0],H-1.6+c[2],c[1]);g.add(tp);}); /* little cactus cluster */
+  } else {
+    var wal=new THREE.MeshStandardMaterial({color:0x5a321a,roughness:0.45}),sh2=it.stand||14;
+    for(var k2=0;k2<3;k2++){var a2=k2*Math.PI*2/3+0.5,l2=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.4,sh2+0.5,8),wal);l2.position.set(Math.cos(a2)*r*0.85,sh2/2,Math.sin(a2)*r*0.85);l2.rotation.set(Math.sin(a2)*0.1,0,-Math.cos(a2)*0.1);g.add(l2);}
+    var tray=new THREE.Mesh(new THREE.CylinderGeometry(r*0.95,r*0.95,0.8,24),wal);tray.position.y=sh2;g.add(tray);
+    var pot2=new THREE.Mesh(new THREE.CylinderGeometry(r,r*0.9,H-sh2,32),new THREE.MeshStandardMaterial({color:it.color||0xf2efe8,roughness:0.22}));pot2.position.y=sh2+0.4+(H-sh2)/2;pot2.castShadow=true;g.add(pot2);
+    var lip=new THREE.Mesh(new THREE.TorusGeometry(r-0.2,0.3,6,32),pot2.material);lip.rotation.x=Math.PI/2;lip.position.y=H+0.4;g.add(lip);
+    var sm=new THREE.MeshStandardMaterial({color:0x3f6e3a,roughness:0.6,side:THREE.DoubleSide});
+    for(var b=0;b<9;b++){var L=10+Math.random()*12,bl=new THREE.Mesh(new THREE.PlaneGeometry(1.6,L),sm);var ang=b*0.7;bl.position.set(Math.cos(ang)*r*0.4,H+L/2-0.5,Math.sin(ang)*r*0.4);bl.rotation.set((Math.random()-0.5)*0.25,ang,(Math.random()-0.5)*0.2);g.add(bl);} /* snake plant blades */
+  }
+  return g;
+};
 BUILD.tvconsole=function(it){
   if(it.rosewood){ /* your 88 in rosewood sideboard used as the TV stand, with the 59 in TV on its stand on top */
     var g=BUILD.credenza(Object.assign({},it,{h:32})),tw=51.4,th=28.9;
@@ -2753,7 +2775,8 @@ var PRESET=[
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
   {type:'plant',name:'Tall plant (TV wall)',x:-171,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'leaner',name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128,rot:Math.PI,w:24,d:5,h:66,color:'#5a321a'},
-  {type:'plant',name:'Low plant (by the leaner)',x:-50,z:121,rot:0,w:11,d:11,h:18,color:'#3f7a45'},
+  {type:'appot',name:'Architectural Pottery cylinder on walnut stand',x:-51,z:122,rot:0,w:10,d:10,h:28,stand:14,color:'#f2efe8',style:'cyl'},
+  {type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-15,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'},
   {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-100,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
   {type:'leathersofa',name:'Brown leather sofa',x:-118.5,z:9,rot:0,w:84,d:40,h:32,color:'#6e4224'},
   {type:'noguchi',name:'Noguchi-style glass coffee table',x:-118.5,z:64,rot:-0.2,w:50,d:36,h:16,color:'#5a3118'},
@@ -3525,7 +3548,10 @@ try{if(!localStorage.getItem('rp_basket_left')){localStorage.setItem('rp_basket_
 try{if(!localStorage.getItem('rp_leaner')){localStorage.setItem('rp_leaner','1');
   items.filter(function(c){return c.type==='basket'||(c.type==='lamp'&&c.name==='Floor lamp');}).slice().forEach(function(c){removeItem(c.id);});
   if(!items.some(function(c){return c.type==='leaner';}))addItem({type:'leaner',name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128,rot:Math.PI,w:24,d:5,h:66,color:'#5a321a'});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_lowplant')){localStorage.setItem('rp_lowplant','1');if(!items.some(function(c){return c.name==='Low plant (by the leaner)';}))addItem({type:'plant',name:'Low plant (by the leaner)',x:-50,z:121,rot:0,w:11,d:11,h:18,color:'#3f7a45'});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_lowplant')){localStorage.setItem('rp_lowplant','1');save();}}catch(e){}
+try{if(!localStorage.getItem('rp_appot')){localStorage.setItem('rp_appot','1');
+  items.filter(function(c){return c.name==='Low plant (by the leaner)';}).slice().forEach(function(c){removeItem(c.id);});
+  if(!items.some(function(c){return c.type==='appot';})){addItem({type:'appot',name:'Architectural Pottery cylinder on walnut stand',x:-51,z:122,rot:0,w:10,d:10,h:28,stand:14,color:'#f2efe8',style:'cyl'});addItem({type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-15,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'});}save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
