@@ -3392,6 +3392,7 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
+try{if(!localStorage.getItem('rp_show_rect')){localStorage.setItem('rp_show_rect','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t&&!_t.rect)toggleTableShape();}}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>
