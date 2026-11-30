@@ -2719,7 +2719,7 @@ var PRESET=[
   /* living room */
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
   {type:'plant',name:'Tall plant (TV wall)',x:-171,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
-  {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-115.5,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
+  {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-100,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
   {type:'leathersofa',name:'Brown leather sofa',x:-118.5,z:9,rot:0,w:84,d:40,h:32,color:'#6e4224'},
   {type:'noguchi',name:'Noguchi-style glass coffee table',x:-118.5,z:64,rot:-0.2,w:50,d:36,h:16,color:'#5a3118'},
   
@@ -3483,6 +3483,7 @@ try{if(!localStorage.getItem('rp_hutch_din')){localStorage.setItem('rp_hutch_din
   else if(c.type==='credenza'&&c.x>0&&c.x<130&&c.z>140){c.x=-40.5;c.z=123;c.rot=Math.PI;c.name='Walnut sideboard (60 in, beside TV)';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_no_sb60')){localStorage.setItem('rp_no_sb60','1');items.filter(function(c){return c.type==='credenza'&&!c.rosewood;}).slice().forEach(function(c){removeItem(c.id);});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_tv_fp')){localStorage.setItem('rp_tv_fp','1');items.forEach(function(c){if(c.type==='tvconsole'){c.x=-115.5;buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_tv_cheat')){localStorage.setItem('rp_tv_cheat','1');items.forEach(function(c){if(c.type==='tvconsole'){c.x=-100;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
