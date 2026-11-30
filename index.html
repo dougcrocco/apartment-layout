@@ -1706,6 +1706,23 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.round&&it.pattern==='sunburst'){
+      /* indoor/outdoor flatweave (Rugs USA Striped Border, light brown): heathered tan centre, thin cream ring,
+         cream border with radiating light-brown stripes like a sunburst */
+      var hs=Math.max(0.25,it.h),N=1024,c=mkCanvas(N,N),x=c.getContext('2d'),R=N/2,k=N/it.w,rr=rng(73);
+      x.fillStyle='#c4ae88';x.fillRect(0,0,N,N);
+      var rIn=R-12*k;
+      x.fillStyle='#8f7553';x.beginPath();x.arc(R,R,rIn,0,Math.PI*2);x.fill();
+      for(var q=0;q<60000;q++){var px=rr()*N,py=rr()*N;if(Math.hypot(px-R,py-R)>rIn)continue;x.fillStyle=rr()<0.5?'rgba(80,62,40,0.18)':'rgba(220,200,165,0.2)';x.fillRect(px,py,3+rr()*7,1.2);}
+      x.strokeStyle='#d6c6a4';x.lineWidth=1.6*k;x.beginPath();x.arc(R,R,rIn+0.8*k,0,Math.PI*2);x.stroke();
+      x.lineWidth=0.5*k;x.beginPath();x.arc(R,R,rIn-1.6*k,0,Math.PI*2);x.stroke();
+      var n=120;x.strokeStyle='rgba(128,104,74,0.9)';x.lineWidth=0.9*k;x.lineCap='round';
+      for(var j=0;j<n;j++){var a=j/n*Math.PI*2,c1=Math.cos(a),s1=Math.sin(a),r0=rIn+2.6*k,r1=R-1.4*k;x.beginPath();x.moveTo(R+c1*r0,R+s1*r0);x.lineTo(R+c1*r1,R+s1*r1);x.stroke();}
+      for(var q2=0;q2<14000;q2++){var px2=rr()*N,py2=rr()*N,d2=Math.hypot(px2-R,py2-R);if(d2<rIn||d2>R)continue;x.fillStyle=rr()<0.5?'rgba(120,96,64,0.12)':'rgba(250,240,220,0.15)';x.fillRect(px2,py2,2,1.2);}
+      x.strokeStyle='#b39c78';x.lineWidth=0.8*k;x.beginPath();x.arc(R,R,R-0.6*k,0,Math.PI*2);x.stroke();
+      var txs=new THREE.CanvasTexture(c);txs.anisotropy=8;var sides=new THREE.MeshStandardMaterial({color:0xcbb894,roughness:1});
+      var os=new THREE.Mesh(new THREE.CylinderGeometry(it.w/2,it.w/2,hs,64),[sides,new THREE.MeshStandardMaterial({map:txs,color:0xd8cfc0,roughness:0.95}),sides]);os.position.y=hs/2;os.receiveShadow=true;
+      if(it.d&&it.d!==it.w)os.scale.z=it.d/it.w;g.add(os);return g;}
     if(it.round&&it.pattern==='jute'){
       /* natural braided jute: tight concentric braided rings in mixed tans, darker binding ring at the edge */
       var hhj=Math.max(0.5,it.h),N=1024,c=mkCanvas(N,N),x=c.getContext('2d'),R=N/2,k=N/it.w,rr=rng(57);
@@ -2584,7 +2601,7 @@ var CATALOG=[
   {type:'box',name:'Custom box',w:24,d:24,h:24,color:'#8a8a8a'}
 ];
 var PRESET=[
-  {type:'rug',name:'Natural braided jute oval rug (8x10)',x:65,z:68,rot:0,w:96,d:120,h:0.6,color:'#b89a6a',round:true,pattern:'jute'},
+  {type:'rug',name:'Sunburst border flatweave rug (8\' round)',x:65,z:68,rot:0,w:96,d:96,h:0.3,color:'#a88f6c',round:true,pattern:'sunburst'},
   {type:'mcmtable',name:'Round table with leaf (54″ round, 72″ with leaf)',x:65,z:68,rot:0,w:54,d:54,h:30,color:'#6b4423',leaf:18,leafIn:false},
   {type:'mcmchair',name:'Mustard chair',x:65,z:43,rot:0,w:18,d:19,h:32,color:'#d19a2a'},
   {type:'mcmchair',name:'Mustard chair',x:90,z:68,rot:-Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
@@ -2830,6 +2847,10 @@ function load(){
       var mgov=false;try{mgov=localStorage.getItem('rp_mig_rug_oval')==='1';}catch(e){}
       if(!mgov){arr.forEach(function(a){if(a.type==='rug'&&a.round&&a.pattern==='jute'&&a.x>0){a.w=96;a.d=120;a.name='Natural braided jute oval rug (8x10)';}});
         try{localStorage.setItem('rp_mig_rug_oval','1');localStorage.setItem('roomplanner.v29',JSON.stringify(arr));}catch(e){}}
+      /* dining rug becomes the 8' round light-brown striped-border (sunburst) indoor/outdoor flatweave (once) */
+      var mgsun=false;try{mgsun=localStorage.getItem('rp_mig_rug_sun')==='1';}catch(e){}
+      if(!mgsun){arr.forEach(function(a){if(a.type==='rug'&&a.round&&a.x>0&&a.z>20){a.w=96;a.d=96;a.h=0.3;a.pattern='sunburst';a.color='#a88f6c';a.name="Sunburst border flatweave rug (8' round)";}});
+        try{localStorage.setItem('rp_mig_rug_sun','1');localStorage.setItem('roomplanner.v29',JSON.stringify(arr));}catch(e){}}
       /* arc lamp replaced by a paper sculpture lamp on the other side of the couch */
       arr=arr.filter(function(a){return a.type!=='arclamp';});
       arr.forEach(addItem);
@@ -2841,7 +2862,7 @@ function load(){
   return false;
 }
 function loadPreset(){PRESET.forEach(function(p){addItem(Object.assign({},p));});}
-function markMigrated(){/* a fresh layout from the preset is already up to date: mark every one-time layout fix as done */try{localStorage.setItem('rp_mig_rug_oval','1');localStorage.setItem('rp_mig_barcart','1');localStorage.setItem('rp_mig_barcart_round','1');localStorage.setItem('rp_mig_chairs4','1');localStorage.setItem('rp_mig_chairs_even','1');localStorage.setItem('rp_mig_chest','1');localStorage.setItem('rp_mig_chest_living','1');localStorage.setItem('rp_mig_chest_pull','1');localStorage.setItem('rp_mig_daybed','1');localStorage.setItem('rp_mig_daybed2','1');localStorage.setItem('rp_mig_desk56','1');localStorage.setItem('rp_mig_desk_back','1');localStorage.setItem('rp_mig_deskchair_in','1');localStorage.setItem('rp_mig_deskhutch2','1');localStorage.setItem('rp_mig_dining_arch','1');localStorage.setItem('rp_mig_dining_centre','1');localStorage.setItem('rp_mig_dining_plants','1');localStorage.setItem('rp_mig_dining_rug','1');localStorage.setItem('rp_mig_dining_rug_rust','1');localStorage.setItem('rp_mig_leaf_table','1');localStorage.setItem('rp_mig_leathersofa','1');localStorage.setItem('rp_mig_living_rug_undo','1');localStorage.setItem('rp_mig_living_style','1');localStorage.setItem('rp_mig_narrowbook_art','1');localStorage.setItem('rp_mig_oval_table','1');localStorage.setItem('rp_mig_pouf_only','1');localStorage.setItem('rp_mig_rug_jute','1');localStorage.setItem('rp_mig_rug_pattern','1');localStorage.setItem('rp_mig_swivel_table','1');localStorage.setItem('rp_mig_table_centre','1');localStorage.setItem('rp_mig_table_win','1');}catch(e){}}
+function markMigrated(){/* a fresh layout from the preset is already up to date: mark every one-time layout fix as done */try{localStorage.setItem('rp_mig_rug_sun','1');localStorage.setItem('rp_mig_rug_oval','1');localStorage.setItem('rp_mig_barcart','1');localStorage.setItem('rp_mig_barcart_round','1');localStorage.setItem('rp_mig_chairs4','1');localStorage.setItem('rp_mig_chairs_even','1');localStorage.setItem('rp_mig_chest','1');localStorage.setItem('rp_mig_chest_living','1');localStorage.setItem('rp_mig_chest_pull','1');localStorage.setItem('rp_mig_daybed','1');localStorage.setItem('rp_mig_daybed2','1');localStorage.setItem('rp_mig_desk56','1');localStorage.setItem('rp_mig_desk_back','1');localStorage.setItem('rp_mig_deskchair_in','1');localStorage.setItem('rp_mig_deskhutch2','1');localStorage.setItem('rp_mig_dining_arch','1');localStorage.setItem('rp_mig_dining_centre','1');localStorage.setItem('rp_mig_dining_plants','1');localStorage.setItem('rp_mig_dining_rug','1');localStorage.setItem('rp_mig_dining_rug_rust','1');localStorage.setItem('rp_mig_leaf_table','1');localStorage.setItem('rp_mig_leathersofa','1');localStorage.setItem('rp_mig_living_rug_undo','1');localStorage.setItem('rp_mig_living_style','1');localStorage.setItem('rp_mig_narrowbook_art','1');localStorage.setItem('rp_mig_oval_table','1');localStorage.setItem('rp_mig_pouf_only','1');localStorage.setItem('rp_mig_rug_jute','1');localStorage.setItem('rp_mig_rug_pattern','1');localStorage.setItem('rp_mig_swivel_table','1');localStorage.setItem('rp_mig_table_centre','1');localStorage.setItem('rp_mig_table_win','1');}catch(e){}}
 
 
 /* ---------- properties panel ---------- */
