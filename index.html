@@ -1490,9 +1490,9 @@ mkDoor(room,{x:-1,z:171,w:30,h:79.5,color:'#8d9f80',flat:true,knob:0xc9a24a,a0:M
 })();
 /* dining light switch: 5 in from the hall arch (arch edge at z 140) */B(room,0.6,4.6,2.8,'#efe7d8',129.7,47,133.6);
 B(room,0.6,8,14,'#ece8e0',129.7,5,108);
-/* starburst mirror over the credenza */
+/* starburst mirror over the walnut sideboard in the living room */
 (function(){
-  var g=new THREE.Group();g.position.set(65,64,179.2);g.rotation.y=Math.PI;room.add(g);
+  var g=new THREE.Group();g.position.set(-40.5,62,130.3);g.rotation.y=Math.PI;room.add(g); /* now over the 60 in sideboard beside the TV */
   var brass=new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.8,roughness:0.35});
   var disc=new THREE.Mesh(new THREE.CylinderGeometry(7,7,0.8,32),new THREE.MeshStandardMaterial({color:0xcfd8d8,metalness:0.9,roughness:0.1}));
   disc.rotation.x=Math.PI/2;g.add(disc);
@@ -2711,7 +2711,7 @@ var PRESET=[
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'credenza',name:'Walnut sideboard (60 in)',x:65,z:171,rot:Math.PI,w:60,d:18,h:30,color:'#6b4423'},
+  {type:'credenza',name:'Walnut sideboard (60 in, beside TV)',x:-40.5,z:123,rot:Math.PI,w:60,d:18,h:30,color:'#6b4423'},
   {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'MCM desk',x:-19,z:-2,rot:-Math.PI/2,w:56,d:20,h:30,color:'#9a5a2a'},
@@ -2729,7 +2729,7 @@ var PRESET=[
   {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e'},
   {type:'lamp',name:'Floor lamp',x:-212,z:150,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
   {type:'plant',name:'Plant',x:-218,z:-10,rot:0,w:16,d:16,h:48,color:'#3f7a45'},
-  {type:'hutch',name:'Walnut hutch (beside TV)',x:-45,z:124,rot:Math.PI,w:40,d:16,h:68,color:'#80461f'},
+  {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f'},
   {type:'daybed',name:'Walnut daybed (under front window)',x:-207.5,z:47.5,rot:Math.PI/2,w:75,d:32,h:17,color:'#80461f'}
 ];
 
@@ -3479,6 +3479,9 @@ try{if(!localStorage.getItem('rp_rose_tv')){localStorage.setItem('rp_rose_tv','1
   if(c.type==='credenza'&&c.rosewood){delete c.rosewood;c.name='Walnut sideboard (60 in)';c.w=60;c.d=18;c.h=30;c.z=171;c.x=65;c.color='#6b4423';buildGroup(c);}
   else if(c.type==='tvconsole'){c.rosewood=true;c.name='Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV';c.w=88;c.d=20;c.h=63;c.z=c.z-1;c.color='#6b2e17';buildGroup(c);}
   else if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-171;c.z=116;buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_hutch_din')){localStorage.setItem('rp_hutch_din','1');items.forEach(function(c){
+  if(c.type==='hutch'&&c.x<0&&c.x>-90){c.x=65;c.z=172;c.rot=Math.PI;c.name='Walnut hutch (dining)';buildGroup(c);}
+  else if(c.type==='credenza'&&c.x>0&&c.x<130&&c.z>140){c.x=-40.5;c.z=123;c.rot=Math.PI;c.name='Walnut sideboard (60 in, beside TV)';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
