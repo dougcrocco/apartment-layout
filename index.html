@@ -2782,7 +2782,8 @@ var PRESET=[
   {type:'plant',name:'Tall plant (TV wall)',x:-171,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'leaner',name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128,rot:Math.PI,w:24,d:5,h:66,color:'#5a321a'},
   {type:'appot',name:'Architectural Pottery cylinder on walnut stand',x:-51,z:122,rot:0,w:10,d:10,h:28,stand:14,color:'#f2efe8',style:'cyl'},
-  {type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-15,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'},
+  {type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-152,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'},
+  {type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
   {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-100,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
   {type:'leathersofa',name:'Brown leather sofa',x:-118.5,z:9,rot:0,w:84,d:40,h:32,color:'#6e4224'},
   {type:'noguchi',name:'Noguchi-style glass coffee table',x:-118.5,z:64,rot:-0.2,w:50,d:36,h:16,color:'#5a3118'},
@@ -3559,6 +3560,9 @@ try{if(!localStorage.getItem('rp_appot')){localStorage.setItem('rp_appot','1');
   items.filter(function(c){return c.name==='Low plant (by the leaner)';}).slice().forEach(function(c){removeItem(c.id);});
   if(!items.some(function(c){return c.type==='appot';})){addItem({type:'appot',name:'Architectural Pottery cylinder on walnut stand',x:-51,z:122,rot:0,w:10,d:10,h:28,stand:14,color:'#f2efe8',style:'cyl'});addItem({type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-15,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'});}save();}}catch(e){}
 try{if(!localStorage.getItem('rp_hide_chest')){localStorage.setItem('rp_hide_chest','1');items.forEach(function(c){if(c.type==='chest'){c.hidden=true;buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch','1');
+  items.forEach(function(c){if(c.type==='appot'&&c.style==='bullet'){c.x=-152;c.z=124;clampItem(c);buildGroup(c);}});
+  if(!items.some(function(c){return c.type==='lamp'&&c.name==='Floor lamp';}))addItem({type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
