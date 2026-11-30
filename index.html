@@ -110,7 +110,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnStart" title="Back to the front door: daytime, curtains open, table round, planned colours">↺ Start over</button>
     <button class="chip" id="btnCurt" title="Open or close all curtains (C)">Curtains</button>
     <button class="chip" id="btnNight" title="Day / night (N)">Night</button>
-    <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout: sofa floated toward the TV, swivel chairs by the fireplace, desk out (and back)">My living layout</button>
+    <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" title="Add or remove the dining table leaf (L)">Table leaf</button>
     <button class="chip" id="btnNow" title="Flip between today's wall colours and the planned ones">Planned colours</button>
@@ -3104,20 +3104,29 @@ function toggleTableShape(){
   toast(toRect?'63 × 34″ table with four chairs, on an 8 × 10 rug':'Back to the 54″ round table');
 }
 /* Claude's suggested living-room layout, on a toggle: everything it touches is remembered and put back */
-var ML_PLAN={leathersofa:{x:-118.5,z:30,rot:0},noguchi:{x:-118.5,z:84,rot:0},globelamp:{x:-196,z:-20},rug:{x:-115,z:58,w:144,d:108,rot:0},desk:{hidden:true},deskchair:{hidden:true}};
-function mlKey(c){if(c.x>-4)return null;if(c.type==='mcmchair'&&/desk/i.test(c.name))return 'deskchair';if(c.type==='rug'&&c.name==='Living rug')return 'rug';return ML_PLAN[c.type]&&c.type!=='rug'?c.type:null;}
+var ML_PLAN={sofa:{x:-118.5,z:24,rot:0},coffee:{x:-118.5,z:76,rot:0},globelamp:{x:-206,z:28},rug:{x:-118,z:60,w:144,d:108,rot:0},desk:{hidden:true},deskchair:{hidden:true},daybed:{hidden:true}};
+function mlKey(c){if(c.x>-4||c.mlAdd)return null;var t=c.type;
+  if(/chair/.test(t)&&/desk/i.test(c.name))return 'deskchair';
+  if(t==='rug')return (c.w||0)>=80?'rug':null;
+  if(/sofa|couch/.test(t))return 'sofa';
+  if(t==='noguchi'||/coffee/.test(t))return 'coffee';
+  if(t==='globelamp')return 'globelamp';
+  if(t==='desk')return 'desk';
+  if(t==='daybed')return 'daybed';
+  return null;}
 function mlOn(){return items.some(function(c){return c._ml;});}
 function toggleMyLayout(){
   var on=mlOn();
   if(!on){
     items.forEach(function(c){var k=mlKey(c);if(!k)return;var pl=ML_PLAN[k];c._ml={x:c.x,z:c.z,rot:c.rot,w:c.w,d:c.d,hidden:!!c.hidden};Object.keys(pl).forEach(function(f){c[f]=pl[f];});buildGroup(c);});
-    [[-165,-12,Math.PI+0.52],[-68,-12,Math.PI-0.52]].forEach(function(p){var a=addItem({type:'swivel',name:'Leather swivel chair (by the fireplace)',x:p[0],z:p[1],rot:p[2],w:31,d:31,h:31,color:'#b9743a'});a.mlAdd=true;a._ml={added:true};});
+    [[-178,64,Math.PI/2-0.25]].forEach(function(p){var a=addItem({type:'swivel',name:'Leather lounge swivel chair (new)',x:p[0],z:p[1],rot:p[2],w:31,d:31,h:31,color:'#b9743a'});a.mlAdd=true;a._ml={added:true};});
   }else{
     items.filter(function(c){return c.mlAdd;}).slice().forEach(function(c){removeItem(c.id);});
     items.forEach(function(c){if(!c._ml)return;var o=c._ml;c.x=o.x;c.z=o.z;c.rot=o.rot;c.w=o.w;c.d=o.d;if(o.hidden)c.hidden=true;else delete c.hidden;delete c._ml;buildGroup(c);});
   }
   save();var b=document.getElementById('btnMyLayout');if(b)b.classList.toggle('on',!on);
-  toast(!on?'Claude’s layout: sofa toward the TV, swivel chairs by the fire, desk out':'Back to your layout');
+  try{setView('walk');px=-15;pz=60;yaw=1.25;pitch=-0.25;}catch(e){} /* look at the living room so the change is visible */
+  toast(!on?'Claude’s layout: sofa off the fireplace, lounge chair by the window, daybed and desk out':'Back to your layout');
 }
 (function(){var b=document.getElementById('btnMyLayout');if(b){b.addEventListener('click',function(e){e.preventDefault();toggleMyLayout();});setTimeout(function(){b.classList.toggle('on',mlOn());},0);}})();
 (function(){var b=document.getElementById('btnTableShape');if(b){b.addEventListener('click',function(e){e.preventDefault();toggleTableShape();});
