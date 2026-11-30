@@ -748,23 +748,32 @@ if(window.__livSkin)window.__livSkin();if(window.__archLine)window.__archLine();
   var hn=makeWall(362-136,[{x:30,y:0,w:32,h:80,r:0},{x:148,y:0,w:30,h:80,r:0}],6,creamMat);hn.position.set(136,0,HZ0-6);room.add(hn);
   /* passage to bedroom 1 (x 362-398): open to the ceiling, no frame or door on the hall side */
   mkDoor(room,{x:284.6,z:113.2,w:29,a0:0,a1:1.45,open:true,block:[284,314,128,146]});
-  /* hall runners: Rugs USA Jaylene Trellis Plush Cloud washable runners in white (0.85 in pile, trellis carved into the pile, no fringe):
-     a 2'6" x 8' in the 108 in stretch from the dining arch to the hall door, and a 2'6" x 10' starting just past the bathroom door's swing */
+  /* hall runners: Rugs USA Shaggy Lattice Tassel runners in light grey (0.85 in high-low pile, cream raised lattice over grey diamonds,
+     tasselled ends): a 2'6" x 8' in the 108 in stretch from the dining arch to the hall door, and a 2'6" x 12' from just past the bathroom door */
   (function(){
     var c=mkCanvas(256,768),g=c.getContext('2d');
-    g.fillStyle='#f3f1ec';g.fillRect(0,0,256,768);
-    for(var n=0;n<16000;n++){var r=Math.random();g.fillStyle=r<0.6?'rgba(255,255,255,0.6)':'rgba(200,196,188,0.28)';g.fillRect(Math.random()*256,Math.random()*768,1+Math.random()*2,1+Math.random()*2);}
-    /* carved trellis: thin soft shadow grooves with a light edge, two diamonds across */
-    var cw=128,rh=cw*1.35;
-    function groove(x0,y0,x1,y1){g.lineCap='round';g.strokeStyle='rgba(150,145,135,0.55)';g.lineWidth=3.2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
-      g.strokeStyle='rgba(255,255,255,0.8)';g.lineWidth=1.2;g.beginPath();g.moveTo(x0+1.6,y0+1.2);g.lineTo(x1+1.6,y1+1.2);g.stroke();}
-    for(var y=-rh;y<768+rh;y+=rh){for(var x=-cw;x<=256+cw;x+=cw){groove(x,y,x+cw,y+rh);groove(x+cw,y,x,y+rh);}}
+    g.fillStyle='#d9d6d0';g.fillRect(0,0,256,768);
+    for(var n=0;n<14000;n++){var r=Math.random();g.fillStyle=r<0.55?'rgba(250,248,244,0.55)':'rgba(150,148,144,0.28)';g.fillRect(Math.random()*256,Math.random()*768,1+Math.random()*2.5,1+Math.random()*1.5);}
+    var cw=256/3,rh=cw*1.25;
+    /* grey low-pile diamonds with horizontal streaky texture */
+    for(var y=0;y<768+rh;y+=rh){for(var col=0;col<3;col++){var cx=col*cw+cw/2,cy=y+((col%2)?rh/2:0);
+      g.fillStyle='rgba(130,128,124,0.55)';g.beginPath();g.moveTo(cx,cy-rh*0.3);g.lineTo(cx+cw*0.3,cy);g.lineTo(cx,cy+rh*0.3);g.lineTo(cx-cw*0.3,cy);g.closePath();g.fill();
+      for(var k=0;k<420;k++){var dx=(Math.random()-0.5)*cw*0.62,dy=(Math.random()-0.5)*rh*0.62;if(Math.abs(dx)/(cw*0.31)+Math.abs(dy)/(rh*0.31)>1)continue;
+        g.fillStyle=Math.random()<0.5?'rgba(90,88,84,0.5)':'rgba(235,232,226,0.5)';g.fillRect(cx+dx,cy+dy,3+Math.random()*7,1.3);}}}
+    /* raised cream lattice lines */
+    function ridge(x0,y0,x1,y1){var L=Math.hypot(x1-x0,y1-y0),k=Math.ceil(L/1.5);for(var i=0;i<=k;i++){var t=i/k,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;
+      g.fillStyle='rgba(100,96,90,0.35)';g.fillRect(x+1.5,y+1.8,3.5,3.5);g.fillStyle='rgba(255,253,249,0.97)';g.beginPath();g.arc(x+(Math.random()-0.5)*2,y+(Math.random()-0.5)*2,3,0,7);g.fill();}}
+    for(var yy=-rh;yy<768+rh;yy+=rh/2){for(var xx=-cw;xx<=256+cw;xx+=cw){ridge(xx,yy,xx+cw/2,yy+rh/2);ridge(xx+cw/2,yy+rh/2,xx+cw,yy);}}
+    /* border bands of small chevrons near the ends */
+    [18,40,728,750].forEach(function(by){for(var x=6;x<250;x+=12){ridge(x,by,x+6,by+6);ridge(x+6,by+6,x+12,by);}});
     var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.rotation=Math.PI/2;t.center.set(0.5,0.5);
-    var mat=new THREE.MeshStandardMaterial({map:t,roughness:1}),edge=new THREE.MeshStandardMaterial({color:0xe9e6df,roughness:1});
+    var mat=new THREE.MeshStandardMaterial({map:t,roughness:1}),edge=new THREE.MeshStandardMaterial({color:0xe2ded6,roughness:1}),tasM=new THREE.MeshStandardMaterial({color:0xece8e0,roughness:1});
     var rw=30,rz=(HZ0+HZ1)/2,pile=0.85;
-    [[ (130+238)/2, 96 ],[ 318+60, 120 ]].forEach(function(rr2){
-      var top=new THREE.Mesh(new THREE.BoxGeometry(rr2[1],pile,rw),[edge,edge,mat,edge,edge,edge]);
-      top.position.set(rr2[0],pile/2,rz);top.receiveShadow=true;room.add(top);
+    [[ (130+238)/2, 96 ],[ 318+72, 144 ]].forEach(function(rr2){var cx=rr2[0],RL=rr2[1];
+      var top=new THREE.Mesh(new THREE.BoxGeometry(RL,pile,rw),[edge,edge,mat,edge,edge,edge]);
+      top.position.set(cx,pile/2,rz);top.receiveShadow=true;room.add(top);
+      [-1,1].forEach(function(sx){for(var q=0;q<=13;q++){var tz=rz-rw/2+1.2+q*(rw-2.4)/13,ts=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.25,2.6,5),tasM);
+        ts.rotation.z=Math.PI/2+(Math.random()-0.5)*0.25;ts.rotation.y=(Math.random()-0.5)*0.3;ts.position.set(cx+sx*(RL/2+1.2),0.3,tz);room.add(ts);}});
     });
   })();
   var hn2=makeWall(466-402,[],6,creamMat);hn2.position.set(402,0,HZ0-6);room.add(hn2);
