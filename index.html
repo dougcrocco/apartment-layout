@@ -1909,9 +1909,9 @@ BUILD.mcmtable=function(it){
   return g;
 };
 BUILD.mcmchair=function(it){
-  if(it.coronet){ /* your Coronet (Norquist / Stakmore) folding chairs, c. 1960s: walnut A-frame (one long member runs from the front foot up to the top of the back, a short rear leg meets it at a round hinge), caramel vinyl seat and wing-shaped back with four buttons (front = +z) */
+  if(it.coronet){ /* your Coronet (Norquist / Stakmore) folding chairs, c. 1960s: walnut A-frame (one long member runs from the front foot up to the top of the back, a short rear leg meets it at a round hinge), black leather seat and wing-shaped back with four buttons (front = +z) */
     var g=new THREE.Group(),W=it.w,H=it.h,sh=17;
-    var wal=new THREE.MeshStandardMaterial({color:0x7a4626,roughness:0.42}),vin=new THREE.MeshStandardMaterial({color:0x8e623f,roughness:0.4}),btn=new THREE.MeshStandardMaterial({color:0x6b4a2c,roughness:0.4,metalness:0.3});
+    var wal=new THREE.MeshStandardMaterial({color:0x7a4626,roughness:0.42}),vin=new THREE.MeshStandardMaterial({color:0x1c1a19,roughness:0.36,metalness:0.05}),btn=new THREE.MeshStandardMaterial({color:0x0e0d0c,roughness:0.3,metalness:0.2});
     function beam(a,b,w0,d0){var va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]),L=va.distanceTo(vb),m=new THREE.Mesh(new THREE.BoxGeometry(w0,L,d0),wal);
       m.position.copy(va).add(vb).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vb.clone().sub(va).normalize());m.castShadow=true;g.add(m);return m;}
     var hx=W/2-0.8,zf=7.5,zt=-8.5,zr=-9;           /* long member: floor at zf -> top at zt */
@@ -2680,10 +2680,10 @@ var CATALOG=[
 var PRESET=[
   {type:'rug',name:'Sunburst border flatweave rug (8\' round)',x:65,z:68,rot:0,w:96,d:96,h:0.3,color:'#a88f6c',round:true,pattern:'sunburst'},
   {type:'mcmtable',name:'Round table with leaf (54″ round, 72″ with leaf)',x:65,z:68,rot:0,w:54,d:54,h:30,color:'#6b4423',leaf:18,leafIn:false},
-  {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#8e623f',coronet:true},
-  {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#8e623f',coronet:true},
-  {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#8e623f',coronet:true},
-  {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#8e623f',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'credenza',name:'Walnut credenza',x:65,z:171,rot:Math.PI,w:60,d:18,h:30,color:'#6b4423'},
   {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
@@ -3446,7 +3446,7 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
-try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#8e623f';buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
 })();
