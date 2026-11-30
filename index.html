@@ -748,33 +748,30 @@ if(window.__livSkin)window.__livSkin();if(window.__archLine)window.__archLine();
   var hn=makeWall(362-136,[{x:30,y:0,w:32,h:80,r:0},{x:148,y:0,w:30,h:80,r:0}],6,creamMat);hn.position.set(136,0,HZ0-6);room.add(hn);
   /* passage to bedroom 1 (x 362-398): open to the ceiling, no frame or door on the hall side */
   mkDoor(room,{x:284.6,z:113.2,w:29,a0:0,a1:1.45,open:true,block:[284,314,128,146]});
-  /* hall runners: Rugs USA Moroccan Tasseled runners in off white (1.2 in shag, charcoal Moroccan diamonds, tasselled ends):
-     a 2'6" x 6' centred in the 108 in stretch from the dining arch to the hall door, and a 2'6" x 14' starting right outside the
-     bathroom door (the bathroom door opens into the bathroom, so it clears the rug) */
+  /* hall runners: Rugs USA Alexia Diamond Tasseled runners in rust (1.4 in shag, a column of stacked rust/brown diamonds on cream,
+     thin charcoal pinstripes, tasselled ends): a 2'6" x 6' centred in the stretch from the dining arch to the hall door, and a 2'6" x 12'
+     starting right outside the bathroom door (it opens into the bathroom) */
   (function(){
-    function shagTex(L){ /* L = runner length in inches; canvas is 10 px per inch along the length */
+    function shagTex(L){
       var W=300,H=L*10,c=mkCanvas(W,H),g=c.getContext('2d');
-      g.fillStyle='#ebe6dc';g.fillRect(0,0,W,H);
-      function ink(x,y,r,a){g.fillStyle='rgba(42,40,38,'+a+')';g.beginPath();g.arc(x,y,r,0,7);g.fill();}
-      function line(x0,y0,x1,y1,w){var Lg=Math.hypot(x1-x0,y1-y0),k=Math.ceil(Lg/2);for(var i=0;i<=k;i++){var t=i/k;for(var j=0;j<2;j++)ink(x0+(x1-x0)*t+(Math.random()-0.5)*w,y0+(y1-y0)*t+(Math.random()-0.5)*w,1.6+Math.random()*2,0.55+Math.random()*0.35);}}
-      /* dark end bands with small cream chevrons */
-      [[0,90],[H-90,H]].forEach(function(bd){for(var n=0;n<5000;n++)ink(Math.random()*W,bd[0]+Math.random()*(bd[1]-bd[0]),1.5+Math.random()*2,0.5);
-        for(var x=10;x<W;x+=30){g.strokeStyle='rgba(235,230,220,0.85)';g.lineWidth=4;g.beginPath();g.moveTo(x,bd[0]+60);g.lineTo(x+15,bd[0]+35);g.lineTo(x+30,bd[0]+60);g.stroke();}});
-      /* side borders: thin charcoal lines with a zigzag */
-      [[18,40],[W-40,W-18]].forEach(function(sd){line(sd[0],90,sd[0],H-90,3);line(sd[1],90,sd[1],H-90,3);for(var y=90;y<H-90;y+=36){line(sd[0],y,sd[1],y+18,3);line(sd[1],y+18,sd[0],y+36,3);}});
-      /* centre chain of large nested diamonds, with dark filled cores */
-      var cx=W/2,dh=150,dw=96;
-      for(var y=110;y+dh<H-100;y+=dh){var cy=y+dh/2;
-        [[1,1],[0.68,0.68]].forEach(function(f){line(cx,cy-dh/2*f[1],cx+dw*f[0],cy,4);line(cx+dw*f[0],cy,cx,cy+dh/2*f[1],4);line(cx,cy+dh/2*f[1],cx-dw*f[0],cy,4);line(cx-dw*f[0],cy,cx,cy-dh/2*f[1],4);});
-        for(var n2=0;n2<500;n2++){var dx=(Math.random()-0.5)*dw*0.6,dy=(Math.random()-0.5)*dh*0.3;if(Math.abs(dx)/(dw*0.3)+Math.abs(dy)/(dh*0.15)<1)ink(cx+dx,cy+dy,1.5+Math.random()*2,0.6);}
-        /* half diamonds toward the borders */
-        [-1,1].forEach(function(sg){var ex=cx+sg*(dw+10);line(ex,cy-30,ex+sg*30,cy,3);line(ex+sg*30,cy,ex,cy+30,3);});}
-      /* light speckle so it reads as shag */
-      for(var n3=0;n3<H*12;n3++){g.fillStyle=Math.random()<0.5?'rgba(255,252,246,0.35)':'rgba(60,58,54,0.12)';g.fillRect(Math.random()*W,Math.random()*H,1.5,1.5);}
+      g.fillStyle='#ece5d8';g.fillRect(0,0,W,H);
+      /* thin charcoal pinstripes running across, broken and sketchy */
+      for(var y=40;y<H-40;y+=34){for(var x=0;x<W;x+=3){if(Math.random()<0.7){g.fillStyle='rgba(40,36,32,'+(0.25+Math.random()*0.35)+')';g.fillRect(x,y+(Math.random()-0.5)*2,3,1.6);}}}
+      /* stacked diamonds: wide flat rhombuses touching tip to tip down the centre, rust shading to dark brown */
+      var dh=H/Math.max(6,Math.round(L/11)),dw=W*0.45,cx=W/2,cols=[[150,66,34],[128,52,28],[164,82,44],[110,44,26]];
+      for(var i=0,y0=28;y0+dh<=H-26;i++,y0+=dh){var cy=y0+dh/2,cc=cols[i%cols.length];
+        var gr=g.createLinearGradient(0,cy-dh/2,0,cy+dh/2);gr.addColorStop(0,'rgb('+Math.round(cc[0]*1.12)+','+Math.round(cc[1]*1.12)+','+Math.round(cc[2]*1.12)+')');gr.addColorStop(1,'rgb('+Math.round(cc[0]*0.7)+','+Math.round(cc[1]*0.7)+','+Math.round(cc[2]*0.7)+')');
+        g.fillStyle=gr;g.beginPath();g.moveTo(cx,cy-dh/2+1);g.lineTo(cx+dw,cy);g.lineTo(cx,cy+dh/2-1);g.lineTo(cx-dw,cy);g.closePath();g.fill();
+        for(var n=0;n<900;n++){var dx=(Math.random()-0.5)*2*dw,dy=(Math.random()-0.5)*dh;if(Math.abs(dx)/dw+Math.abs(dy)/(dh/2)>1)continue;
+          var sh=0.75+0.35*(dy/(dh/2)+1)/2+(Math.random()-0.5)*0.2;g.fillStyle='rgba('+Math.round(cc[0]*sh)+','+Math.round(cc[1]*sh)+','+Math.round(cc[2]*sh)+',0.85)';g.fillRect(cx+dx,cy+dy,2+Math.random()*2.5,1.5+Math.random()*2);}}
+      /* shag speckle */
+      for(var n3=0;n3<H*14;n3++){g.fillStyle=Math.random()<0.5?'rgba(255,250,242,0.3)':'rgba(60,40,30,0.12)';g.fillRect(Math.random()*W,Math.random()*H,1.5,1.5);}
+      /* plain cream end bands */
+      g.fillStyle='rgba(236,229,216,0.9)';g.fillRect(0,0,W,22);g.fillRect(0,H-22,W,22);
       var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.rotation=Math.PI/2;t.center.set(0.5,0.5);return t;}
-    var edge=new THREE.MeshStandardMaterial({color:0xe2ddd3,roughness:1}),tasM=new THREE.MeshStandardMaterial({color:0xece6da,roughness:1});
-    var rw=30,rz=(HZ0+HZ1)/2,pile=1.2;
-    [[ (130+238)/2, 72 ],[ 285+84, 168 ]].forEach(function(rr2){var cx=rr2[0],RL=rr2[1];
+    var edge=new THREE.MeshStandardMaterial({color:0xe4ddd0,roughness:1}),tasM=new THREE.MeshStandardMaterial({color:0xefe9de,roughness:1});
+    var rw=30,rz=(HZ0+HZ1)/2,pile=1.4;
+    [[ (130+238)/2, 72 ],[ 285+72, 144 ]].forEach(function(rr2){var cx=rr2[0],RL=rr2[1];
       var mat=new THREE.MeshStandardMaterial({map:shagTex(RL),roughness:1});
       var top=new THREE.Mesh(new THREE.BoxGeometry(RL,pile,rw),[edge,edge,mat,edge,edge,edge]);
       top.position.set(cx,pile/2,rz);top.receiveShadow=true;room.add(top);
