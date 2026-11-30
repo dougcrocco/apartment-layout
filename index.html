@@ -1991,6 +1991,26 @@ BUILD.credenza=function(it){
   [-w/3,0,w/3].forEach(function(cx){B(g,3.5,0.6,0.6,'#c9a24a',cx,lg+(h-lg)/2,d/2+0.3,{metalness:0.7,roughness:0.3});});
   return g;
 };
+BUILD.basket=function(it){ /* woven seagrass basket with rolled and folded throws */
+  var g=new THREE.Group(),r=it.w/2,h=it.h;
+  var c=mkCanvas(256,128),x=c.getContext('2d');x.fillStyle='#b08a55';x.fillRect(0,0,256,128);
+  for(var yy=0;yy<128;yy+=8)for(var xx=0;xx<256;xx+=8){var o=((yy/8)%2)*4;x.fillStyle=((xx/8+yy/8)%2)?'#9b7442':'#c49a62';x.fillRect(xx+o-2,yy,6,7);}
+  x.strokeStyle='rgba(70,45,20,0.35)';for(var yy2=0;yy2<128;yy2+=8){x.beginPath();x.moveTo(0,yy2);x.lineTo(256,yy2);x.stroke();}
+  var t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.repeat.set(3,1);
+  var wm=new THREE.MeshStandardMaterial({map:t,roughness:0.95,side:THREE.DoubleSide});
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(r,r*0.88,h,32,1,true),wm);body.position.y=h/2;body.castShadow=true;g.add(body);
+  var bot=new THREE.Mesh(new THREE.CircleGeometry(r*0.88,32),wm);bot.rotation.x=-Math.PI/2;bot.position.y=0.3;g.add(bot);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(r,0.6,8,32),new THREE.MeshStandardMaterial({color:0x8a6234,roughness:0.9}));rim.rotation.x=Math.PI/2;rim.position.y=h;g.add(rim);
+  [-1,1].forEach(function(sx){var hd=new THREE.Mesh(new THREE.TorusGeometry(1.6,0.45,6,12,Math.PI),rim.material);hd.position.set(sx*(r+0.1),h-2.2,0);hd.rotation.y=Math.PI/2;g.add(hd);});
+  function roll(col,rad,len,x0,y0,z0,ry){var m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,20),new THREE.MeshStandardMaterial({color:col,roughness:1}));m.rotation.z=Math.PI/2;m.castShadow=true;var p=new THREE.Group();p.add(m);p.position.set(x0,y0,z0);p.rotation.y=ry||0;g.add(p);return p;}
+  roll(0xece2cf,3.6,r*1.7,0,h+1.2,-2.2,0.25);   /* cream knit */
+  roll(0xc9962e,3.1,r*1.6,0.5,h+0.6,2.6,-0.35); /* mustard */
+  var rust=new THREE.MeshStandardMaterial({color:0xa4472a,roughness:1});
+  var fold=new THREE.Mesh(new THREE.BoxGeometry(r*1.5,1.6,7),rust);fold.position.set(-1,h+3.8,0.6);fold.rotation.set(0.15,0.6,0.08);g.add(fold);
+  var drape=new THREE.Mesh(new THREE.BoxGeometry(7,9,0.8),rust);drape.position.set(-r*0.55,h-2.5,r*0.75);drape.rotation.y=-0.6;g.add(drape);
+  for(var i=0;i<5;i++){var f=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,1.6,4),rust);f.position.set(-r*0.55-2.6+i*1.3*Math.cos(0.6),h-7.8,r*0.75+i*1.3*Math.sin(0.6));g.add(f);} /* tassels */
+  return g;
+};
 BUILD.tvconsole=function(it){
   if(it.rosewood){ /* your 88 in rosewood sideboard used as the TV stand, with the 59 in TV on its stand on top */
     var g=BUILD.credenza(Object.assign({},it,{h:32})),tw=51.4,th=28.9;
@@ -2719,6 +2739,7 @@ var PRESET=[
   /* living room */
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
   {type:'plant',name:'Tall plant (TV wall)',x:-171,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
+  {type:'basket',name:'Blanket basket',x:-153,z:122,rot:0,w:16,d:16,h:14,color:'#b08a55'},
   {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-100,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
   {type:'leathersofa',name:'Brown leather sofa',x:-118.5,z:9,rot:0,w:84,d:40,h:32,color:'#6e4224'},
   {type:'noguchi',name:'Noguchi-style glass coffee table',x:-118.5,z:64,rot:-0.2,w:50,d:36,h:16,color:'#5a3118'},
@@ -3486,6 +3507,7 @@ try{if(!localStorage.getItem('rp_tv_fp')){localStorage.setItem('rp_tv_fp','1');i
 try{if(!localStorage.getItem('rp_tv_cheat')){localStorage.setItem('rp_tv_cheat','1');items.forEach(function(c){if(c.type==='tvconsole'){c.x=-100;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_lamp_left')){localStorage.setItem('rp_lamp_left','1');items.forEach(function(c){if(c.type==='lamp'&&c.name==='Floor lamp'&&c.x<-150){c.x=-36;c.z=124;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_lamp_fix')){localStorage.setItem('rp_lamp_fix','1');items.forEach(function(c){if(c.type==='lamp'&&c.name==='Floor lamp'&&c.z>124&&c.x<-4){c.z=124;clampItem(c);buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_basket')){localStorage.setItem('rp_basket','1');if(!items.some(function(c){return c.type==='basket';}))addItem({type:'basket',name:'Blanket basket',x:-153,z:122,rot:0,w:16,d:16,h:14,color:'#b08a55'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
