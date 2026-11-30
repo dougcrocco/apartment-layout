@@ -3203,7 +3203,7 @@ window.addEventListener('resize',resize);
 function updateHud(){
   var t;
   if(grab&&getSel()){t='<b>Moving '+getSel().name+'</b> · WASD slide · Q/E turn · G or Esc to finish';}
-  else if(view==='walk'){t='<b>WASD</b> / <b>arrow keys</b> walk (left/right arrows turn) · <b>trackpad scroll</b> look up/down · <b>Shift</b> run · <b>E</b> or click a door to open/close · on a phone: swipe to look, <b>double-tap</b> to step forward · <b>C</b> curtains · <b>N</b> night · <b>L</b> table leaf · click furniture to select · <b>Tab</b> plan view';}
+  else if(view==='walk'){t='<b>WASD</b> / <b>arrow keys</b> walk (left/right arrows turn) · <b>trackpad scroll</b> look up/down · <b>Shift</b> run · <b>E</b> or click a door to open/close · on a phone: swipe to look, <b>double-tap</b> to step forward · <b>C</b> curtains · <b>N</b> night · click furniture to select · <b>Tab</b> plan view';}
   else{t='<b>Plan view</b> · drag furniture to move · <b>R</b> rotate · <b>Del</b> remove · <b>Tab</b> walk view';}
   $('hudText').innerHTML=t;
 }
