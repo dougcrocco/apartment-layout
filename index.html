@@ -1505,7 +1505,7 @@ B(room,0.6,8,14,'#ece8e0',129.7,5,108);
 })();
 /* paper drum pendant over the dining table: your 20 in ribbed drum, bottom 32 in above the tabletop, glowing warm, on a black cord */
 (function(){
-  var g=new THREE.Group();g.position.set(65,0,68);ceilGroup.add(g);
+  var g=new THREE.Group();g.position.set(67,0,68);ceilGroup.add(g);
   var bot=62,dr=10,dh=12;
   var cord=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,120-(bot+dh),6),new THREE.MeshStandardMaterial({color:0x151515}));cord.position.y=(bot+dh)+(120-(bot+dh))/2;g.add(cord);
   var c=mkCanvas(256,96),cg=c.getContext('2d');cg.fillStyle='#fbf3df';cg.fillRect(0,0,256,96);
@@ -2959,15 +2959,15 @@ function toggleTableShape(){
   var chairs=items.filter(function(a){return a.type==='mcmchair'&&Math.hypot(a.x-t.x,a.z-t.z)<70&&!/desk/i.test(a.name);});
   var toRect=!t.rect;
   if(toRect){
-    t._round={w:t.w,d:t.d,z:t.z,name:t.name,leaf:t.leaf,rugz:rug?rug.z:null,chairs:chairs.map(function(c){return {id:c.id,x:c.x,z:c.z,rot:c.rot};})};
-    t.rect=true;t.w=34;t.d=63; /* stays centred on the living-room arch (z 68) */
+    t._round={w:t.w,d:t.d,x:t.x,z:t.z,name:t.name,leaf:t.leaf,rugz:rug?rug.z:null,chairs:chairs.map(function(c){return {id:c.id,x:c.x,z:c.z,rot:c.rot};})};
+    t.rect=true;t.w=34;t.d=63;t.x+=2; /* stays centred on the living-room arch (z 68); nudged 2 in toward the hall to open up the arch-side walkway */
     t.name='Mid-century table with sculpted base (63 x 34 in)';delete t.leaf;
     var spots=[[t.x-18,t.z,Math.PI/2],[t.x+18,t.z,-Math.PI/2],[t.x,t.z-32,0],[t.x,t.z+32,Math.PI]]; /* four chairs pushed in, one on each side */
     spots.forEach(function(sp,i){var c=chairs[i];if(!c){c=addItem(Object.assign({},chairs[0],{id:undefined}));delete c.extraLeaf;c.extraRect=true;}c.x=sp[0];c.z=sp[1];c.rot=sp[2];buildGroup(c);});
-    if(rug){rug._round={round:rug.round,w:rug.w,d:rug.d,name:rug.name};rug.round=false;rug.w=96;rug.d=120;rug.rot=0;rug.z=t.z;rug.name="Striped-border flatweave rug (8' x 10')";buildGroup(rug);}
+    if(rug){rug._round={round:rug.round,w:rug.w,d:rug.d,name:rug.name};rug.round=false;rug.w=96;rug.d=120;rug.rot=0;rug.z=t.z;rug.x=65;rug.name="Striped-border flatweave rug (8' x 10')";buildGroup(rug);}
   }else{
     var o=t._round||{w:54,d:54,name:'Round table with leaf (54″ round, 72″ with leaf)',leaf:18,chairs:[]};
-    t.rect=false;t.w=o.w;t.d=o.d;if(o.z!=null)t.z=o.z;t.name=o.name;t.leaf=o.leaf||18;t.leafIn=false;delete t._round;
+    t.rect=false;t.w=o.w;t.d=o.d;if(o.z!=null)t.z=o.z;if(o.x!=null)t.x=o.x;t.name=o.name;t.leaf=o.leaf||18;t.leafIn=false;delete t._round;
     items.filter(function(a){return a.extraRect;}).slice().forEach(function(a){removeItem(a.id);});
     (o.chairs||[]).forEach(function(cs){var c=items.filter(function(a){return a.id===cs.id;})[0];if(c){c.x=cs.x;c.z=cs.z;c.rot=cs.rot;buildGroup(c);}});
     if(rug&&rug._round){Object.assign(rug,rug._round);delete rug._round;if(o.rugz!=null)rug.z=o.rugz;buildGroup(rug);}
@@ -3418,7 +3418,7 @@ function syncChairs(){
 /* ---------- start ---------- */
 if(!load()){loadPreset();markMigrated();save();}
 resize();setView('walk');updateHud();
-try{if(!localStorage.getItem('rp_show_rect6')){localStorage.setItem('rp_show_rect6','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
+try{if(!localStorage.getItem('rp_show_rect7')){localStorage.setItem('rp_show_rect7','1');var _t=items.filter(function(a){return a.type==='mcmtable';})[0];if(_t){if(_t.rect)toggleTableShape();toggleTableShape();}}}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>
