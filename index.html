@@ -1490,21 +1490,16 @@ mkDoor(room,{x:-1,z:171,w:30,h:79.5,color:'#8d9f80',flat:true,knob:0xc9a24a,a0:M
 })();
 /* dining light switch: 5 in from the hall arch (arch edge at z 140) */B(room,0.6,4.6,2.8,'#efe7d8',129.7,47,133.6);
 B(room,0.6,8,14,'#ece8e0',129.7,5,108);
-/* small framed print above the blanket basket (living room TV wall, between the sideboard and the floor lamp) */
+/* round mirror above the blanket basket: 20 in, thin brass frame, centred 58 in off the floor */
 (function(){
-  var g=new THREE.Group();g.position.set(-46,43,130.6);g.rotation.y=Math.PI;room.add(g);
-  var fw=13,fh=18,c=mkCanvas(260,360),x=c.getContext('2d');
-  x.fillStyle='#efe6d4';x.fillRect(0,0,260,360);
-  x.fillStyle='#c4562f';x.beginPath();x.arc(130,120,62,Math.PI,0);x.fill();             /* rust half-sun */
-  x.fillStyle='#d9a531';x.fillRect(58,150,144,26);                                        /* mustard band */
-  x.fillStyle='#2f6f6a';x.beginPath();x.moveTo(58,300);x.quadraticCurveTo(130,180,202,300);x.fill(); /* teal hill */
-  x.strokeStyle='#2a2420';x.lineWidth=4;x.beginPath();x.moveTo(40,312);x.lineTo(220,312);x.stroke();
-  [80,130,180].forEach(function(px){x.beginPath();x.moveTo(px,312);x.lineTo(px-6,338);x.stroke();});
-  var t=new THREE.CanvasTexture(c);
-  var fr=new THREE.MeshStandardMaterial({color:0x3a2416,roughness:0.5});
-  var back=new THREE.Mesh(new THREE.BoxGeometry(fw+1.6,fh+1.6,1),fr);back.castShadow=true;g.add(back);
-  var mat=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({color:0xf6f1e6,roughness:0.9}));mat.position.z=0.52;g.add(mat);
-  var pr=new THREE.Mesh(new THREE.PlaneGeometry(fw-3.4,fh-4.4),new THREE.MeshStandardMaterial({map:t,roughness:0.85}));pr.position.z=0.54;g.add(pr);
+  var g=new THREE.Group();g.position.set(-46,58,130.4);g.rotation.y=Math.PI;room.add(g);
+  var c=mkCanvas(256,256),x=c.getContext('2d'),gr=x.createLinearGradient(0,0,256,256);
+  gr.addColorStop(0,'#e9ecea');gr.addColorStop(0.45,'#c9cfcc');gr.addColorStop(0.55,'#d8ddda');gr.addColorStop(1,'#a9b0ad');x.fillStyle=gr;x.fillRect(0,0,256,256);
+  x.fillStyle='rgba(255,255,255,0.35)';x.beginPath();x.moveTo(40,0);x.lineTo(110,0);x.lineTo(0,150);x.lineTo(0,70);x.fill(); /* soft reflection streak */
+  var glass=new THREE.Mesh(new THREE.CircleGeometry(9.6,48),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:0.15,metalness:0.1}));glass.position.z=0.55;g.add(glass);
+  var brass=new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.7,roughness:0.3,emissive:0x2a1d05});
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(10,0.45,10,64),brass);ring.position.z=0.5;ring.castShadow=true;g.add(ring);
+  var back=new THREE.Mesh(new THREE.CylinderGeometry(10,10,0.8,48),new THREE.MeshStandardMaterial({color:0x3a3530}));back.rotation.x=Math.PI/2;back.position.z=0.1;g.add(back);
 })();
 /* starburst mirror over the walnut sideboard in the living room */
 (function(){
