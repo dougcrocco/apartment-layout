@@ -110,6 +110,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnStart" title="Back to the front door: daytime, curtains open, table round, planned colours">↺ Start over</button>
     <button class="chip" id="btnCurt" title="Open or close all curtains (C)">Curtains</button>
     <button class="chip" id="btnNight" title="Day / night (N)">Night</button>
+    <button class="chip" id="btnRug" title="Cycle through the dining rugs we have mocked up">Rug: Bonita</button>
     <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
@@ -3198,6 +3199,21 @@ function toggleTableShape(){
   var b=document.getElementById('btnTableShape');if(b)b.classList.toggle('on',toRect);
   toast(toRect?'63 × 34″ table with four chairs, on an 8 × 10 rug':'Back to the 54″ round table');
 }
+/* dining rug options, one tap each: every rug mocked up so far */
+var DRUGS=[
+  {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'tani',label:'Tani',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",w:96,d:122,h:0.3,color:'#e6dfd2',pattern:'tani',round:false},
+  {key:'aylin',label:'Aylin',name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#d6cab4',pattern:'aylin',round:false},
+  {key:'trellis',label:'Trellis',name:"Moroccan Trellis performance rug, beige (8' x 10')",w:96,d:120,h:0.4,color:'#ebe3d4',pattern:'trellis',round:false},
+  {key:'rowe',label:'Rowe',name:"Rowe geometric rug (7'9\" x 10'6\")",w:93,d:126,h:0.5,color:'#1d1c1b',pattern:'rowe',round:false},
+  {key:'border',label:'Striped border',name:"Striped-border flatweave rug (8' x 10')",w:96,d:120,h:0.3,color:'#a88f6c',pattern:'sunburst',round:false}];
+function diningRug(){return items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];}
+function rugLabel(){var r=diningRug();if(!r)return '';var o=DRUGS.filter(function(d){return d.pattern===r.pattern&&!r.round;})[0];return o?o.label:'';}
+function cycleRug(){var r=diningRug();if(!r)return;var i=DRUGS.findIndex(function(d){return d.pattern===r.pattern&&!r.round;}),o=DRUGS[(i+1)%DRUGS.length];
+  Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:65,z:68,rot:0});buildGroup(r);save();
+  var b=document.getElementById('btnRug');if(b)b.textContent='Rug: '+o.label;toast(o.name);
+  try{setView('walk');px=70;pz=165;yaw=0;pitch=-0.42;}catch(e){}}
+(function(){var b=document.getElementById('btnRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleRug();});setTimeout(function(){var l=rugLabel();if(l)b.textContent='Rug: '+l;},0);}})();
 /* Claude's suggested living-room layout, on a toggle: everything it touches is remembered and put back */
 var ML_PLAN={sofa:{x:-118.5,z:24,rot:0},coffee:{x:-118.5,z:76,rot:0},globelamp:{x:-206,z:28},rug:{x:-118,z:60,w:144,d:108,rot:0},desk:{hidden:true},deskchair:{hidden:true},daybed:{hidden:true}};
 function mlKey(c){if(c.x>-4||c.mlAdd)return null;var t=c.type;
@@ -3679,8 +3695,8 @@ function normalizeDining(){
   ch.forEach(function(c,i){Object.assign(c,{type:'mcmchair',name:'Coronet folding chair',coronet:true,w:19.5,d:19.5,h:31,color:'#1c1a19',x:spots[i][0],z:spots[i][1],rot:spots[i][2]});delete c.extraRect;delete c.extraLeaf;buildGroup(c);});
   var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
   rugs.slice(1).forEach(function(c){removeItem(c.id);});
-  var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});
-  Object.assign(r,{type:'rug',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#d7cbb2',round:false,pattern:'bonita'});delete r._round;buildGroup(r);
+  var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});var keep=(typeof DRUGS!=='undefined')&&DRUGS.some(function(d){return d.pattern===r.pattern&&!r.round;});
+  if(!keep)Object.assign(r,{type:'rug',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#d7cbb2',round:false,pattern:'bonita'});else Object.assign(r,{x:65,z:68,rot:0});delete r._round;buildGroup(r);
   items.forEach(function(c){if(!inD(c))return;
     if(c.type==='hutch'){Object.assign(c,{x:65,z:172,rot:Math.PI});buildGroup(c);}
     });
