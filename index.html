@@ -110,7 +110,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnStart" title="Back to the front door: daytime, curtains open, table round, planned colours">↺ Start over</button>
     <button class="chip" id="btnCurt" title="Open or close all curtains (C)">Curtains</button>
     <button class="chip" id="btnNight" title="Day / night (N)">Night</button>
-    <button class="chip" id="btnRug" title="Cycle through the dining rugs we have mocked up">Rug: Bonita</button>
+    <button class="chip" id="btnRug" style="display:none" title="Cycle through the dining rugs we have mocked up">Rug: Bonita</button>
     <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
@@ -2972,7 +2972,7 @@ var CATALOG=[
   {type:'box',name:'Custom box',w:24,d:24,h:24,color:'#8a8a8a'}
 ];
 var PRESET=[
-  {type:'rug',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#d7cbb2',round:false,pattern:'bonita'},
+  {type:'rug',name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",x:65,z:68,rot:0,w:94,d:118,h:0.35,color:'#e6dfd2',round:false,pattern:'gatling'},
   {type:'mcmtable',name:'Mid-century table with sculpted base (63 x 34 in)',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',rect:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
@@ -3811,8 +3811,8 @@ function normalizeDining(){
   ch.forEach(function(c,i){Object.assign(c,{type:'mcmchair',name:'Coronet folding chair',coronet:true,w:19.5,d:19.5,h:31,color:'#1c1a19',x:spots[i][0],z:spots[i][1],rot:spots[i][2]});delete c.extraRect;delete c.extraLeaf;buildGroup(c);});
   var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
   rugs.slice(1).forEach(function(c){removeItem(c.id);});
-  var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});var keep=(typeof DRUGS!=='undefined')&&DRUGS.some(function(d){return d.pattern===r.pattern&&!r.round;});
-  if(!keep)Object.assign(r,{type:'rug',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#d7cbb2',round:false,pattern:'bonita'});else Object.assign(r,{x:65,z:68,rot:0});delete r._round;buildGroup(r);
+  var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});var keep=r.pattern==='gatling'&&!r.round;
+  if(!keep)Object.assign(r,{type:'rug',name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",x:65,z:68,rot:0,w:94,d:118,h:0.35,color:'#e6dfd2',round:false,pattern:'gatling'});else Object.assign(r,{x:65,z:68,rot:0});delete r._round;buildGroup(r);
   items.forEach(function(c){if(!inD(c))return;
     if(c.type==='hutch'){Object.assign(c,{x:65,z:172,rot:Math.PI});buildGroup(c);}
     });
@@ -3858,6 +3858,7 @@ try{if(!localStorage.getItem('rp_rug_hadas')){localStorage.setItem('rp_rug_hadas
 try{if(!localStorage.getItem('rp_rug_solid')){localStorage.setItem('rp_rug_solid','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Solid rug, rust/terracotta (8' x 10')",w:96,d:120,h:0.3,color:'#8a4a32',pattern:'solid',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_jute')){localStorage.setItem('rp_rug_jute','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Nourison Natural Jute solid rug, bleached (8' x 10')",w:96,d:120,h:0.4,color:'#b89c72',pattern:'solid',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_gatling')){localStorage.setItem('rp_rug_gatling','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",w:94,d:118,h:0.35,color:'#e6dfd2',pattern:'gatling',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_final')){localStorage.setItem('rp_rug_final','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r&&_r.pattern!=='gatling'){Object.assign(_r,{name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",w:94,d:118,h:0.35,color:'#e6dfd2',pattern:'gatling',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
