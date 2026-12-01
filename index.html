@@ -1728,6 +1728,35 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='hadas'){
+      /* Safavieh Atlas 'Hadas' (ivory/beige): rows of interlocking triangles in ivory, taupe and sand with fine diagonal hatching, scattered black triangles in diagonal runs, charcoal border */
+      var hh=Math.max(0.4,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(8181),k=Wc/it.w;
+      x.fillStyle='#2a2826';x.fillRect(0,0,Wc,Hc);
+      var bw=2.2*k,iw=Wc-2*bw,ih=Hc-2*bw;x.save();x.beginPath();x.rect(bw,bw,iw,ih);x.clip();
+      var tw=7.5*k,th=6.2*k,pal=['#e9e5dd','#b9a58c','#d8d0c2','#8f7b65','#cbbfa9'];
+      for(var row=0;row*th<ih+th;row++)for(var col=-1;col*tw/2<iw+tw;col++){
+        var up=(row+col)%2===0,x0=bw+col*tw/2,y0=bw+row*th;
+        var ci=(col*3+row*7)%5;if(ci<0)ci+=5;var f=pal[ci];if(!up&&((col-row*2)%7+7)%7===0)f='#1f1d1b';
+        x.fillStyle=f;x.beginPath();if(up){x.moveTo(x0,y0+th);x.lineTo(x0+tw/2,y0);x.lineTo(x0+tw,y0+th);}else{x.moveTo(x0,y0);x.lineTo(x0+tw,y0);x.lineTo(x0+tw/2,y0+th);}x.closePath();x.fill();
+        if(f==='#b9a58c'||f==='#8f7b65'){x.save();x.clip();x.strokeStyle='rgba(60,50,40,0.35)';x.lineWidth=0.25*k;for(var h=-th;h<tw+th;h+=0.9*k){x.beginPath();x.moveTo(x0+h,y0+th);x.lineTo(x0+h+th,y0);x.stroke();}x.restore();}}
+      x.restore();
+      for(var q=0;q<18000;q++){x.fillStyle=rr()<0.5?'rgba(255,253,248,0.22)':'rgba(80,70,60,0.10)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1+rr()*2);}
+      var th2=new THREE.CanvasTexture(c);th2.anisotropy=8;var sh=new THREE.MeshStandardMaterial({color:0x2a2826,roughness:1});
+      var rh=new THREE.Mesh(new THREE.BoxGeometry(it.w,hh,it.d),[sh,sh,new THREE.MeshStandardMaterial({map:th2,color:0xe4e0d8,roughness:1}),sh,sh,sh]);rh.position.y=hh/2;rh.receiveShadow=true;g.add(rh);
+      return g;}
+    if(it.pattern==='natura'){
+      /* Safavieh handwoven natural-fibre flatweave (beige/natural): heathered grey-tan field with irregular bands of rust, tan and cream stripes running across the width, chunky woven texture */
+      var hq=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(7373),k=Wc/it.w;
+      x.fillStyle='#6f6a62';x.fillRect(0,0,Wc,Hc);
+      var y=0;while(y<Hc){var band=rr();var bh=(0.5+rr()*1.4)*k;var col=band<0.5?'#6f6a62':band<0.64?'#857c70':band<0.76?'#7a4430':band<0.88?'#9c8264':'#cfc6b6';
+        if(y>Hc*0.18&&y<Hc*0.42||y>Hc*0.6&&y<Hc*0.82){if(band<0.22)col='#7a4430';else if(band<0.36)col='#cfc6b6';}
+        x.fillStyle=col;x.fillRect(0,y,Wc,bh+1);y+=bh;}
+      /* woven knots */
+      for(var yy=0;yy<Hc;yy+=0.55*k)for(var xx=(Math.round(yy/(0.55*k))%2)*0.45*k;xx<Wc;xx+=0.9*k){x.fillStyle=rr()<0.5?'rgba(255,250,240,0.18)':'rgba(40,30,20,0.16)';x.beginPath();x.ellipse(xx,yy,0.3*k,0.2*k,0,0,Math.PI*2);x.fill();}
+      x.strokeStyle='#d8cdb8';x.lineWidth=1.2*k;x.strokeRect(0.6*k,0.6*k,Wc-1.2*k,Hc-1.2*k);
+      var tq=new THREE.CanvasTexture(c);tq.anisotropy=8;var sq=new THREE.MeshStandardMaterial({color:0xb0a690,roughness:1});
+      var rq=new THREE.Mesh(new THREE.BoxGeometry(it.w,hq,it.d),[sq,sq,new THREE.MeshStandardMaterial({map:tq,color:0xd8d4cc,roughness:1}),sq,sq,sq]);rq.position.y=hq/2;rq.receiveShadow=true;g.add(rq);
+      return g;}
     if(it.pattern==='pisa'){
       /* Livabliss 'Pisa' casual abstract (cream/black): cream low pile with bold black racetrack loops in triple lines, offset and running off the edges */
       var hp=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(4242),k=Wc/it.w;
@@ -3255,6 +3284,8 @@ function toggleTableShape(){
 /* dining rug options, one tap each: every rug mocked up so far */
 var DRUGS=[
   {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'hadas',label:'Hadas',name:"Safavieh Atlas Hadas geometric rug, ivory/beige (7'10\" x 10')",w:94,d:120,h:0.4,color:'#2a2826',pattern:'hadas',round:false},
+  {key:'natura',label:'Safavieh stripe',name:"Safavieh handwoven striped flatweave, beige/natural (8' x 10')",w:96,d:120,h:0.3,color:'#9a9286',pattern:'natura',round:false},
   {key:'pisa',label:'Pisa',name:"Livabliss Pisa casual abstract rug, cream/black (7'10\" x 10')",w:94,d:120,h:0.4,color:'#ece6da',pattern:'pisa',round:false},
   {key:'nora',label:'Nora arches',name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false},
   {key:'july',label:'July Diamond',name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false},
@@ -3793,6 +3824,8 @@ try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3',
 try{if(!localStorage.getItem('rp_rug_july')){localStorage.setItem('rp_rug_july','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_nora')){localStorage.setItem('rp_rug_nora','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_pisa')){localStorage.setItem('rp_rug_pisa','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Pisa casual abstract rug, cream/black (7'10\" x 10')",w:94,d:120,h:0.4,color:'#ece6da',pattern:'pisa',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_natura')){localStorage.setItem('rp_rug_natura','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Safavieh handwoven striped flatweave, beige/natural (8' x 10')",w:96,d:120,h:0.3,color:'#9a9286',pattern:'natura',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_hadas')){localStorage.setItem('rp_rug_hadas','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Safavieh Atlas Hadas geometric rug, ivory/beige (7'10\" x 10')",w:94,d:120,h:0.4,color:'#2a2826',pattern:'hadas',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
