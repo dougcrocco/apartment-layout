@@ -1727,6 +1727,31 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='tani'){
+      /* Rugs USA 'Tani Vintage Blocks' (navy): distressed cream ground with stepped pyramids in navy/charcoal, camel and brown blocks, striped bands */
+      var hq=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(7102);
+      x.fillStyle='#e6dfd2';x.fillRect(0,0,Wc,Hc);
+      var NV='#2f3443',CH='#4a4a4c',CM='#a77d52',BR='#6e4a2c';
+      function R(u0,v0,u1,v1,col){x.fillStyle=col;x.fillRect(u0*Wc,v0*Hc,(u1-u0)*Wc,(v1-v0)*Hc);}
+      function stripes(u0,v0,u1,v1,col,gap){x.fillStyle=col;for(var y=v0*Hc;y<v1*Hc;y+=gap){x.fillRect(u0*Wc,y,(u1-u0)*Wc,gap*0.5);}}
+      function pyr(cu,v0,v1,w1,col,steps,str){for(var i=0;i<steps;i++){var f=(i+1)/steps,ya=v0+(v1-v0)*i/steps,yb=v0+(v1-v0)*f,hw=w1*f/2;if(str)stripes(cu-hw,ya,cu+hw,yb,col,9);else R(cu-hw,ya,cu+hw,yb,col);}}
+      /* top band */
+      R(0,0,0.46,0.12,NV);R(0,0.12,0.38,0.16,NV);R(0,0.16,0.3,0.19,NV);
+      stripes(0.66,0.02,1,0.12,CM,8);R(0.86,0.12,1,0.22,NV);R(0.92,0.22,1,0.3,NV);
+      /* left browns and centre stripes */
+      R(0,0.19,0.36,0.3,BR);R(0,0.3,0.28,0.38,BR);R(0,0.38,0.2,0.44,BR);
+      pyr(0.36,0.24,0.42,0.5,'#1f2230',8,true);
+      /* big middle pyramid and right steps */
+      pyr(0.62,0.4,0.66,0.72,CH,9,false);pyr(0.62,0.4,0.52,0.4,'#1f2230',4,true);
+      R(0.8,0.36,1,0.46,NV);R(0.86,0.46,1,0.6,NV);R(0.74,0.62,1,0.74,'#555a66');
+      /* lower band */
+      R(0,0.82,0.48,0.92,CM);stripes(0,0.92,0.42,1,'#1f2230',9);
+      pyr(0.62,0.74,1,0.62,'#3a3e4c',7,true);R(0.78,0.86,0.98,1,'#6f7380');
+      /* vintage distressing: cream scratches over everything, plus fringe */
+      for(var q=0;q<26000;q++){x.fillStyle='rgba(225,216,200,'+(0.12+rr()*0.28)+')';x.fillRect(rr()*Wc,rr()*Hc,3+rr()*12,1+rr());}
+      for(var q2=0;q2<9000;q2++){x.fillStyle='rgba(40,40,45,'+(rr()*0.18)+')';x.fillRect(rr()*Wc,rr()*Hc,2+rr()*6,1);}
+      var tq=new THREE.CanvasTexture(c);tq.anisotropy=8;var sq=new THREE.MeshStandardMaterial({color:0xd8d0c2,roughness:1});
+      var rq=new THREE.Mesh(new THREE.BoxGeometry(it.w,hq,it.d),[sq,sq,new THREE.MeshStandardMaterial({map:tq,color:0xcfc6b6,roughness:0.97}),sq,sq,sq]);rq.position.y=hq/2;rq.receiveShadow=true;g.add(rq);return g;}
     if(it.pattern==='trellis'){
       /* Rugs USA 'Moroccan Trellis' performance rug, beige: cream ground, taupe diamond trellis, a band of spindle motifs and dotted rows (low pile) */
       var ht=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(1650),k=Wc/it.w;
@@ -2812,7 +2837,7 @@ var CATALOG=[
   {type:'box',name:'Custom box',w:24,d:24,h:24,color:'#8a8a8a'}
 ];
 var PRESET=[
-  {type:'rug',name:"Moroccan Trellis performance rug, beige (8' x 10')",x:65,z:68,rot:0,w:96,d:120,h:0.4,color:'#ebe3d4',round:false,pattern:'trellis'},
+  {type:'rug',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#e6dfd2',round:false,pattern:'tani'},
   {type:'mcmtable',name:'Mid-century table with sculpted base (63 x 34 in)',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',rect:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
@@ -3625,7 +3650,7 @@ function normalizeDining(){
   var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
   rugs.slice(1).forEach(function(c){removeItem(c.id);});
   var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});
-  Object.assign(r,{type:'rug',name:"Moroccan Trellis performance rug, beige (8' x 10')",x:65,z:68,rot:0,w:96,d:120,h:0.4,color:'#ebe3d4',round:false,pattern:'trellis'});delete r._round;buildGroup(r);
+  Object.assign(r,{type:'rug',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#e6dfd2',round:false,pattern:'tani'});delete r._round;buildGroup(r);
   items.forEach(function(c){if(!inD(c))return;
     if(c.type==='hutch'){Object.assign(c,{x:65,z:172,rot:Math.PI});buildGroup(c);}
     });
@@ -3665,7 +3690,7 @@ try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2',
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
-try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm5')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm5','1');normalizeDining();}}catch(e){}
+try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm6')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm6','1');normalizeDining();}}catch(e){}
 /* living room: undo any half-applied 'Claude's layout' and put the leaner mirror and desk back where you set them (once) */
 try{if(!localStorage.getItem('rp_living_norm3')){localStorage.setItem('rp_living_norm3','1');
   items.filter(function(c){return c.mlAdd;}).slice().forEach(function(c){removeItem(c.id);});
