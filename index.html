@@ -1727,6 +1727,19 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='aylin'){
+      /* Rugs USA 'Aylin Diamond Tasseled' (beige): large cream/beige diamond check with a ridged, textured pile and tassels on the short ends */
+      var ha=Math.max(0.6,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(2851),k=Wc/it.w;
+      x.fillStyle='#b9a98c';x.fillRect(0,0,Wc,Hc);
+      var dw=Wc/4,dh=dw*1.18;
+      for(var r=-1;r<Hc/dh*2+2;r++)for(var cc=-1;cc<6;cc++){var cx=cc*dw+(r%2?dw/2:0),cy=r*dh/2;x.fillStyle='#f1ebdf';x.beginPath();x.moveTo(cx,cy-dh/2*0.92);x.lineTo(cx+dw/2*0.92,cy);x.lineTo(cx,cy+dh/2*0.92);x.lineTo(cx-dw/2*0.92,cy);x.closePath();if(((r%2)+2)%2===0)x.fill();}
+      for(var yy=0;yy<Hc;yy+=0.9*k){x.fillStyle='rgba(120,105,80,'+(0.06+rr()*0.07)+')';x.fillRect(0,yy,Wc,0.3*k);} /* ridged rows */
+      for(var q=0;q<30000;q++){x.fillStyle=rr()<0.5?'rgba(255,252,245,0.3)':'rgba(140,125,100,0.12)';x.fillRect(rr()*Wc,rr()*Hc,2+rr()*4,1+rr()*2);}
+      var ta=new THREE.CanvasTexture(c);ta.anisotropy=8;var sa=new THREE.MeshStandardMaterial({color:0xd8ccb6,roughness:1});
+      var ra=new THREE.Mesh(new THREE.BoxGeometry(it.w,ha,it.d),[sa,sa,new THREE.MeshStandardMaterial({map:ta,color:0xd6d0c8,roughness:1}),sa,sa,sa]);ra.position.y=ha/2;ra.receiveShadow=true;g.add(ra);
+      var tm=new THREE.MeshStandardMaterial({color:0xf2ede2,roughness:1});
+      [-1,1].forEach(function(sz){for(var t=-it.w/2+1.2;t<it.w/2;t+=2.4){var tl=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.35,3+rr()*0.8),tm);tl.position.set(t,0.2,sz*(it.d/2+1.6));tl.rotation.y=(rr()-0.5)*0.25;g.add(tl);}});
+      return g;}
     if(it.pattern==='tani'){
       /* Rugs USA 'Tani Vintage Blocks' (navy): distressed cream ground with stepped pyramids in navy/charcoal, camel and brown blocks, striped bands */
       var hq=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(7102);
@@ -2837,7 +2850,7 @@ var CATALOG=[
   {type:'box',name:'Custom box',w:24,d:24,h:24,color:'#8a8a8a'}
 ];
 var PRESET=[
-  {type:'rug',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#e6dfd2',round:false,pattern:'tani'},
+  {type:'rug',name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",x:65,z:68,rot:0,w:94,d:120,h:0.8,color:'#d6cab4',round:false,pattern:'aylin'},
   {type:'mcmtable',name:'Mid-century table with sculpted base (63 x 34 in)',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',rect:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
@@ -3650,7 +3663,7 @@ function normalizeDining(){
   var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
   rugs.slice(1).forEach(function(c){removeItem(c.id);});
   var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});
-  Object.assign(r,{type:'rug',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",x:65,z:68,rot:0,w:96,d:122,h:0.3,color:'#e6dfd2',round:false,pattern:'tani'});delete r._round;buildGroup(r);
+  Object.assign(r,{type:'rug',name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",x:65,z:68,rot:0,w:94,d:120,h:0.8,color:'#d6cab4',round:false,pattern:'aylin'});delete r._round;buildGroup(r);
   items.forEach(function(c){if(!inD(c))return;
     if(c.type==='hutch'){Object.assign(c,{x:65,z:172,rot:Math.PI});buildGroup(c);}
     });
@@ -3690,7 +3703,7 @@ try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2',
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
-try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm6')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm6','1');normalizeDining();}}catch(e){}
+try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm7')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm7','1');normalizeDining();}}catch(e){}
 /* living room: undo any half-applied 'Claude's layout' and put the leaner mirror and desk back where you set them (once) */
 try{if(!localStorage.getItem('rp_living_norm3')){localStorage.setItem('rp_living_norm3','1');
   items.filter(function(c){return c.mlAdd;}).slice().forEach(function(c){removeItem(c.id);});
