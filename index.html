@@ -1728,6 +1728,27 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='nora'){
+      /* Livabliss 'Nora' (cream/light beige): raised cream pile in concentric arches top and bottom, a band of vertical lines down the middle, horizontal lines at the sides, tassels on the short ends */
+      var hn=Math.max(0.6,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(5555),k=Wc/it.w;
+      x.fillStyle='#bfb3a0';x.fillRect(0,0,Wc,Hc);
+      var lw=1.3*k,gap=2.6*k;x.strokeStyle='#efe9de';x.lineWidth=lw;x.lineCap='butt';
+      /* side horizontals */
+      x.save();x.beginPath();x.rect(0,0,Wc,Hc);x.clip();
+      for(var y=gap/2;y<Hc;y+=gap){x.beginPath();x.moveTo(0,y);x.lineTo(Wc,y);x.stroke();}
+      x.restore();
+      /* middle vertical band */
+      var bx0=Wc*0.33,bx1=Wc*0.67;x.fillStyle='#bfb3a0';x.fillRect(bx0,Hc*0.3,bx1-bx0,Hc*0.4);
+      for(var xx=bx0+gap/2;xx<bx1;xx+=gap){x.beginPath();x.moveTo(xx,Hc*0.3);x.lineTo(xx,Hc*0.7);x.stroke();}
+      /* arches: top opens up (centre at top edge), bottom opens down */
+      [[Hc*0.02,1],[Hc*0.98,-1]].forEach(function(a){var cy=a[0],R=Wc*0.48;x.fillStyle='#bfb3a0';x.beginPath();x.arc(Wc/2,cy,R,0,Math.PI*2);x.fill();
+        for(var r=R;r>gap;r-=gap){x.beginPath();if(a[1]>0)x.arc(Wc/2,cy,r,0,Math.PI);else x.arc(Wc/2,cy,r,Math.PI,Math.PI*2);x.stroke();}});
+      for(var q=0;q<26000;q++){x.fillStyle=rr()<0.5?'rgba(255,252,246,0.35)':'rgba(120,105,85,0.12)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*3,1+rr()*2);}
+      var tn=new THREE.CanvasTexture(c);tn.anisotropy=8;var sn=new THREE.MeshStandardMaterial({color:0xe7e0d4,roughness:1});
+      var rn=new THREE.Mesh(new THREE.BoxGeometry(it.w,hn,it.d),[sn,sn,new THREE.MeshStandardMaterial({map:tn,color:0xddd8d0,roughness:1}),sn,sn,sn]);rn.position.y=hn/2;rn.receiveShadow=true;g.add(rn);
+      var tmn=new THREE.MeshStandardMaterial({color:0xf0ebe1,roughness:1});
+      [-1,1].forEach(function(sz){for(var t=-it.w/2+1.5;t<it.w/2;t+=3){var tl=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.5,3.2),tmn);tl.position.set(t,0.25,sz*(it.d/2+1.6));tl.rotation.y=(rr()-0.5)*0.3;g.add(tl);var kn=new THREE.Mesh(new THREE.SphereGeometry(0.55,6,5),tmn);kn.position.set(t,0.4,sz*(it.d/2+0.4));g.add(kn);}});
+      return g;}
     if(it.pattern==='july'){
       /* Livabliss 'July Diamond' handwoven flatweave (grey/tan): woven grey field cut by two cream triangles into a bowtie, mustard checker borders with a pale blue line on the long sides, tassels on the short ends */
       var hj=Math.max(0.25,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(1010),k=Wc/it.w;
@@ -3222,6 +3243,7 @@ function toggleTableShape(){
 /* dining rug options, one tap each: every rug mocked up so far */
 var DRUGS=[
   {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'nora',label:'Nora arches',name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false},
   {key:'july',label:'July Diamond',name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false},
   {key:'tani',label:'Tani',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",w:96,d:122,h:0.3,color:'#e6dfd2',pattern:'tani',round:false},
   {key:'aylin',label:'Aylin',name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#d6cab4',pattern:'aylin',round:false},
@@ -3756,6 +3778,7 @@ try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_f
 try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.pattern==='collings';}))addItem({type:'rug',name:"Collingsworth stripe shag (7'9\" x 10', bedroom)",x:466,z:36,rot:0,w:120,d:93,h:1.2,color:'#ece9e3',pattern:'collings'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_july')){localStorage.setItem('rp_rug_july','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_nora')){localStorage.setItem('rp_rug_nora','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
