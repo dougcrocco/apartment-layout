@@ -1728,6 +1728,26 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='july'){
+      /* Livabliss 'July Diamond' handwoven flatweave (grey/tan): woven grey field cut by two cream triangles into a bowtie, mustard checker borders with a pale blue line on the long sides, tassels on the short ends */
+      var hj=Math.max(0.25,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(1010),k=Wc/it.w;
+      x.fillStyle='#ece5d6';x.fillRect(0,0,Wc,Hc);
+      var bw=7*k,ib=bw+2.2*k;
+      x.fillStyle='#6f6c67';x.fillRect(ib,0,Wc-2*ib,Hc);
+      x.fillStyle='#ece5d6';
+      x.beginPath();x.moveTo(ib,0);x.lineTo(Wc-ib,0);x.lineTo(Wc/2,Hc*0.47);x.closePath();x.fill();
+      x.beginPath();x.moveTo(ib,Hc);x.lineTo(Wc-ib,Hc);x.lineTo(Wc/2,Hc*0.53);x.closePath();x.fill();
+      x.strokeStyle='#f6f1e6';x.lineWidth=1.6*k;x.beginPath();x.moveTo(ib,0);x.lineTo(Wc/2,Hc*0.47);x.lineTo(Wc-ib,0);x.moveTo(ib,Hc);x.lineTo(Wc/2,Hc*0.53);x.lineTo(Wc-ib,Hc);x.stroke();
+      /* woven texture: tiny checks */
+      for(var yy=0;yy<Hc;yy+=1.1*k)for(var xx=((yy/k)%2.2<1.1?0:0.55*k);xx<Wc;xx+=1.1*k){x.fillStyle='rgba(60,55,50,0.10)';x.fillRect(xx,yy,0.55*k,0.55*k);}
+      /* checker borders on the long sides + pale blue line */
+      [0,Wc-bw].forEach(function(bx){for(var cy=0;cy<Hc;cy+=1.6*k)for(var cx2=0;cx2<bw;cx2+=1.6*k){x.fillStyle=(((cy/(1.6*k))|0)+((cx2/(1.6*k))|0))%2?'#b38a45':'#e9e0cc';x.fillRect(bx+cx2,cy,1.6*k,1.6*k);}});
+      x.fillStyle='#9fb4b8';x.fillRect(bw+0.7*k,0,0.6*k,Hc);x.fillRect(Wc-bw-1.3*k,0,0.6*k,Hc);
+      var tj=new THREE.CanvasTexture(c);tj.anisotropy=8;var sj=new THREE.MeshStandardMaterial({color:0xe2dccd,roughness:1});
+      var rj=new THREE.Mesh(new THREE.BoxGeometry(it.w,hj,it.d),[sj,sj,new THREE.MeshStandardMaterial({map:tj,color:0xd2ccc2,roughness:1}),sj,sj,sj]);rj.position.y=hj/2;rj.receiveShadow=true;g.add(rj);
+      var tmj=new THREE.MeshStandardMaterial({color:0xe9e2d2,roughness:1});
+      [-1,1].forEach(function(sz){for(var t=-it.w/2+1;t<it.w/2;t+=2){var tl=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.3,3.5),tmj);tl.position.set(t,0.15,sz*(it.d/2+1.8));tl.rotation.y=(rr()-0.5)*0.3;g.add(tl);}});
+      return g;}
     if(it.pattern==='bonita'){
       /* Rugs USA 'Bonita Modern Stripes' (beige, performance): streaky beige ground, border stripes, interlocking stepped bands of fine black and camel pinstripes */
       var hb=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(670);
@@ -3202,6 +3222,7 @@ function toggleTableShape(){
 /* dining rug options, one tap each: every rug mocked up so far */
 var DRUGS=[
   {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'july',label:'July Diamond',name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false},
   {key:'tani',label:'Tani',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",w:96,d:122,h:0.3,color:'#e6dfd2',pattern:'tani',round:false},
   {key:'aylin',label:'Aylin',name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#d6cab4',pattern:'aylin',round:false},
   {key:'trellis',label:'Trellis',name:"Moroccan Trellis performance rug, beige (8' x 10')",w:96,d:120,h:0.4,color:'#ebe3d4',pattern:'trellis',round:false},
@@ -3734,6 +3755,7 @@ try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch
 try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_fig','1');items.forEach(function(c){if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-216;c.z=116;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.pattern==='collings';}))addItem({type:'rug',name:"Collingsworth stripe shag (7'9\" x 10', bedroom)",x:466,z:36,rot:0,w:120,d:93,h:1.2,color:'#ece9e3',pattern:'collings'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_july')){localStorage.setItem('rp_rug_july','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
