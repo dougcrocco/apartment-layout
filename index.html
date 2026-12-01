@@ -1727,6 +1727,21 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='rowe'){
+      /* Latitude Run 'Rowe' geometric rug: 3 x 4 grid of slightly askew squares, alternating heather grey and black, each with a cream ring, on a black ground */
+      var hr=Math.max(0.35,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(5992);
+      x.fillStyle='#141313';x.fillRect(0,0,Wc,Hc);
+      var cols=3,rows=4,m=Wc*0.035,cw=(Wc-2*m)/cols,ch=(Hc-2*m)/rows;
+      for(var r=0;r<rows;r++)for(var cc=0;cc<cols;cc++){
+        var grey=(r+cc)%2===0,cx=m+cw*(cc+0.5),cy=m+ch*(r+0.5),sw=cw*0.92,sh=ch*0.92;
+        x.save();x.translate(cx,cy);x.rotate((rr()-0.5)*0.05);
+        x.fillStyle=grey?'#5f5e5a':'#1d1c1b';x.fillRect(-sw/2,-sh/2,sw,sh);
+        for(var q=0;q<2600;q++){x.fillStyle=grey?'rgba(60,60,58,0.22)':'rgba(90,90,88,0.18)';x.fillRect(-sw/2+rr()*sw,-sh/2+rr()*sh,2+rr()*4,1);} /* heathered pile */
+        x.strokeStyle='#ddd3b2';x.lineWidth=Math.min(sw,sh)*(0.05+rr()*0.02);x.beginPath();x.ellipse((rr()-0.5)*6,(rr()-0.5)*6,sw*0.38,sh*0.39,(rr()-0.5)*0.3,0,Math.PI*2);x.stroke();
+        x.strokeStyle='rgba(20,20,20,0.35)';x.lineWidth=1.5;x.setLineDash([3,4]);x.beginPath();x.ellipse(0,0,sw*0.38,sh*0.39,0,0,Math.PI*2);x.stroke();x.setLineDash([]); /* carved edge */
+        x.restore();}
+      var txw=new THREE.CanvasTexture(c);txw.anisotropy=8;var sdw=new THREE.MeshStandardMaterial({color:0x161515,roughness:1});
+      var rw=new THREE.Mesh(new THREE.BoxGeometry(it.w,hr,it.d),[sdw,sdw,new THREE.MeshStandardMaterial({map:txw,color:0xb8b4ac,roughness:0.97}),sdw,sdw,sdw]);rw.position.y=hr/2;rw.receiveShadow=true;g.add(rw);return g;}
     if(!it.round&&it.pattern==='sunburst'){
       /* the same indoor/outdoor striped-border flatweave as a rectangle: heathered tan centre, cream border with short perpendicular stripes */
       var hr=Math.max(0.25,it.h),Wc=1024,Hc=Math.round(1024*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),k=Wc/it.w,rr=rng(79),bd=11*k;
@@ -2775,7 +2790,7 @@ var CATALOG=[
   {type:'box',name:'Custom box',w:24,d:24,h:24,color:'#8a8a8a'}
 ];
 var PRESET=[
-  {type:'rug',name:"Striped-border flatweave rug (8' x 10')",x:65,z:68,rot:0,w:96,d:120,h:0.3,color:'#a88f6c',round:false,pattern:'sunburst'},
+  {type:'rug',name:"Rowe geometric rug (7'9\" x 10'6\")",x:65,z:69,rot:0,w:93,d:126,h:0.5,color:'#1d1c1b',round:false,pattern:'rowe'},
   {type:'mcmtable',name:'Mid-century table with sculpted base (63 x 34 in)',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',rect:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
@@ -3586,7 +3601,7 @@ function normalizeDining(){
   var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
   rugs.slice(1).forEach(function(c){removeItem(c.id);});
   var r=rugs[0]||addItem({type:'rug',name:'x',x:65,z:68});
-  Object.assign(r,{type:'rug',name:"Striped-border flatweave rug (8' x 10')",x:65,z:68,rot:0,w:96,d:120,h:0.3,color:'#a88f6c',round:false,pattern:'sunburst'});delete r._round;buildGroup(r);
+  Object.assign(r,{type:'rug',name:"Rowe geometric rug (7'9\" x 10'6\")",x:65,z:69,rot:0,w:93,d:126,h:0.5,color:'#1d1c1b',round:false,pattern:'rowe'});delete r._round;buildGroup(r);
   items.forEach(function(c){if(!inD(c))return;
     if(c.type==='hutch'){Object.assign(c,{x:65,z:172,rot:Math.PI});buildGroup(c);}
     });
@@ -3624,7 +3639,7 @@ try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch
 try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_fig','1');items.forEach(function(c){if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-216;c.z=116;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
-try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm3')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm3','1');normalizeDining();}}catch(e){}
+try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm4')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm4','1');normalizeDining();}}catch(e){}
 /* living room: undo any half-applied 'Claude's layout' and put the leaner mirror and desk back where you set them (once) */
 try{if(!localStorage.getItem('rp_living_norm3')){localStorage.setItem('rp_living_norm3','1');
   items.filter(function(c){return c.mlAdd;}).slice().forEach(function(c){removeItem(c.id);});
