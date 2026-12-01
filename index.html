@@ -1196,7 +1196,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     g.restore();
     g.strokeStyle='#6b7040';g.lineWidth=7;g.strokeRect(12,12,w-24,h-24);g.strokeStyle='#9a4c27';g.lineWidth=2;g.strokeRect(22,22,w-44,h-44);
   },1,1);
-  var rug=new THREE.Mesh(new THREE.PlaneGeometry(82,70),new THREE.MeshStandardMaterial({map:zr,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set((RX0+RX1)/2,0.09,(RZ0+RZ1)/2);rug.receiveShadow=true;room.add(rug);
+  var rug=new THREE.Mesh(new THREE.PlaneGeometry(82,70),new THREE.MeshStandardMaterial({map:zr,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set((RX0+RX1)/2,0.09,(RZ0+RZ1)/2);rug.visible=false;/* swapped out for the Collingsworth shag (a movable piece) */rug.receiveShadow=true;room.add(rug);
   /* mid-century desk on the west wall, opposite the bed, with a shell chair */
   (function(){
     /* your 48 w x 22 d x 30 t walnut desk: two side drawers with long brass bar pulls, a slim centre drawer with two round brass knobs, tapered splayed legs joined by side and long back stretchers (front faces into the room, +x) */
@@ -1727,6 +1727,16 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='collings'){
+      /* Latitude Run 'Collingsworth' abstract stripe shag: soft white pile with rows of broken charcoal dashes in offset blocks */
+      var hs=Math.max(1,it.h),Wc=1024,Hc=Math.round(1024*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(4147),k=Wc/it.w;
+      x.fillStyle='#ece9e3';x.fillRect(0,0,Wc,Hc);
+      for(var q=0;q<90000;q++){x.fillStyle=rr()<0.5?'rgba(255,255,255,0.5)':'rgba(170,165,155,0.25)';x.fillRect(rr()*Wc,rr()*Hc,2+rr()*3,2+rr()*3);} /* shaggy texture */
+      /* blocks of dashed rows; each block starts/ends at a different x so the stripes look torn into steps */
+      var blocks=[[0.00,0.18,0.0,0.62],[0.18,0.40,0.28,1.0],[0.40,0.58,0.0,0.45],[0.58,0.80,0.52,1.0],[0.80,1.00,0.0,0.7]];
+      blocks.forEach(function(bk){for(var yy=bk[0]*Hc+2*k;yy<bk[1]*Hc;yy+=1.7*k){var xx=bk[2]*Wc+rr()*3*k;while(xx<bk[3]*Wc){var L=(1.2+rr()*4.5)*k;x.strokeStyle='rgba(55,55,55,'+(0.6+rr()*0.35)+')';x.lineWidth=(0.25+rr()*0.25)*k;x.beginPath();x.moveTo(xx,yy+(rr()-0.5)*0.4*k);x.lineTo(Math.min(xx+L,bk[3]*Wc),yy+(rr()-0.5)*0.4*k);x.stroke();xx+=L+(0.4+rr()*1.6)*k;}}});
+      var tc=new THREE.CanvasTexture(c);tc.anisotropy=8;var sc=new THREE.MeshStandardMaterial({color:0xe8e5df,roughness:1});
+      var rc=new THREE.Mesh(new THREE.BoxGeometry(it.w,hs,it.d,8,1,8),[sc,sc,new THREE.MeshStandardMaterial({map:tc,roughness:1}),sc,sc,sc]);rc.position.y=hs/2;rc.receiveShadow=true;g.add(rc);return g;}
     if(it.pattern==='rowe'){
       /* Latitude Run 'Rowe' geometric rug: 3 x 4 grid of slightly askew squares, alternating heather grey and black, each with a cream ring, on a black ground */
       var hr=Math.max(0.35,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(5992);
@@ -2802,6 +2812,7 @@ var PRESET=[
   {type:'mcmchair',name:'Desk chair',x:-21,z:-2,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
   {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:121.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',art:true},
   /* living room */
+  {type:'rug',name:"Collingsworth stripe shag (7'9\" x 10', bedroom)",x:466,z:36,rot:0,w:120,d:93,h:1.2,color:'#ece9e3',pattern:'collings'},
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
   {type:'plant',name:'Tall plant (TV wall)',x:-216,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'leaner',name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128,rot:Math.PI,w:24,d:5,h:66,color:'#5a321a'},
@@ -2841,6 +2852,7 @@ function footprint(it){
 function clampItem(it){
   var f=footprint(it);
   if(it.x<-4){it.x=clamp(it.x,-228+f.ex,-9-f.ex);it.z=clamp(it.z,-36+f.ez,131-f.ez);}
+  else if(it.x>=372){it.x=clamp(it.x,372+f.ex,542-f.ex);it.z=clamp(it.z,-21+f.ez,112-f.ez);} /* bedroom 1 */
   else{it.x=clamp(it.x,f.ex,W-f.ex);it.z=clamp(it.z,f.ez,L-f.ez);}
 }
 function addItem(spec){
@@ -3637,6 +3649,8 @@ try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch
   items.forEach(function(c){if(c.type==='appot'&&c.style==='bullet'){c.x=-152;c.z=124;clampItem(c);buildGroup(c);}});
   if(!items.some(function(c){return c.type==='lamp'&&c.name==='Floor lamp';}))addItem({type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_fig','1');items.forEach(function(c){if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-216;c.z=116;clampItem(c);buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.pattern==='collings';}))addItem({type:'rug',name:"Collingsworth stripe shag (7'9\" x 10', bedroom)",x:466,z:36,rot:0,w:120,d:93,h:1.2,color:'#ece9e3',pattern:'collings'});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm4')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm4','1');normalizeDining();}}catch(e){}
