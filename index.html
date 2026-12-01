@@ -3293,6 +3293,7 @@ function toggleTableShape(){
 /* dining rug options, one tap each: every rug mocked up so far */
 var DRUGS=[
   {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'jute',label:'Nourison jute',name:"Nourison Natural Jute solid rug, bleached (8' x 10')",w:96,d:120,h:0.4,color:'#b89c72',pattern:'solid',round:false},
   {key:'rust',label:'Solid rust',name:"Solid rug, rust/terracotta (8' x 10')",w:96,d:120,h:0.3,color:'#8a4a32',pattern:'solid',round:false},
   {key:'camel',label:'Solid camel',name:"Solid rug, camel (8' x 10')",w:96,d:120,h:0.3,color:'#a5845e',pattern:'solid',round:false},
   {key:'oat',label:'Solid oatmeal',name:"Solid rug, oatmeal (8' x 10')",w:96,d:120,h:0.3,color:'#c9bca6',pattern:'solid',round:false},
@@ -3841,6 +3842,7 @@ try{if(!localStorage.getItem('rp_rug_pisa')){localStorage.setItem('rp_rug_pisa',
 try{if(!localStorage.getItem('rp_rug_natura')){localStorage.setItem('rp_rug_natura','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Safavieh handwoven striped flatweave, beige/natural (8' x 10')",w:96,d:120,h:0.3,color:'#9a9286',pattern:'natura',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_hadas')){localStorage.setItem('rp_rug_hadas','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Safavieh Atlas Hadas geometric rug, ivory/beige (7'10\" x 10')",w:94,d:120,h:0.4,color:'#2a2826',pattern:'hadas',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_solid')){localStorage.setItem('rp_rug_solid','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Solid rug, rust/terracotta (8' x 10')",w:96,d:120,h:0.3,color:'#8a4a32',pattern:'solid',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_jute')){localStorage.setItem('rp_rug_jute','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Nourison Natural Jute solid rug, bleached (8' x 10')",w:96,d:120,h:0.4,color:'#b89c72',pattern:'solid',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
