@@ -1728,6 +1728,18 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='pisa'){
+      /* Livabliss 'Pisa' casual abstract (cream/black): cream low pile with bold black racetrack loops in triple lines, offset and running off the edges */
+      var hp=Math.max(0.3,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(4242),k=Wc/it.w;
+      x.fillStyle='#ece6da';x.fillRect(0,0,Wc,Hc);
+      function track(cx,cy,hw,hh,r){x.beginPath();x.moveTo(cx-hw+r,cy-hh);x.lineTo(cx+hw-r,cy-hh);x.arc(cx+hw-r,cy-hh+r,r,-Math.PI/2,0);x.lineTo(cx+hw,cy+hh-r);x.arc(cx+hw-r,cy+hh-r,r,0,Math.PI/2);x.lineTo(cx-hw+r,cy+hh);x.arc(cx-hw+r,cy+hh-r,r,Math.PI/2,Math.PI);x.lineTo(cx-hw,cy-hh+r);x.arc(cx-hw+r,cy-hh+r,r,Math.PI,Math.PI*1.5);x.stroke();}
+      x.strokeStyle='#1e1c1a';x.lineCap='round';
+      [[Wc*0.38,Hc*0.36,Wc*0.30,Hc*0.22],[Wc*0.62,Hc*0.66,Wc*0.30,Hc*0.22]].forEach(function(t){for(var i=0;i<3;i++){var o=i*4.2*k;x.lineWidth=(i===0?2.2:1.3)*k;var hw=t[2]-o,hh=t[3]-o;track(t[0],t[1],hw,hh,Math.min(hw,hh)*0.95);}});
+      x.lineWidth=1.6*k;[0,1].forEach(function(j){for(var i=0;i<3;i++){x.beginPath();var R=(26+i*4.2)*k;if(j)x.arc(Wc,0,R,Math.PI/2,Math.PI);else x.arc(0,Hc,R,-Math.PI/2,0);x.stroke();}});
+      for(var q=0;q<24000;q++){x.fillStyle=rr()<0.5?'rgba(255,253,248,0.30)':'rgba(110,100,85,0.10)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*3,1+rr()*2);}
+      var tp=new THREE.CanvasTexture(c);tp.anisotropy=8;var sp=new THREE.MeshStandardMaterial({color:0xece6da,roughness:1});
+      var rp=new THREE.Mesh(new THREE.BoxGeometry(it.w,hp,it.d),[sp,sp,new THREE.MeshStandardMaterial({map:tp,color:0xe2ddd4,roughness:1}),sp,sp,sp]);rp.position.y=hp/2;rp.receiveShadow=true;g.add(rp);
+      return g;}
     if(it.pattern==='nora'){
       /* Livabliss 'Nora' (cream/light beige): raised cream pile in concentric arches top and bottom, a band of vertical lines down the middle, horizontal lines at the sides, tassels on the short ends */
       var hn=Math.max(0.6,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(5555),k=Wc/it.w;
@@ -3243,6 +3255,7 @@ function toggleTableShape(){
 /* dining rug options, one tap each: every rug mocked up so far */
 var DRUGS=[
   {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'pisa',label:'Pisa',name:"Livabliss Pisa casual abstract rug, cream/black (7'10\" x 10')",w:94,d:120,h:0.4,color:'#ece6da',pattern:'pisa',round:false},
   {key:'nora',label:'Nora arches',name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false},
   {key:'july',label:'July Diamond',name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false},
   {key:'tani',label:'Tani',name:"Tani Vintage Blocks rug, navy (8' x 10'2\")",w:96,d:122,h:0.3,color:'#e6dfd2',pattern:'tani',round:false},
@@ -3779,6 +3792,7 @@ try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2',
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_july')){localStorage.setItem('rp_rug_july','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_nora')){localStorage.setItem('rp_rug_nora','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_pisa')){localStorage.setItem('rp_rug_pisa','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Pisa casual abstract rug, cream/black (7'10\" x 10')",w:94,d:120,h:0.4,color:'#ece6da',pattern:'pisa',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
