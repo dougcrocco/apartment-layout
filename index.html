@@ -1732,14 +1732,14 @@ var BUILD={
       /* Beachcrest Home 'Gatling' (brown/cream): heathered taupe field with soft horizontal streaks, wide cream border band framed by a thin taupe band, cream outer edge; low pile */
       var hg=Math.max(0.35,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(6262),k=Wc/it.w;
       function streak(x0,y0,w,h,base,dark,light){x.fillStyle=base;x.fillRect(x0,y0,w,h);for(var y=y0;y<y0+h;y+=0.5*k){var r=rr();x.fillStyle=r<0.45?dark:r<0.8?light:base;x.globalAlpha=0.35+rr()*0.5;var sx=x0+rr()*w*0.3,sw=w*(0.4+rr()*0.7);x.fillRect(sx,y,Math.min(sw,x0+w-sx),0.35*k);}x.globalAlpha=1;}
-      streak(0,0,Wc,Hc,'#e6dfd2','#cfc4b2','#f1ece2');
+      streak(0,0,Wc,Hc,'#d3c7b3','#bfb19b','#ddd2c0');
       var o=4*k,b1=3.2*k,b2=5*k;
       streak(o,o,Wc-2*o,Hc-2*o,'#b8a58b','#9c8a72','#cbbca5');
-      streak(o+b1,o+b1,Wc-2*(o+b1),Hc-2*(o+b1),'#e6dfd2','#cfc4b2','#f1ece2');
+      streak(o+b1,o+b1,Wc-2*(o+b1),Hc-2*(o+b1),'#d3c7b3','#bfb19b','#ddd2c0');
       var f=o+b1+b2;streak(f,f,Wc-2*f,Hc-2*f,'#b7a387','#9a876d','#d3c6b0');
       for(var q=0;q<20000;q++){x.fillStyle=rr()<0.5?'rgba(255,252,246,0.18)':'rgba(80,65,50,0.08)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1);}
-      var tg=new THREE.CanvasTexture(c);tg.anisotropy=8;var sg=new THREE.MeshStandardMaterial({color:0xe6dfd2,roughness:1});
-      var rg=new THREE.Mesh(new THREE.BoxGeometry(it.w,hg,it.d),[sg,sg,new THREE.MeshStandardMaterial({map:tg,color:0xd6d2ca,roughness:1}),sg,sg,sg]);rg.position.y=hg/2;rg.receiveShadow=true;g.add(rg);
+      var tg=new THREE.CanvasTexture(c);tg.anisotropy=8;var sg=new THREE.MeshStandardMaterial({color:0xcfc4b0,roughness:1});
+      var rg=new THREE.Mesh(new THREE.BoxGeometry(it.w,hg,it.d),[sg,sg,new THREE.MeshStandardMaterial({map:tg,color:0xc9c4bb,roughness:1}),sg,sg,sg]);rg.position.y=hg/2;rg.receiveShadow=true;g.add(rg);
       return g;}
     if(it.pattern==='solid'){
       /* plain low-pile / flatweave rug in one colour with a subtle heathered weave and a tone-on-tone bound edge */
