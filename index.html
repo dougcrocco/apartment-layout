@@ -1728,6 +1728,15 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='solid'){
+      /* plain low-pile / flatweave rug in one colour with a subtle heathered weave and a tone-on-tone bound edge */
+      var hs=Math.max(0.3,it.h),Wc=600,Hc=Math.round(600*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(3131),k=Wc/it.w;
+      x.fillStyle=it.color;x.fillRect(0,0,Wc,Hc);
+      for(var q=0;q<30000;q++){x.fillStyle=rr()<0.5?'rgba(255,250,240,0.10)':'rgba(30,20,10,0.10)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*3,1);}
+      x.strokeStyle='rgba(0,0,0,0.18)';x.lineWidth=1.2*k;x.strokeRect(0.6*k,0.6*k,Wc-1.2*k,Hc-1.2*k);
+      var ts=new THREE.CanvasTexture(c);ts.anisotropy=8;var ss=new THREE.MeshStandardMaterial({color:it.color,roughness:1});
+      var rs=new THREE.Mesh(new THREE.BoxGeometry(it.w,hs,it.d),[ss,ss,new THREE.MeshStandardMaterial({map:ts,color:0xc4c0b8,roughness:1}),ss,ss,ss]);rs.position.y=hs/2;rs.receiveShadow=true;g.add(rs);
+      return g;}
     if(it.pattern==='hadas'){
       /* Safavieh Atlas 'Hadas' (ivory/beige): rows of interlocking triangles in ivory, taupe and sand with fine diagonal hatching, scattered black triangles in diagonal runs, charcoal border */
       var hh=Math.max(0.4,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(8181),k=Wc/it.w;
@@ -3284,6 +3293,10 @@ function toggleTableShape(){
 /* dining rug options, one tap each: every rug mocked up so far */
 var DRUGS=[
   {key:'bonita',label:'Bonita',name:"Bonita Modern Stripes rug, beige (8' x 10'2\")",w:96,d:122,h:0.3,color:'#d7cbb2',pattern:'bonita',round:false},
+  {key:'rust',label:'Solid rust',name:"Solid rug, rust/terracotta (8' x 10')",w:96,d:120,h:0.3,color:'#8a4a32',pattern:'solid',round:false},
+  {key:'camel',label:'Solid camel',name:"Solid rug, camel (8' x 10')",w:96,d:120,h:0.3,color:'#a5845e',pattern:'solid',round:false},
+  {key:'oat',label:'Solid oatmeal',name:"Solid rug, oatmeal (8' x 10')",w:96,d:120,h:0.3,color:'#c9bca6',pattern:'solid',round:false},
+  {key:'olive',label:'Solid olive',name:"Solid rug, olive (8' x 10')",w:96,d:120,h:0.3,color:'#6c6a45',pattern:'solid',round:false},
   {key:'hadas',label:'Hadas',name:"Safavieh Atlas Hadas geometric rug, ivory/beige (7'10\" x 10')",w:94,d:120,h:0.4,color:'#2a2826',pattern:'hadas',round:false},
   {key:'natura',label:'Safavieh stripe',name:"Safavieh handwoven striped flatweave, beige/natural (8' x 10')",w:96,d:120,h:0.3,color:'#9a9286',pattern:'natura',round:false},
   {key:'pisa',label:'Pisa',name:"Livabliss Pisa casual abstract rug, cream/black (7'10\" x 10')",w:94,d:120,h:0.4,color:'#ece6da',pattern:'pisa',round:false},
@@ -3295,8 +3308,9 @@ var DRUGS=[
   {key:'rowe',label:'Rowe',name:"Rowe geometric rug (7'9\" x 10'6\")",w:93,d:126,h:0.5,color:'#1d1c1b',pattern:'rowe',round:false},
   {key:'border',label:'Striped border',name:"Striped-border flatweave rug (8' x 10')",w:96,d:120,h:0.3,color:'#a88f6c',pattern:'sunburst',round:false}];
 function diningRug(){return items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];}
-function rugLabel(){var r=diningRug();if(!r)return '';var o=DRUGS.filter(function(d){return d.pattern===r.pattern&&!r.round;})[0];return o?o.label:'';}
-function cycleRug(){var r=diningRug();if(!r)return;var i=DRUGS.findIndex(function(d){return d.pattern===r.pattern&&!r.round;}),o=DRUGS[(i+1)%DRUGS.length];
+function rugMatch(d,r){return d.pattern===r.pattern&&!r.round&&(d.pattern!=='solid'||d.color===r.color);}
+function rugLabel(){var r=diningRug();if(!r)return '';var o=DRUGS.filter(function(d){return rugMatch(d,r);})[0];return o?o.label:'';}
+function cycleRug(){var r=diningRug();if(!r)return;var i=DRUGS.findIndex(function(d){return rugMatch(d,r);}),o=DRUGS[(i+1)%DRUGS.length];
   Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:65,z:68,rot:0});buildGroup(r);save();
   var b=document.getElementById('btnRug');if(b)b.textContent='Rug: '+o.label;toast(o.name);
   try{setView('walk');px=70;pz=165;yaw=0;pitch=-0.42;}catch(e){}}
@@ -3826,6 +3840,7 @@ try{if(!localStorage.getItem('rp_rug_nora')){localStorage.setItem('rp_rug_nora',
 try{if(!localStorage.getItem('rp_rug_pisa')){localStorage.setItem('rp_rug_pisa','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Pisa casual abstract rug, cream/black (7'10\" x 10')",w:94,d:120,h:0.4,color:'#ece6da',pattern:'pisa',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_natura')){localStorage.setItem('rp_rug_natura','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Safavieh handwoven striped flatweave, beige/natural (8' x 10')",w:96,d:120,h:0.3,color:'#9a9286',pattern:'natura',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_hadas')){localStorage.setItem('rp_rug_hadas','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Safavieh Atlas Hadas geometric rug, ivory/beige (7'10\" x 10')",w:94,d:120,h:0.4,color:'#2a2826',pattern:'hadas',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_rug_solid')){localStorage.setItem('rp_rug_solid','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Solid rug, rust/terracotta (8' x 10')",w:96,d:120,h:0.3,color:'#8a4a32',pattern:'solid',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
