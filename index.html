@@ -1295,22 +1295,21 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     B(room,0.2,ah+0.6,aw+0.6,'#f6f1e6',RX0+1.6,ay-0.3,az);
     var pm=new THREE.Mesh(new THREE.PlaneGeometry(aw-3,ah-3),new THREE.MeshStandardMaterial({map:t,roughness:0.8}));pm.rotation.y=Math.PI/2;pm.position.set(RX0+1.75,ay+ah/2,az);room.add(pm);
   })();
-  /* mid-century tallboy beside the entry door (36 w x 38 t x 18 d, centred on the 43 in wall, under the 51 in switch): four small drawers with round black pulls over three sculpted three-panel drawers, tapered legs */
+  /* Danish teak six-drawer chest by G.J. Mobler (30 w x 41 t x 16 d), beside the entry door under the 51 in switch: matched teak drawer fronts, long sculpted solid-teak wing pulls along the top of each drawer, keyhole in the top drawer, slim tapered legs */
   (function(){
-    var w=36,d=18,h=38,lg=7,dx=RX0+21.5,dz=RZ1-9.5,fz=dz-d/2,cs='#b07a40',fr='#9d6633',fr2='#a86f38',dk='#8a5a2c';
-    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s2){var l=B(room,1.6,lg+1,1.6,cs,dx+s2[0]*(w/2-1.3),0,dz+s2[1]*(d/2-1.6),{roughness:0.5});l.rotation.z=s2[0]*0.06;l.rotation.x=-s2[1]*0.06;});
-    B(room,w-1,1.4,0.8,dk,dx,lg,fz+0.6);
-    B(room,1.2,h-lg,d,cs,dx-w/2+0.6,lg,dz,{roughness:0.5});B(room,1.2,h-lg,d,cs,dx+w/2-0.6,lg,dz,{roughness:0.5});
-    B(room,w-2.4,h-lg-1,d-0.6,cs,dx,lg,dz+0.3,{roughness:0.55});B(room,w+0.6,1,d+0.4,cs,dx,h-1,dz,{roughness:0.45});
-    /* three sculpted drawers, each with three slightly angled panels and no hardware */
-    var dh=6.4;for(var r=0;r<3;r++){var y=lg+1.6+r*dh;for(var c=0;c<3;c++){var pw=(w-3)/3,xc=dx+(c-1)*pw,p=B(room,pw-0.5,dh-0.5,0.8,c===1?fr2:fr,xc,y,fz-0.2,{roughness:0.45});p.rotation.y=(c-1)*0.06;}}
-    B(room,0.9,3*dh,1,dk,dx-(w-3)/6,lg+1.6,fz-0.5);B(room,0.9,3*dh,1,dk,dx+(w-3)/6,lg+1.6,fz-0.5);
-    /* four small drawers with round black recessed pulls */
-    var top0=lg+1.6+3*dh+0.6,sh=(h-1-top0)/2;
-    for(var r2=0;r2<2;r2++)for(var c2=0;c2<2;c2++){var xc2=dx+(c2?1:-1)*(w-3)/4,y2=top0+r2*sh;B(room,(w-3)/2-0.5,sh-0.5,0.7,fr2,xc2,y2,fz-0.15,{roughness:0.45});
-      var ring=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.3,18),new THREE.MeshStandardMaterial({color:0x151515,roughness:0.5}));ring.rotation.x=Math.PI/2;ring.position.set(xc2+(c2?-1:1)*((w-3)/4-3.5),y2+sh/2-0.2,fz-0.6);room.add(ring);
-      var hole=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.32,14),new THREE.MeshStandardMaterial({color:0x6a4a2a}));hole.rotation.x=Math.PI/2;hole.position.set(ring.position.x,ring.position.y,fz-0.65);room.add(hole);}
-    var pl=new THREE.Mesh(new THREE.SphereGeometry(3.2,12,10),new THREE.MeshStandardMaterial({color:0x3f7a45,roughness:0.9}));pl.position.set(dx-12,h+5.2,dz);room.add(pl);B(room,4,3.2,4,'#e8e1d0',dx-12,h,dz);
+    var w=30,d=16,h=41,lg=8,dx=RX0+21.5,dz=RZ1-8.5,fz=dz-d/2,tk='#9c5229',tf='#a95b2e',tp='#8a4520';
+    var lm=new THREE.MeshStandardMaterial({color:0x8a4520,roughness:0.5});
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s2){var l=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.45,lg+0.5,12),lm);l.position.set(dx+s2[0]*(w/2-2.2),(lg+0.5)/2,dz+s2[1]*(d/2-2));l.rotation.z=s2[0]*0.07;l.rotation.x=-s2[1]*0.07;l.castShadow=true;room.add(l);});
+    B(room,w,h-lg,d,tk,dx,lg,dz,{roughness:0.45});B(room,w+0.2,0.9,d+0.2,tp,dx,h-0.9,dz,{roughness:0.4});
+    /* six drawers with matched grain and the long sculpted pull on each */
+    var c=mkCanvas(256,64),g=c.getContext('2d');g.fillStyle=tf;g.fillRect(0,0,256,64);for(var q=0;q<70;q++){g.strokeStyle='rgba(70,30,10,'+(0.06+Math.random()*0.1)+')';g.lineWidth=0.6+Math.random()*1.4;g.beginPath();var yy=Math.random()*64;g.moveTo(0,yy);g.bezierCurveTo(80,yy+(Math.random()-0.5)*10,170,yy+(Math.random()-0.5)*10,256,yy+(Math.random()-0.5)*6);g.stroke();}
+    var fm=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:0.42}),pm=new THREE.MeshStandardMaterial({color:0x7c3d1c,roughness:0.4});
+    var n=6,gap=0.35,inner=h-lg-1.6,dh=inner/n;
+    for(var r=0;r<n;r++){var y=lg+0.7+r*dh;var fr=new THREE.Mesh(new THREE.BoxGeometry(w-1.6,dh-gap,0.6),fm);fr.position.set(dx,y+(dh-gap)/2,fz-0.3);room.add(fr);
+      /* wing pull: thin strip at each end, thicker sculpted grip in the middle */
+      var py=y+dh-gap-0.9;B(room,w-4,0.5,0.9,'#7c3d1c',dx,py,fz-1.0,{roughness:0.4});var gp=B(room,(w-4)*0.5,0.9,1.3,'#7c3d1c',dx,py-0.4,fz-1.2,{roughness:0.4});}
+    var kh=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.2,10),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.7,roughness:0.3}));kh.rotation.x=Math.PI/2;kh.position.set(dx,lg+0.7+5*dh+dh*0.62,fz-0.65);room.add(kh);
+    var pl=new THREE.Mesh(new THREE.SphereGeometry(3.2,12,10),new THREE.MeshStandardMaterial({color:0x3f7a45,roughness:0.9}));pl.position.set(dx-9,h+5.2,dz);room.add(pl);B(room,4,3.2,4,'#e8e1d0',dx-9,h,dz);
   })();
   /* white louvered art piece: on the wall between the closet door and the bed */B(room,27,37,1.2,'#f7f5ee',519.5,40,RZ1-0.6);for(var ls=0;ls<12;ls++)B(room,23,1.3,1.4,'#e3e0d6',519.5,41.6+ls*2.9,RZ1-0.8);B(room,2.8,4.5,0.4,'#efe7d8',409.5,48.75,RZ1-0.3);
 
