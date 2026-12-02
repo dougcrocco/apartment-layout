@@ -114,6 +114,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
+    <button class="chip" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Bedroom rug</button>
     <button class="chip" id="btnBedPaint" title="Try wall colours in bedroom 1">Bedroom walls: Clay (now)</button>
     <button class="chip" id="btnNow" title="Flip between today's wall colours and the planned ones">Planned colours</button>
     <button class="chip" id="btnRender">Render photos</button>
@@ -1650,6 +1651,18 @@ function setNowColours(on){nowCols=on;
   _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0x8d9f80);});
   _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:(typeof BPAINT!=='undefined'?BPAINT[bedPaintI].hex:0x9c7567));});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
+/* ---------- bedroom 1 rug options (Bedroom rug button) ---------- */
+var BRUGS=[
+  {key:'greenmod',label:'Green modern',name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
+  {key:'churia',label:'Churia',name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.8,color:'#bba78c',pattern:'churia'}
+];
+function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];}
+function bedRugLabel(){var r=bedRug();if(!r)return '';var o=BRUGS.filter(function(d){return d.pattern===r.pattern;})[0];return o?o.label:'';}
+function cycleBedRug(){var r=bedRug();if(!r)return;var i=BRUGS.findIndex(function(d){return d.pattern===r.pattern;}),o=BRUGS[(i+1)%BRUGS.length];
+  Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);save();
+  var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);
+  try{setView('walk');px=376;pz=60;yaw=-1.3;pitch=-0.45;}catch(e){}}
+(function(){var b=document.getElementById('btnBedRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedRug();});setTimeout(function(){var l=bedRugLabel();if(l)b.textContent='Bedroom rug: '+l;},0);}})();
 /* ---------- bedroom 1 wall paint options (Bedroom walls button) ---------- */
 var BPAINT=[{k:'clay',label:'Clay (now)',hex:0x9c7567},{k:'cavern',label:'Cavern Clay',hex:0xac6b53},{k:'redend',label:'Redend Point',hex:0xae8e7e},{k:'abeige',label:'Accessible Beige',hex:0xd1c7b8},{k:'alab',label:'Alabaster',hex:0xedeae0}];
 var bedPaintI=0;try{var _bp=localStorage.getItem('rp_bedpaint');BPAINT.forEach(function(p,i){if(p.k===_bp)bedPaintI=i;});}catch(e){}
@@ -1756,6 +1769,22 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='churia'){
+      /* 'Churia' bordered wool rug (taupe), handmade plush: taupe field, wavy hand-drawn borders - outer taupe edge, olive-brown band, cream band, then a thin brown inner frame */
+      var hc=Math.max(0.6,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(4747),k=Wc/it.w;
+      x.fillStyle='#bba78c';x.fillRect(0,0,Wc,Hc);
+      function wav(ins,lw,col){x.strokeStyle=col;x.lineWidth=lw*k;x.lineJoin='round';x.beginPath();var W=it.w,D=it.d,pts=[],n=40,i,t;
+        for(i=0;i<=n;i++){t=i/n;pts.push([ins+t*(W-2*ins),ins+Math.sin(t*9+ins)*0.9+Math.sin(t*23)*0.4]);}
+        for(i=0;i<=n;i++){t=i/n;pts.push([W-ins+Math.sin(t*8+ins)*0.9+Math.sin(t*19)*0.4,ins+t*(D-2*ins)]);}
+        for(i=0;i<=n;i++){t=i/n;pts.push([W-ins-t*(W-2*ins),D-ins+Math.sin(t*10+ins)*0.9]);}
+        for(i=0;i<=n;i++){t=i/n;pts.push([ins+Math.sin(t*7+ins)*0.9+Math.sin(t*21)*0.4,D-ins-t*(D-2*ins)]);}
+        pts.forEach(function(p,j){if(j)x.lineTo(p[0]*k,p[1]*k);else x.moveTo(p[0]*k,p[1]*k);});x.closePath();x.stroke();}
+      wav(4.2,3.6,'#7d6a3f');wav(7.6,2.8,'#ece4d4');wav(9.8,1.2,'#9a8460');
+      var ins2=it.w*0.24;(function(){var W=it.w,D=it.d;x.save();x.translate(0,0);wav(ins2,1.6,'#9c8466');x.restore();})();
+      for(var q=0;q<36000;q++){x.fillStyle=rr()<0.5?'rgba(255,250,240,0.10)':'rgba(70,55,35,0.09)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1+rr()*2);}
+      var tc=new THREE.CanvasTexture(c);tc.anisotropy=8;var scm=new THREE.MeshStandardMaterial({color:0xbba78c,roughness:1});
+      var rc=new THREE.Mesh(new THREE.BoxGeometry(it.w,hc,it.d),[scm,scm,new THREE.MeshStandardMaterial({map:tc,color:0xdcd8d0,roughness:1}),scm,scm,scm]);rc.position.y=hc/2;rc.receiveShadow=true;g.add(rc);
+      return g;}
     if(it.pattern==='greenmod'){
       /* modern green rug: soft sage field, big overlapping cream and moss arcs and a few thin rust lines (mid-century abstract), low/medium pile */
       var hm=Math.max(0.5,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(9090),k=Wc/it.w;
@@ -3906,6 +3935,7 @@ try{if(!localStorage.getItem('rp_rug_final')){localStorage.setItem('rp_rug_final
 try{if(!localStorage.getItem('rp_bed_rug69')){localStorage.setItem('rp_bed_rug69','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{w:108,d:72,x:382,z:18,rot:0});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug97')){localStorage.setItem('rp_bed_rug97','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Your 7' x 9' rug (bedroom)",w:84,d:108,x:374,z:24,rot:0});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_green')){localStorage.setItem('rp_bed_green','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,x:374,z:24,rot:0,h:0.5,color:'#8a9468',pattern:'greenmod'});buildGroup(_b);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_churia')){localStorage.setItem('rp_bed_churia','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,x:377,z:24,rot:0,h:0.8,color:'#bba78c',pattern:'churia'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
