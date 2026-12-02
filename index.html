@@ -603,7 +603,7 @@ function curtain(cx,w,top,bot){
   var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,118,10),RM({color:0x1a1512}));
   rod.rotation.z=Math.PI/2;rod.position.set(69,86.5,4.2);room.add(rod);/* rod at 86.5 in, 5.5 in above the 81 in window tops, to take 7 ft (84 in) panels like the bay window */
   /* one 118 in rod: 8 in past the left window, a small end cap 2 in from the right-hand corner */
-  [[10,1.7],[128,0.9]].forEach(function(fa){var fx=fa[0];var fin=new THREE.Mesh(new THREE.SphereGeometry(fa[1],12,10),RM({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,86.5,4.2);room.add(fin);});
+  /* flat cylinder end caps, like the Oneach rod: a short wide drum on each end */[[10,-1],[128,1]].forEach(function(fa){var cm=RM({color:0x1a1512,metalness:0.4,roughness:0.45});var cap=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,1.6,24),cm);cap.rotation.z=Math.PI/2;cap.position.set(fa[0]+fa[1]*0.8,86.5,4.2);room.add(cap);var col=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,0.5,20),cm);col.rotation.z=Math.PI/2;col.position.set(fa[0]-fa[1]*0.25,86.5,4.2);room.add(col);});
 })();
 
 /* beyond the arches */
@@ -1679,8 +1679,8 @@ function applyDCurt(){var o=DCURTS[dcurtI];DCURT_MATS.forEach(function(m){m.colo
 function cycleDCurt(){dcurtI=(dcurtI+1)%DCURTS.length;try{localStorage.setItem('rp_dcurt',DCURTS[dcurtI].k);}catch(e){}applyDCurt();toast('Dining curtains: '+DCURTS[dcurtI].label);}
 (function(){var b=document.getElementById('btnDCurt');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleDCurt();});setTimeout(applyDCurt,0);})();
 /* ---------- curtain rod finish (Curtain rods button) ---------- */
-var RODS=[{k:'black',label:'Black (now)',c:0x1a1512,m:0.3,r:0.4},{k:'white',label:'White',c:0xf1eee6,m:0.05,r:0.45},{k:'brass',label:'Brass',c:0xc9a24e,m:0.2,r:0.32},{k:'oak',label:'Light oak',c:0xc49a62,m:0,r:0.55},{k:'maple',label:'Maple',c:0xe6cf9f,m:0,r:0.5},{k:'teak',label:'Teak (matches table)',c:0xa3552a,m:0,r:0.45},{k:'walnut',label:'Walnut',c:0x5e351c,m:0,r:0.5}];
-var rodI=0;try{var _rk=localStorage.getItem('rp_rods');RODS.forEach(function(o,i){if(o.k===_rk)rodI=i;});}catch(e){}
+var RODS=[{k:'black',label:'Black (now)',c:0x1a1512,m:0.3,r:0.4},{k:'white',label:'White',c:0xf1eee6,m:0.05,r:0.45},{k:'brass',label:'Brass',c:0xc9a24e,m:0.2,r:0.32},{k:'abrass',label:'Antique brass',c:0xa99a5e,m:0.3,r:0.38},{k:'oak',label:'Light oak',c:0xc49a62,m:0,r:0.55},{k:'maple',label:'Maple',c:0xe6cf9f,m:0,r:0.5},{k:'teak',label:'Teak (matches table)',c:0xa3552a,m:0,r:0.45},{k:'walnut',label:'Walnut',c:0x5e351c,m:0,r:0.5}];
+var rodI=0;try{if(!localStorage.getItem('rp_rods_ab')){localStorage.setItem('rp_rods_ab','1');localStorage.setItem('rp_rods','abrass');}var _rk=localStorage.getItem('rp_rods');RODS.forEach(function(o,i){if(o.k===_rk)rodI=i;});}catch(e){}
 function applyRods(){var o=RODS[rodI];ROD_MATS.forEach(function(m){m.color.setHex(o.c);m.metalness=o.m;m.roughness=o.r;m.needsUpdate=true;});var b=document.getElementById('btnRods');if(b)b.textContent='Curtain rods: '+o.label;}
 function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods',RODS[rodI].k);}catch(e){}applyRods();toast('Curtain rods: '+RODS[rodI].label);}
 (function(){var b=document.getElementById('btnRods');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleRods();});setTimeout(applyRods,0);})();
