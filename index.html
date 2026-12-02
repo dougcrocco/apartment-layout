@@ -595,15 +595,15 @@ function curtain(cx,w,top,bot){
   m.position.set(cx,bot+h/2,3.8);m.castShadow=true;m.receiveShadow=true;room.add(m);return m;
 }
 (function(){/* four panels on the one long rod: open, one sits at each outer end and two stack together on the 28 in wall between the windows; closed, each window is covered by two panels meeting at its centre */
-  var c1=curtain(16,12,88,0.6),c2=curtain(63.5,9,88,0.6),c3=curtain(72.5,9,88,0.6),c4=curtain(122,12,88,0.6);
+  /* 90 in panels on rings: tops at 90 in, hems just off the floor */var c1=curtain(16,12,90,0.5),c2=curtain(63.5,9,90,0.5),c3=curtain(72.5,9,90,0.5),c4=curtain(122,12,90,0.5);
   regCurt(c1,'x','x',16,10,34.5);regCurt(c2,'x','x',63.5,32.5,58.5);regCurt(c3,'x','x',72.5,77.5,105.5);regCurt(c4,'x','x',122,103.5,128);})();
 
 
 (function(){
   var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,118,10),RM({color:0x1a1512}));
-  rod.rotation.z=Math.PI/2;rod.position.set(69,89.5,4.2);room.add(rod);
+  rod.rotation.z=Math.PI/2;rod.position.set(69,92,4.2);room.add(rod);/* rod at 92 in, 11 in above the 81 in window tops */
   /* one 118 in rod: 8 in past the left window, a small end cap 2 in from the right-hand corner */
-  [[10,1.7],[128,0.9]].forEach(function(fa){var fx=fa[0];var fin=new THREE.Mesh(new THREE.SphereGeometry(fa[1],12,10),RM({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,89.5,4.2);room.add(fin);});
+  [[10,1.7],[128,0.9]].forEach(function(fa){var fx=fa[0];var fin=new THREE.Mesh(new THREE.SphereGeometry(fa[1],12,10),RM({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,92,4.2);room.add(fin);});
 })();
 
 /* beyond the arches */
