@@ -1756,6 +1756,22 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='greenmod'){
+      /* modern green rug: soft sage field, big overlapping cream and moss arcs and a few thin rust lines (mid-century abstract), low/medium pile */
+      var hm=Math.max(0.5,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(9090),k=Wc/it.w;
+      x.fillStyle='#8a9468';x.fillRect(0,0,Wc,Hc);
+      function arc(cx,cy,r,a0,a1,col,lw){x.strokeStyle=col;x.lineWidth=lw*k;x.beginPath();x.arc(cx*k,cy*k,r*k,a0,a1);x.stroke();}
+      x.fillStyle='#6f7a4f';x.beginPath();x.arc(it.w*0.25*k,it.d*0.7*k,18*k,0,Math.PI*2);x.fill();
+      x.fillStyle='#e6dcc4';x.beginPath();x.arc(it.w*0.78*k,it.d*0.28*k,11*k,0,Math.PI*2);x.fill();
+      x.fillStyle='#8a9468';x.beginPath();x.arc(it.w*0.78*k,it.d*0.28*k,6.5*k,0,Math.PI*2);x.fill();
+      arc(it.w*0.55,it.d*1.02,28,Math.PI,Math.PI*2,'#e6dcc4',2);arc(it.w*0.55,it.d*1.02,24.5,Math.PI,Math.PI*2,'#e6dcc4',1.2);
+      arc(it.w*0.1,it.d*0.05,22,0,Math.PI/2,'#5d6842',2.5);
+      arc(it.w*0.62,it.d*0.5,58,Math.PI*1.1,Math.PI*1.55,'#a4552c',0.9);arc(it.w*0.62,it.d*0.5,62,Math.PI*1.1,Math.PI*1.55,'#a4552c',0.6);
+      for(var q=0;q<30000;q++){x.fillStyle=rr()<0.5?'rgba(240,240,220,0.10)':'rgba(30,35,15,0.10)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1+rr()*2);}
+      x.strokeStyle='#e6dcc4';x.lineWidth=1.4*k;x.strokeRect(1.5*k,1.5*k,Wc-3*k,Hc-3*k);
+      var tm=new THREE.CanvasTexture(c);tm.anisotropy=8;var sm2=new THREE.MeshStandardMaterial({color:0x8a9468,roughness:1});
+      var rm=new THREE.Mesh(new THREE.BoxGeometry(it.w,hm,it.d),[sm2,sm2,new THREE.MeshStandardMaterial({map:tm,color:0xd6d2ca,roughness:1}),sm2,sm2,sm2]);rm.position.y=hm/2;rm.receiveShadow=true;g.add(rm);
+      return g;}
     if(it.pattern==='gatling'){
       /* Beachcrest Home 'Gatling' (brown/cream): heathered taupe field with soft horizontal streaks, wide cream border band framed by a thin taupe band, cream outer edge; low pile */
       var hg=Math.max(0.35,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(6262),k=Wc/it.w;
@@ -3012,7 +3028,7 @@ var PRESET=[
   {type:'mcmchair',name:'Desk chair',x:-21,z:-2,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
   {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:121.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',art:true},
   /* living room */
-  {type:'rug',name:"Collingsworth stripe shag (7'9\" x 10', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:1.2,color:'#ece9e3',pattern:'collings'},
+  {type:'rug',name:"Modern green abstract rug (7' x 9', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
   {type:'plant',name:'Tall plant (TV wall)',x:-216,z:116,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'leaner',name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128,rot:Math.PI,w:24,d:5,h:66,color:'#5a321a'},
@@ -3876,7 +3892,7 @@ try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch
   items.forEach(function(c){if(c.type==='appot'&&c.style==='bullet'){c.x=-152;c.z=124;clampItem(c);buildGroup(c);}});
   if(!items.some(function(c){return c.type==='lamp'&&c.name==='Floor lamp';}))addItem({type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_fig','1');items.forEach(function(c){if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-216;c.z=116;clampItem(c);buildGroup(c);}});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.pattern==='collings';}))addItem({type:'rug',name:"Collingsworth stripe shag (7'9\" x 10', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:1.2,color:'#ece9e3',pattern:'collings'});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.pattern==='collings';}))addItem({type:'rug',name:"Modern green abstract rug (7' x 9', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_july')){localStorage.setItem('rp_rug_july','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_nora')){localStorage.setItem('rp_rug_nora','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
@@ -3889,6 +3905,7 @@ try{if(!localStorage.getItem('rp_rug_gatling')){localStorage.setItem('rp_rug_gat
 try{if(!localStorage.getItem('rp_rug_final')){localStorage.setItem('rp_rug_final','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r&&_r.pattern!=='gatling'){Object.assign(_r,{name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",w:94,d:118,h:0.35,color:'#e6dfd2',pattern:'gatling',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug69')){localStorage.setItem('rp_bed_rug69','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{w:108,d:72,x:382,z:18,rot:0});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug97')){localStorage.setItem('rp_bed_rug97','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Your 7' x 9' rug (bedroom)",w:84,d:108,x:374,z:24,rot:0});buildGroup(_b);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_green')){localStorage.setItem('rp_bed_green','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,x:374,z:24,rot:0,h:0.5,color:'#8a9468',pattern:'greenmod'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
