@@ -2220,7 +2220,7 @@ BUILD.mcmtable=function(it){
     var sh=new THREE.Shape();sh.moveTo(-r,-L/2);sh.lineTo(-r,L/2);sh.absarc(0,L/2,r,Math.PI,0,true);sh.lineTo(r,-L/2);sh.absarc(0,-L/2,r,0,-Math.PI,true);
     var k2=6,cv2=mkCanvas(Math.round(w*k2),Math.round(d*k2)),c2=cv2.getContext('2d'),R2=rng(48);c2.fillStyle='#9a4c27';c2.fillRect(0,0,cv2.width,cv2.height);
     for(var q=0;q<160;q++){c2.strokeStyle='rgba(60,25,8,'+(0.05+R2()*0.12)+')';c2.lineWidth=0.8+R2()*2.4;var xx=R2()*cv2.width;c2.beginPath();c2.moveTo(xx,0);c2.bezierCurveTo(xx+(R2()-0.5)*40,cv2.height*0.33,xx+(R2()-0.5)*40,cv2.height*0.66,xx+(R2()-0.5)*20,cv2.height);c2.stroke();}
-    if(L>0){c2.strokeStyle='rgba(40,15,5,0.5)';c2.lineWidth=2;[-L/2,L/2].forEach(function(z0){var yy=(z0+d/2)*k2;c2.beginPath();c2.moveTo(0,yy);c2.lineTo(cv2.width,yy);c2.stroke();});}
+    if(L>0){c2.strokeStyle='rgba(40,15,5,0.35)';c2.lineWidth=0.7;[-L/2,L/2].forEach(function(z0){var yy=(z0+d/2)*k2;c2.beginPath();c2.moveTo(0,yy);c2.lineTo(cv2.width,yy);c2.stroke();});}
     var tx=new THREE.CanvasTexture(cv2);tx.anisotropy=8;
     var geo=new THREE.ExtrudeGeometry(sh,{depth:th,bevelEnabled:true,bevelThickness:0.15,bevelSize:0.25,bevelSegments:2,curveSegments:48});
     geo.rotateX(Math.PI/2);geo.translate(0,h,0);
