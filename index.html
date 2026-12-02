@@ -594,9 +594,9 @@ function curtain(cx,w,top,bot){
   var dm=new THREE.MeshStandardMaterial({color:0xefe6d6,roughness:1,side:THREE.DoubleSide});DCURT_MATS.push(dm);var m=new THREE.Mesh(geo,dm);
   m.position.set(cx,bot+h/2,3.8);m.castShadow=true;m.receiveShadow=true;room.add(m);return m;
 }
-(function(){/* three 54 in panels hung just under the cove: the ends draw across their windows, the middle one stays on the 28 in wall */
-  var c1=curtain(16,12,88,0.6);curtain(68,14,88,0.6);var c3=curtain(122,12,88,0.6);
-  regCurt(c1,'x','x',16,10,57);regCurt(c3,'x','x',122,79,128);})();
+(function(){/* four panels on the one long rod: open, one sits at each outer end and two stack together on the 28 in wall between the windows; closed, each window is covered by two panels meeting at its centre */
+  var c1=curtain(16,12,88,0.6),c2=curtain(63.5,9,88,0.6),c3=curtain(72.5,9,88,0.6),c4=curtain(122,12,88,0.6);
+  regCurt(c1,'x','x',16,10,34.5);regCurt(c2,'x','x',63.5,32.5,58.5);regCurt(c3,'x','x',72.5,77.5,105.5);regCurt(c4,'x','x',122,103.5,128);})();
 
 
 (function(){
