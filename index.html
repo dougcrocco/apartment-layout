@@ -1655,6 +1655,7 @@ function setNowColours(on){nowCols=on;
 var BRUGS=[
   {key:'greenmod',label:'Green modern',name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
   {key:'monda',label:'Monda',name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,h:0.5,color:'#ece5d5',pattern:'monda'},
+  {key:'babai',label:'Babai',name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.7,color:'#d8d9cf',pattern:'babai'},
   {key:'churia',label:'Churia',name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.8,color:'#bba78c',pattern:'churia'}
 ];
 function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];}
@@ -1770,6 +1771,20 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='babai'){
+      /* 'Babai' New Zealand wool (green): heathered sage ground with fine streaks across the width, overlaid with raised ivory torn-paper blocks stacked in irregular rows */
+      var hb=Math.max(0.6,it.h),Wc=720,Hc=Math.round(720*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(2626),k=Wc/it.w;
+      x.fillStyle='#8f9e86';x.fillRect(0,0,Wc,Hc);
+      for(var y=0;y<Hc;y+=1.5){x.fillStyle=rr()<0.5?'rgba(235,238,228,'+(0.15+rr()*0.3)+')':'rgba(70,90,65,'+(0.12+rr()*0.25)+')';var sx=rr()*Wc*0.3;x.fillRect(sx,y,Wc*(0.5+rr()*0.6),1.1);}
+      x.fillStyle='#ece9df';var yy=0;
+      while(yy<it.d){var rh=3+rr()*6,xx=-2;
+        while(xx<it.w){var bw=8+rr()*34;if(rr()<0.7){var j=function(){return (rr()-0.5)*1.4;};x.beginPath();x.moveTo((xx+j())*k,(yy+j())*k);x.lineTo((xx+bw+j())*k,(yy+j()*0.6)*k);x.lineTo((xx+bw+j()*3)*k,(yy+rh+j())*k);x.lineTo((xx+j()*3)*k,(yy+rh+j()*0.6)*k);x.closePath();x.fill();}
+          xx+=bw+0.6+rr()*5;}
+        yy+=rh+0.6+rr()*1.8;}
+      for(var q=0;q<30000;q++){x.fillStyle=rr()<0.5?'rgba(255,255,250,0.10)':'rgba(40,55,35,0.08)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1+rr()*2);}
+      var tb2=new THREE.CanvasTexture(c);tb2.anisotropy=8;var sbm=new THREE.MeshStandardMaterial({color:0xd8d9cf,roughness:1});
+      var rb=new THREE.Mesh(new THREE.BoxGeometry(it.w,hb,it.d),[sbm,sbm,new THREE.MeshStandardMaterial({map:tb2,color:0xdcdad2,roughness:1}),sbm,sbm,sbm]);rb.position.y=hb/2;rb.receiveShadow=true;g.add(rb);
+      return g;}
     if(it.pattern==='monda'){
       /* Carmeon Hamilton x Rugs USA 'Monda' (green): cream ground, two big plush green curved triangles meeting at the centre (hourglass), green-and-cream checkerboard down both sides, fringe on the short ends */
       var hn=Math.max(0.4,it.h),Wc=720,Hc=Math.round(720*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(3434),G='#5d6c45',C='#ece5d5';
@@ -3957,6 +3972,7 @@ try{if(!localStorage.getItem('rp_bed_green')){localStorage.setItem('rp_bed_green
 try{if(!localStorage.getItem('rp_bed_churia')){localStorage.setItem('rp_bed_churia','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,x:377,z:24,rot:0,h:0.8,color:'#bba78c',pattern:'churia'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_dedupe')){localStorage.setItem('rp_bed_dedupe','1');var _br=items.filter(function(c){return c.type==='rug'&&c.x>=320;});_br.slice(1).forEach(function(c){removeItem(c.id);});}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_monda')){localStorage.setItem('rp_bed_monda','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,x:368,z:24,rot:0,h:0.5,color:'#ece5d5',pattern:'monda'});buildGroup(_b);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_babai')){localStorage.setItem('rp_bed_babai','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,x:377,z:24,rot:0,h:0.7,color:'#d8d9cf',pattern:'babai'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
