@@ -114,6 +114,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
+    <button class="chip" id="btnDCurt" title="Try curtain colours in the dining room">Dining curtains: Ivory (now)</button>
     <button class="chip" id="btnRods" title="Try curtain rod finishes in every room">Curtain rods: Black (now)</button>
     <button class="chip" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Dining table</button>
     <button class="chip" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Bedroom rug</button>
@@ -581,6 +582,7 @@ WINDOWS.forEach(function(w){
 var outside=new THREE.Mesh(new THREE.PlaneGeometry(130,120),buildingView(130,120));
 outside.position.set(W/2,50,-12);room.add(outside);
 /* curtains + rods */
+var DCURT_MATS=[];
 function curtain(cx,w,top,bot){
   var h=top-bot,seg=Math.max(16,Math.round(w*1.5));
   var geo=new THREE.PlaneGeometry(w,h,seg,6),pos=geo.attributes.position;
@@ -589,7 +591,7 @@ function curtain(cx,w,top,bot){
     pos.setZ(i,Math.sin(u*Math.PI*2*(w/5.5))*amp);
   }
   geo.computeVertexNormals();
-  var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xefe6d6,roughness:1,side:THREE.DoubleSide}));
+  var dm=new THREE.MeshStandardMaterial({color:0xefe6d6,roughness:1,side:THREE.DoubleSide});DCURT_MATS.push(dm);var m=new THREE.Mesh(geo,dm);
   m.position.set(cx,bot+h/2,3.8);m.castShadow=true;m.receiveShadow=true;room.add(m);return m;
 }
 (function(){/* three 54 in panels hung just under the cove: the ends draw across their windows, the middle one stays on the 28 in wall */
@@ -1670,6 +1672,12 @@ function setNowColours(on){nowCols=on;
   _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0x8d9f80);});
   _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:(typeof BPAINT!=='undefined'?BPAINT[bedPaintI].hex:0x9c7567));});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
+/* ---------- dining curtain colour (Dining curtains button) ---------- */
+var DCURTS=[{k:'ivory',label:'Ivory (now)',c:0xefe6d6},{k:'warmwhite',label:'Warm white',c:0xf7f3ea},{k:'oatmeal',label:'Oatmeal',c:0xd8cab0},{k:'sage',label:'Sage',c:0xaab597}];
+var dcurtI=0;try{var _dc=localStorage.getItem('rp_dcurt');DCURTS.forEach(function(o,i){if(o.k===_dc)dcurtI=i;});}catch(e){}
+function applyDCurt(){var o=DCURTS[dcurtI];DCURT_MATS.forEach(function(m){m.color.setHex(o.c);});var b=document.getElementById('btnDCurt');if(b)b.textContent='Dining curtains: '+o.label;}
+function cycleDCurt(){dcurtI=(dcurtI+1)%DCURTS.length;try{localStorage.setItem('rp_dcurt',DCURTS[dcurtI].k);}catch(e){}applyDCurt();toast('Dining curtains: '+DCURTS[dcurtI].label);}
+(function(){var b=document.getElementById('btnDCurt');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleDCurt();});setTimeout(applyDCurt,0);})();
 /* ---------- curtain rod finish (Curtain rods button) ---------- */
 var RODS=[{k:'black',label:'Black (now)',c:0x1a1512,m:0.3,r:0.4},{k:'white',label:'White',c:0xf1eee6,m:0.05,r:0.45},{k:'brass',label:'Brass',c:0xc9a24e,m:0.2,r:0.32},{k:'oak',label:'Light oak',c:0xc49a62,m:0,r:0.55},{k:'maple',label:'Maple',c:0xe6cf9f,m:0,r:0.5},{k:'teak',label:'Teak (matches table)',c:0xa3552a,m:0,r:0.45},{k:'walnut',label:'Walnut',c:0x5e351c,m:0,r:0.5}];
 var rodI=0;try{var _rk=localStorage.getItem('rp_rods');RODS.forEach(function(o,i){if(o.k===_rk)rodI=i;});}catch(e){}
