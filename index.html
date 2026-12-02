@@ -1173,7 +1173,26 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
       pos.setY(i,y*(1-0.07*u*u));pos.setZ(i,z*(1-0.06*v*v));}
     geo.computeVertexNormals();
     var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:p[2],roughness:0.95}));m.position.set(p[0],26+hh/2-0.5,p[1]);m.rotation.z=-0.22;m.castShadow=true;m.receiveShadow=true;room.add(m);});
-  /* the green comforter from storage, folded across the foot of the bed and spilling over both sides */B(room,26,2.2,57,'#5c6a46',481,26,36,{roughness:1});B(room,26,12,1,'#56633f',481,15,64.4,{roughness:1});B(room,26,12,1,'#56633f',481,15,7.6,{roughness:1});
+  /* your green velvet quilted comforter: covers the bed with a turned-down fold at the pillows and drops over both sides and the foot; diamond-quilted with puffed panels and a soft velvet sheen */
+  (function(){
+    var c=mkCanvas(512,512),g=c.getContext('2d'),S=512,n=8,cell=S/n;
+    g.fillStyle='#3f5a3a';g.fillRect(0,0,S,S);
+    for(var a=-1;a<=n;a++)for(var b=-1;b<=n;b++){var cx=(a+(b%2?0.5:0))*cell,cy=b*cell*0.5+cell*0.25;
+      var gr=g.createRadialGradient(cx-cell*0.12,cy-cell*0.1,cell*0.05,cx,cy,cell*0.62);gr.addColorStop(0,'#5d7d52');gr.addColorStop(0.6,'#46653f');gr.addColorStop(1,'#2f4529');
+      g.fillStyle=gr;g.beginPath();g.moveTo(cx,cy-cell*0.5);g.lineTo(cx+cell*0.5,cy);g.lineTo(cx,cy+cell*0.5);g.lineTo(cx-cell*0.5,cy);g.closePath();g.fill();}
+    g.strokeStyle='rgba(25,38,22,0.75)';g.lineWidth=2.2;
+    for(var i=-n;i<=2*n;i++){g.beginPath();g.moveTo(i*cell,0);g.lineTo(i*cell+S,S);g.stroke();g.beginPath();g.moveTo(i*cell,0);g.lineTo(i*cell-S,S);g.stroke();}
+    for(var q=0;q<26000;q++){g.fillStyle=Math.random()<0.5?'rgba(150,185,130,0.07)':'rgba(10,20,8,0.08)';g.fillRect(Math.random()*S,Math.random()*S,1+Math.random()*2,1);}
+    function vel(rx,ry){var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return new THREE.MeshStandardMaterial({map:t,color:0xffffff,roughness:0.55,metalness:0.06});}
+    var top=new THREE.Mesh(new THREE.BoxGeometry(58,2.8,61,1,1,1),vel(3.2,3.4));top.position.set(496,27.3,36);top.castShadow=true;top.receiveShadow=true;room.add(top);
+    [[5.3],[66.7]].forEach(function(z){var s=new THREE.Mesh(new THREE.BoxGeometry(59,15,1.4),vel(3.2,0.85));s.position.set(496,21.2,z[0]);s.castShadow=true;room.add(s);});
+    var f=new THREE.Mesh(new THREE.BoxGeometry(1.4,15,62.8),vel(3.4,0.85));f.position.set(466.4,21.2,36);f.castShadow=true;room.add(f);
+    /* rounded edges where the quilt rolls over the mattress */
+    [[5.6,0],[66.4,0]].forEach(function(z){var r=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,59,10),vel(3.2,0.2));r.rotation.z=Math.PI/2;r.position.set(496,27.4,z[0]);room.add(r);});
+    var rf=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,62,10),vel(0.2,3.4));rf.rotation.x=Math.PI/2;rf.position.set(466.8,27.4,36);room.add(rf);
+    /* turned-down fold near the pillows */
+    var fold=new THREE.Mesh(new THREE.BoxGeometry(8,1.6,61),vel(0.5,3.4));fold.position.set(521,29.4,36);fold.castShadow=true;room.add(fold);
+  })();
   /* your two 20 in nightstands, one each side of the bed against the east wall: weathered grey-brown oak box frame, one recessed drawer with a small wood bar pull, four tapered splayed legs (front faces -x) */
   [-3.5,75.5].forEach(function(nz){
     var nx=RX1-8,w=20,d=14,h=24,lg=12,ch=h-lg,t=0.9,oak='#7a6753',oak2='#86735e',om=new THREE.MeshStandardMaterial({color:0x6f5c49,roughness:0.6});
