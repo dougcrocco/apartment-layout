@@ -114,6 +114,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
+    <button class="chip" id="btnBedPaint" title="Try wall colours in bedroom 1">Bedroom walls: Clay (now)</button>
     <button class="chip" id="btnNow" title="Flip between today's wall colours and the planned ones">Planned colours</button>
     <button class="chip" id="btnRender">Render photos</button>
   </div>
@@ -1647,8 +1648,16 @@ function setNowColours(on){nowCols=on;
       if(hx===0x8d9f80){o.getWorldPosition(v);if(v.x>-4&&v.x<134&&v.z>-12&&v.z<192){_paint.din.push(m);seen.add(m);}}
       else if(hx===0x9c7567){_paint.bed.push(m);seen.add(m);}});}
   _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0x8d9f80);});
-  _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:0x9c7567);});
+  _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:(typeof BPAINT!=='undefined'?BPAINT[bedPaintI].hex:0x9c7567));});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
+/* ---------- bedroom 1 wall paint options (Bedroom walls button) ---------- */
+var BPAINT=[{k:'clay',label:'Clay (now)',hex:0x9c7567},{k:'cavern',label:'Cavern Clay',hex:0xac6b53},{k:'redend',label:'Redend Point',hex:0xae8e7e},{k:'abeige',label:'Accessible Beige',hex:0xd1c7b8},{k:'alab',label:'Alabaster',hex:0xedeae0}];
+var bedPaintI=0;try{var _bp=localStorage.getItem('rp_bedpaint');BPAINT.forEach(function(p,i){if(p.k===_bp)bedPaintI=i;});}catch(e){}
+function applyBedPaint(){if(!_paint)setNowColours(nowCols);if(nowCols)return;var h=BPAINT[bedPaintI].hex;_paint.bed.forEach(function(m){m.color.setHex(h);});
+  var b=document.getElementById('btnBedPaint');if(b)b.textContent='Bedroom walls: '+BPAINT[bedPaintI].label;}
+function cycleBedPaint(){bedPaintI=(bedPaintI+1)%BPAINT.length;try{localStorage.setItem('rp_bedpaint',BPAINT[bedPaintI].k);}catch(e){}if(nowCols)setNowColours(false);applyBedPaint();toast('Bedroom 1 walls: '+BPAINT[bedPaintI].label);
+  try{setView('walk');px=376;pz=60;yaw=-1.3;pitch=-0.3;}catch(e){}}
+(function(){var b=document.getElementById('btnBedPaint');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleBedPaint();});setTimeout(applyBedPaint,0);})();
 /* ---------- night mode: daylight off, window views go dark blue, every lamp and fixture glows brighter (N key or the Night button) ---------- */
 var night=false,_nightBase=null;
 function setNight(on){night=on;
