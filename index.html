@@ -1662,16 +1662,14 @@ function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=32
 function bedRugLabel(){var r=bedRug();if(!r)return '';var o=BRUGS.filter(function(d){return d.pattern===r.pattern;})[0];return o?o.label:'';}
 function cycleBedRug(){var r=bedRug();if(!r)return;var i=BRUGS.findIndex(function(d){return d.pattern===r.pattern;}),o=BRUGS[(i+1)%BRUGS.length];
   Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);save();
-  var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);
-  try{setView('walk');px=376;pz=60;yaw=-1.3;pitch=-0.45;}catch(e){}}
+  var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);}
 (function(){var b=document.getElementById('btnBedRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedRug();});setTimeout(function(){var l=bedRugLabel();if(l)b.textContent='Bedroom rug: '+l;},0);}})();
 /* ---------- bedroom 1 wall paint options (Bedroom walls button) ---------- */
 var BPAINT=[{k:'clay',label:'Clay (now)',hex:0x9c7567},{k:'cavern',label:'Cavern Clay',hex:0xac6b53},{k:'redend',label:'Redend Point',hex:0xae8e7e},{k:'abeige',label:'Accessible Beige',hex:0xd1c7b8},{k:'alab',label:'Alabaster',hex:0xedeae0}];
 var bedPaintI=0;try{var _bp=localStorage.getItem('rp_bedpaint');BPAINT.forEach(function(p,i){if(p.k===_bp)bedPaintI=i;});}catch(e){}
 function applyBedPaint(){if(!_paint)setNowColours(nowCols);if(nowCols)return;var h=BPAINT[bedPaintI].hex;_paint.bed.forEach(function(m){m.color.setHex(h);});
   var b=document.getElementById('btnBedPaint');if(b)b.textContent='Bedroom walls: '+BPAINT[bedPaintI].label;}
-function cycleBedPaint(){bedPaintI=(bedPaintI+1)%BPAINT.length;try{localStorage.setItem('rp_bedpaint',BPAINT[bedPaintI].k);}catch(e){}if(nowCols)setNowColours(false);applyBedPaint();toast('Bedroom 1 walls: '+BPAINT[bedPaintI].label);
-  try{setView('walk');px=376;pz=60;yaw=-1.3;pitch=-0.3;}catch(e){}}
+function cycleBedPaint(){bedPaintI=(bedPaintI+1)%BPAINT.length;try{localStorage.setItem('rp_bedpaint',BPAINT[bedPaintI].k);}catch(e){}if(nowCols)setNowColours(false);applyBedPaint();toast('Bedroom 1 walls: '+BPAINT[bedPaintI].label);}
 (function(){var b=document.getElementById('btnBedPaint');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleBedPaint();});setTimeout(applyBedPaint,0);})();
 /* ---------- night mode: daylight off, window views go dark blue, every lamp and fixture glows brighter (N key or the Night button) ---------- */
 var night=false,_nightBase=null;
@@ -3434,8 +3432,7 @@ function rugMatch(d,r){return d.pattern===r.pattern&&!r.round&&(d.pattern!=='sol
 function rugLabel(){var r=diningRug();if(!r)return '';var o=DRUGS.filter(function(d){return rugMatch(d,r);})[0];return o?o.label:'';}
 function cycleRug(){var r=diningRug();if(!r)return;var i=DRUGS.findIndex(function(d){return rugMatch(d,r);}),o=DRUGS[(i+1)%DRUGS.length];
   Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:65,z:68,rot:0});buildGroup(r);save();
-  var b=document.getElementById('btnRug');if(b)b.textContent='Rug: '+o.label;toast(o.name);
-  try{setView('walk');px=70;pz=165;yaw=0;pitch=-0.42;}catch(e){}}
+  var b=document.getElementById('btnRug');if(b)b.textContent='Rug: '+o.label;toast(o.name);}
 (function(){var b=document.getElementById('btnRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleRug();});setTimeout(function(){var l=rugLabel();if(l)b.textContent='Rug: '+l;},0);}})();
 /* Claude's suggested living-room layout, on a toggle: everything it touches is remembered and put back */
 var ML_PLAN={sofa:{x:-118.5,z:24,rot:0},coffee:{x:-118.5,z:76,rot:0},globelamp:{x:-206,z:28},rug:{x:-118,z:60,w:144,d:108,rot:0},desk:{hidden:true},deskchair:{hidden:true},daybed:{hidden:true}};
