@@ -1166,7 +1166,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
   });
   B(room,14.4,58,0.8,'#1e1a1a',457,22,RZ0+0.4);B(room,12,54,0.4,'#dfe3e6',457,24,RZ0+0.9,{metalness:0.25,roughness:0.04});
   /* portable AC by the window removed (no longer in the room) */
-  /* bed sits 4 ft (48 in) off the south wall with the doors */B(room,80,16,60,'#ddd1bb',502,0,36,{roughness:1});B(room,80,10,60,'#e9dfcb',502,16,36,{roughness:1});/* queen 60 x 80 */
+  /* bed sits 4 ft (48 in) off the south wall with the doors *//* low walnut platform frame on short tapered legs, queen mattress on top */(function(){var wm=new THREE.MeshStandardMaterial({color:0x6b3f24,roughness:0.5}),cx=502,cz=36,L=82,W=62,ry=6,rh=8;B(room,L,rh,1.4,'#6b3f24',cx-0.5,ry,cz-W/2+0.7,{roughness:0.5});B(room,L,rh,1.4,'#6b3f24',cx-0.5,ry,cz+W/2-0.7,{roughness:0.5});B(room,1.4,rh,W,'#6b3f24',cx-L/2+0.2,ry,cz,{roughness:0.5});B(room,L-2,1,W-2,'#4e2c17',cx,ry+rh-2,cz);[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]].forEach(function(q){var lg=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.6,ry,12),wm);lg.position.set(cx-0.5+q[0]*(L/2-3),ry/2,cz+q[1]*(W/2-3));lg.rotation.z=-q[0]*0.12;lg.rotation.x=q[1]*0.12;lg.castShadow=true;room.add(lg);});})();B(room,80,12,60,'#e9dfcb',502,14,36,{roughness:1});/* queen 60 x 80 */
   /* soft, puffy pillows: thick in the middle, tapering to soft seams at the edges, slightly pinched corners */
   [[535,21,'#4d5532',6.5,16,27],[535,51,'#4d5532',6.5,16,27],[528.5,23,'#a4552c',5.5,13,19],[528.5,49,'#c48a1e',5.5,13,19]].forEach(function(p){
     var t=p[3],hh=p[4],ww=p[5],geo=new THREE.BoxGeometry(t,hh,ww,6,14,20),pos=geo.attributes.position;
