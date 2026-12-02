@@ -114,6 +114,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
     <button class="chip" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
+    <button class="chip" id="btnRods" title="Try curtain rod finishes in every room">Curtain rods: Black (now)</button>
     <button class="chip" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Dining table</button>
     <button class="chip" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Bedroom rug</button>
     <button class="chip" id="btnBedPaint" title="Try wall colours in bedroom 1">Bedroom walls: Clay (now)</button>
@@ -467,7 +468,8 @@ function regCurt(m,axis,sAxis,openC,c0,c1){var w0=m.geometry.parameters?(m.geome
 function softDrape(wd,h,col){var seg=Math.max(18,Math.round(wd*2)),geo=new THREE.PlaneGeometry(wd,h,seg,8),pos=geo.attributes.position;
   for(var i=0;i<pos.count;i++){var u=(pos.getX(i)+wd/2)/wd,v=pos.getY(i)/h,amp=1.0+0.8*(0.5-v);pos.setZ(i,Math.sin(u*Math.PI*2*(wd/4.6))*amp+Math.sin(u*Math.PI*2*(wd/11)+1.3)*0.3);}
   geo.computeVertexNormals();var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col||0xefe6d6,roughness:1,side:THREE.DoubleSide}));m.castShadow=true;m.receiveShadow=true;return m;}
-function curtainRod(parent,len,x,y,z,alongZ,col){var rm=new THREE.MeshStandardMaterial({color:col||0x1a1512,metalness:0.3,roughness:0.4}),r=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,len,12),rm);r.position.set(x,y,z);if(alongZ)r.rotation.x=Math.PI/2;else r.rotation.z=Math.PI/2;parent.add(r);
+var ROD_MATS=[];function RM(o){var m=new THREE.MeshStandardMaterial(o);ROD_MATS.push(m);return m;}
+function curtainRod(parent,len,x,y,z,alongZ,col){var rm=RM({color:col||0x1a1512,metalness:0.3,roughness:0.4}),r=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,len,12),rm);r.position.set(x,y,z);if(alongZ)r.rotation.x=Math.PI/2;else r.rotation.z=Math.PI/2;parent.add(r);
   [-1,1].forEach(function(sg){var f=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),rm);if(alongZ)f.position.set(x,y,z+sg*len/2);else f.position.set(x+sg*len/2,y,z);parent.add(f);});}
 function pairCurt(mLo,mHi,axis,sAxis,lo,hi,wd,a,b){var mid=(a+b)/2;regCurt(mLo,axis,sAxis,lo,lo-wd/2,mid+0.6);regCurt(mHi,axis,sAxis,hi,mid-0.6,hi+wd/2);}
 function toggleCurtains(){curtClosed=!curtClosed;var b=document.getElementById('btnCurt');if(b)b.classList.toggle('on',curtClosed);}
@@ -596,10 +598,10 @@ function curtain(cx,w,top,bot){
 
 
 (function(){
-  var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,118,10),new THREE.MeshStandardMaterial({color:0x1a1512}));
+  var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,118,10),RM({color:0x1a1512}));
   rod.rotation.z=Math.PI/2;rod.position.set(69,89.5,4.2);room.add(rod);
   /* one 118 in rod: 8 in past the left window, a small end cap 2 in from the right-hand corner */
-  [[10,1.7],[128,0.9]].forEach(function(fa){var fx=fa[0];var fin=new THREE.Mesh(new THREE.SphereGeometry(fa[1],12,10),new THREE.MeshStandardMaterial({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,89.5,4.2);room.add(fin);});
+  [[10,1.7],[128,0.9]].forEach(function(fa){var fx=fa[0];var fin=new THREE.Mesh(new THREE.SphereGeometry(fa[1],12,10),RM({color:0x1a1512,metalness:0.4,roughness:0.5}));fin.position.set(fx,89.5,4.2);room.add(fin);});
 })();
 
 /* beyond the arches */
@@ -682,7 +684,7 @@ var LIV=new THREE.Group(),LIVC=new THREE.Group();LIV.position.set(-3,0,-36);LIVC
     var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xefe6d6,roughness:1,side:THREE.DoubleSide}));
     m.castShadow=true;m.receiveShadow=true;return m;
   }
-  var rodMat=new THREE.MeshStandardMaterial({color:0x1a1512});
+  var rodMat=RM({color:0x1a1512});
   var lvN=[-63.25,-25.25].map(function(xx){var d=drape(14,90,3);d.position.set(xx,46.5,3.8);room.add(d);return d;});pairCurt(lvN[0],lvN[1],'x','x',-63.25,-25.25,14,LX0+169.75,LX0+191.75);
   var rn=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,58,10),rodMat);rn.rotation.z=Math.PI/2;rn.position.set(-44.25,92,4.2);room.add(rn);
   var dw=drape(16,92,3);dw.rotation.y=Math.PI/2;dw.position.set(LX0+3.8,47.5,38);room.add(dw);
@@ -1456,7 +1458,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     function pane(wd,h){var seg=Math.max(18,Math.round(wd*2)),geo=new THREE.PlaneGeometry(wd,h,seg,8),pos=geo.attributes.position;
       for(var i=0;i<pos.count;i++){var u=(pos.getX(i)+wd/2)/wd,v=pos.getY(i)/h,amp=1.1+0.9*(0.5-v);pos.setZ(i,Math.sin(u*Math.PI*2*(wd/4.6))*amp+Math.sin(u*Math.PI*2*(wd/11)+1.3)*0.35);}
       geo.computeVertexNormals();var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xf3f0e8,roughness:1,side:THREE.DoubleSide}));m.castShadow=true;m.receiveShadow=true;return m;}
-    var rodM=new THREE.MeshStandardMaterial({color:0xcfcac0,metalness:0.4,roughness:0.35});
+    var rodM=RM({color:0xcfcac0,metalness:0.4,roughness:0.35});
     function rod(len,x,y,z,alongZ){var r=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,len,12),rodM);r.position.set(x,y,z);if(alongZ)r.rotation.x=Math.PI/2;else r.rotation.z=Math.PI/2;room.add(r);
       [-1,1].forEach(function(sg){var f=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),rodM);if(alongZ)f.position.set(x,y,z+sg*len/2);else f.position.set(x+sg*len/2,y,z);room.add(f);});}
     var H2=82,yc=6+H2/2;
@@ -1668,6 +1670,12 @@ function setNowColours(on){nowCols=on;
   _paint.din.forEach(function(m){m.color.setHex(on?0x7a362c:0x8d9f80);});
   _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:(typeof BPAINT!=='undefined'?BPAINT[bedPaintI].hex:0x9c7567));});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
+/* ---------- curtain rod finish (Curtain rods button) ---------- */
+var RODS=[{k:'black',label:'Black (now)',c:0x1a1512,m:0.3,r:0.4},{k:'white',label:'White',c:0xf1eee6,m:0.05,r:0.45},{k:'brass',label:'Brass',c:0xc9a24e,m:0.2,r:0.32},{k:'oak',label:'Light oak',c:0xc49a62,m:0,r:0.55},{k:'walnut',label:'Walnut',c:0x5e351c,m:0,r:0.5}];
+var rodI=0;try{var _rk=localStorage.getItem('rp_rods');RODS.forEach(function(o,i){if(o.k===_rk)rodI=i;});}catch(e){}
+function applyRods(){var o=RODS[rodI];ROD_MATS.forEach(function(m){m.color.setHex(o.c);m.metalness=o.m;m.roughness=o.r;m.needsUpdate=true;});var b=document.getElementById('btnRods');if(b)b.textContent='Curtain rods: '+o.label;}
+function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods',RODS[rodI].k);}catch(e){}applyRods();toast('Curtain rods: '+RODS[rodI].label);}
+(function(){var b=document.getElementById('btnRods');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleRods();});setTimeout(applyRods,0);})();
 /* ---------- dining table options (Dining table button) ---------- */
 var DTBL=[
   {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
