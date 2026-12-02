@@ -1164,11 +1164,11 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     /* floor-length linen drapes on a dark rod, matching the rest of the house */
     var cL=softDrape(12,85),cR=softDrape(12,85);cL.position.set(cx-21,3+42.5,-18.4);cR.position.set(cx+21,3+42.5,-18.4);room.add(cL);room.add(cR);pairCurt(cL,cR,'x','x',cx-21,cx+21,12,cx-17.75,cx+17.75);curtainRod(room,52,cx,88.6,-18.8,false);
   });
-  B(room,14.4,58,0.8,'#1e1a1a',457,22,RZ0+0.4);B(room,12,54,0.4,'#dfe3e6',457,24,RZ0+0.9,{metalness:0.25,roughness:0.04});
+  /* tall black mirror moved from between the windows to the wall by the door, where it gets used */B(room,14.4,58,0.8,'#1e1a1a',400,14,RZ1-0.4);B(room,12,54,0.4,'#dfe3e6',400,16,RZ1-0.9,{metalness:0.25,roughness:0.04});
   /* portable AC by the window removed (no longer in the room) */
   /* bed sits 4 ft (48 in) off the south wall with the doors *//* low walnut platform frame on short tapered legs, queen mattress on top */(function(){var wm=new THREE.MeshStandardMaterial({color:0x6b3f24,roughness:0.5}),cx=502,cz=36,L=82,W=62,ry=6,rh=8;B(room,L,rh,1.4,'#6b3f24',cx-0.5,ry,cz-W/2+0.7,{roughness:0.5});B(room,L,rh,1.4,'#6b3f24',cx-0.5,ry,cz+W/2-0.7,{roughness:0.5});B(room,1.4,rh,W,'#6b3f24',cx-L/2+0.2,ry,cz,{roughness:0.5});B(room,L-2,1,W-2,'#4e2c17',cx,ry+rh-2,cz);[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]].forEach(function(q){var lg=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.6,ry,12),wm);lg.position.set(cx-0.5+q[0]*(L/2-3),ry/2,cz+q[1]*(W/2-3));lg.rotation.z=-q[0]*0.12;lg.rotation.x=q[1]*0.12;lg.castShadow=true;room.add(lg);});})();B(room,80,12,60,'#e9dfcb',502,14,36,{roughness:1});/* queen 60 x 80 */
   /* soft, puffy pillows: thick in the middle, tapering to soft seams at the edges, slightly pinched corners */
-  [[535,21,'#4d5532',6.5,16,27],[535,51,'#4d5532',6.5,16,27],[528.5,23,'#a4552c',5.5,13,19],[528.5,49,'#c48a1e',5.5,13,19]].forEach(function(p){
+  [[535,21,'#efe8d8',6.5,16,27],[535,51,'#efe8d8',6.5,16,27],[528.5,23,'#a4552c',5.5,13,19],[528.5,49,'#c48a1e',5.5,13,19]].forEach(function(p){
     var t=p[3],hh=p[4],ww=p[5],geo=new THREE.BoxGeometry(t,hh,ww,6,14,20),pos=geo.attributes.position;
     for(var i=0;i<pos.count;i++){var x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),v=y/(hh/2),u=z/(ww/2),e=Math.max(Math.abs(u),Math.abs(v));
       var puff=(1-Math.pow(e,2.6)*0.88)*(1-0.12*(u*u+v*v));pos.setX(i,Math.sign(x)*(t/2)*Math.max(0.06,puff)*(Math.abs(x)/(t/2)));
@@ -1195,6 +1195,12 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     /* turned-down fold near the pillows */
     var fold=new THREE.Mesh(new THREE.BoxGeometry(8,1.6,65),vel(0.25,1.8));fold.position.set(523,29.4,36);fold.castShadow=true;room.add(fold);
   })();
+  /* oatmeal chunky-knit throw folded across the foot of the bed, hanging over both sides */
+  (function(){var c=mkCanvas(256,256),g=c.getContext('2d');g.fillStyle='#d8ccb3';g.fillRect(0,0,256,256);
+    for(var yy=0;yy<256;yy+=16)for(var xx=0;xx<256;xx+=12){g.fillStyle='rgba(255,250,238,0.35)';g.beginPath();g.ellipse(xx+3,yy+8,3.2,7,0.5,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(xx+9,yy+8,3.2,7,-0.5,0,Math.PI*2);g.fill();g.fillStyle='rgba(90,70,45,0.18)';g.fillRect(xx+5.6,yy,0.8,16);}
+    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,1.2);var m=new THREE.MeshStandardMaterial({map:t,color:0xb8aa90,roughness:1});
+    var tp=new THREE.Mesh(new THREE.BoxGeometry(16,1.4,67),m);tp.position.set(472,29.4,36);tp.castShadow=true;room.add(tp);
+    [2.1,69.9].forEach(function(z){var d=new THREE.Mesh(new THREE.BoxGeometry(16,13,1.2),m);d.position.set(472,23.2,z);d.castShadow=true;room.add(d);});})();
   /* queen faux-leather headboard (the one you may get): cognac panel, 8 x 3 button-tufted channels with buttons at the seams, on four walnut posts */
   (function(){var cz=36,W=62,ph=26,py=24,tk=3,hx=RX1-2.4;
     var c=mkCanvas(620,260),g=c.getContext('2d');var gr=g.createLinearGradient(0,0,0,260);gr.addColorStop(0,'#9a5a33');gr.addColorStop(1,'#874c2a');g.fillStyle=gr;g.fillRect(0,0,620,260);
@@ -3981,6 +3987,7 @@ try{if(!localStorage.getItem('rp_bed_churia')){localStorage.setItem('rp_bed_chur
 try{if(!localStorage.getItem('rp_bed_dedupe')){localStorage.setItem('rp_bed_dedupe','1');var _br=items.filter(function(c){return c.type==='rug'&&c.x>=320;});_br.slice(1).forEach(function(c){removeItem(c.id);});}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_monda')){localStorage.setItem('rp_bed_monda','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,x:368,z:24,rot:0,h:0.5,color:'#ece5d5',pattern:'monda'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_babai')){localStorage.setItem('rp_bed_babai','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,x:377,z:24,rot:0,h:0.7,color:'#d8d9cf',pattern:'babai'});buildGroup(_b);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_fix1')){localStorage.setItem('rp_bed_fix1','1');localStorage.setItem('rp_bedpaint','redend');if(typeof BPAINT!=='undefined'){BPAINT.forEach(function(q,ii){if(q.k==='redend')bedPaintI=ii;});}if(!items.some(function(c){return c.type==='plant'&&c.x>=320;}))addItem({type:'plant',name:'Plant (between bedroom windows)',x:413,z:-35,rot:0,w:16,d:16,h:48,color:'#3f7a45'});}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
