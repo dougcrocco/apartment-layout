@@ -1671,7 +1671,7 @@ function setNowColours(on){nowCols=on;
   _paint.bed.forEach(function(m){m.color.setHex(on?0x8a6d86:(typeof BPAINT!=='undefined'?BPAINT[bedPaintI].hex:0x9c7567));});
   var b=document.getElementById('btnNow');if(b){b.classList.toggle('on',on);b.textContent=on?'Current colours':'Planned colours';}}
 /* ---------- curtain rod finish (Curtain rods button) ---------- */
-var RODS=[{k:'black',label:'Black (now)',c:0x1a1512,m:0.3,r:0.4},{k:'white',label:'White',c:0xf1eee6,m:0.05,r:0.45},{k:'brass',label:'Brass',c:0xc9a24e,m:0.2,r:0.32},{k:'oak',label:'Light oak',c:0xc49a62,m:0,r:0.55},{k:'maple',label:'Maple',c:0xe6cf9f,m:0,r:0.5},{k:'walnut',label:'Walnut',c:0x5e351c,m:0,r:0.5}];
+var RODS=[{k:'black',label:'Black (now)',c:0x1a1512,m:0.3,r:0.4},{k:'white',label:'White',c:0xf1eee6,m:0.05,r:0.45},{k:'brass',label:'Brass',c:0xc9a24e,m:0.2,r:0.32},{k:'oak',label:'Light oak',c:0xc49a62,m:0,r:0.55},{k:'maple',label:'Maple',c:0xe6cf9f,m:0,r:0.5},{k:'teak',label:'Teak (matches table)',c:0xa3552a,m:0,r:0.45},{k:'walnut',label:'Walnut',c:0x5e351c,m:0,r:0.5}];
 var rodI=0;try{var _rk=localStorage.getItem('rp_rods');RODS.forEach(function(o,i){if(o.k===_rk)rodI=i;});}catch(e){}
 function applyRods(){var o=RODS[rodI];ROD_MATS.forEach(function(m){m.color.setHex(o.c);m.metalness=o.m;m.roughness=o.r;m.needsUpdate=true;});var b=document.getElementById('btnRods');if(b)b.textContent='Curtain rods: '+o.label;}
 function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods',RODS[rodI].k);}catch(e){}applyRods();toast('Curtain rods: '+RODS[rodI].label);}
