@@ -1163,7 +1163,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     var cL=softDrape(12,85),cR=softDrape(12,85);cL.position.set(cx-21,3+42.5,-18.4);cR.position.set(cx+21,3+42.5,-18.4);room.add(cL);room.add(cR);pairCurt(cL,cR,'x','x',cx-21,cx+21,12,cx-17.75,cx+17.75);curtainRod(room,52,cx,88.6,-18.8,false);
   });
   B(room,14.4,58,0.8,'#1e1a1a',457,22,RZ0+0.4);B(room,12,54,0.4,'#dfe3e6',457,24,RZ0+0.9,{metalness:0.25,roughness:0.04});
-  B(room,20,28,13,'#efe9dc',RX0+10.6,0,RZ0+7.6,{roughness:0.5});B(room,14,9,0.5,'#d7cdb8',RX0+10.6,8,RZ0+14.2);B(room,12,2,6,'#cfc7b6',RX0+10.6,28,RZ0+7.6);
+  /* portable AC by the window removed (no longer in the room) */
   /* bed sits 4 ft (48 in) off the south wall with the doors */B(room,75,16,56,'#ddd1bb',504.5,0,36,{roughness:1});B(room,75,10,56,'#e9dfcb',504.5,16,36,{roughness:1});
   /* soft, puffy pillows: thick in the middle, tapering to soft seams at the edges, slightly pinched corners */
   [[535,22,'#f1ebdd',6.5,16,25],[535,50,'#f1ebdd',6.5,16,25],[528.5,24,'#a4552c',5.5,13,19],[528.5,48,'#c48a1e',5.5,13,19]].forEach(function(p){
@@ -1201,7 +1201,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
   /* mid-century desk on the west wall, opposite the bed, with a shell chair */
   (function(){
     /* your 48 w x 22 d x 30 t walnut desk: two side drawers with long brass bar pulls, a slim centre drawer with two round brass knobs, tapered splayed legs joined by side and long back stretchers (front faces into the room, +x) */
-    var w=48,d=22,dx=RX0+11.5,dz=((RZ0+7.6+6.5)+(RZ1-18.5))/2,wd='#8e4f26',wd2='#9a5a2c',fx=dx+d/2,oc=dz,
+    var w=48,d=22,dx=RX0+11.5,dz=((RZ0+4)+(RZ1-18.5))/2,wd='#8e4f26',wd2='#9a5a2c',fx=dx+d/2,oc=dz,
         wm=new THREE.MeshStandardMaterial({color:0x8e4f26,roughness:0.45}),brass={metalness:0.7,roughness:0.3};
     function tleg(x,z,len,ax,az){var g=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.5,len,12),wm);g.position.set(x,len/2,z);g.rotation.z=ax;g.rotation.x=az;g.castShadow=true;room.add(g);}
     function rail(len,x,y,z,alongZ){var g=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,len,8),wm);g.position.set(x,y,z);if(alongZ)g.rotation.x=Math.PI/2;else g.rotation.z=Math.PI/2;room.add(g);}
@@ -1245,7 +1245,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     })();
   })();
   /* framed abstract print above the desk: layered olive and teal hills under a mustard sun, on cream, walnut frame */
-  (function(){var dz=((RZ0+7.6+6.5)+(RZ1-18.5))/2,aw=24,ah=30,ay=42,az=dz-3,c=mkCanvas(480,600),x=c.getContext('2d');
+  (function(){var dz=((RZ0+4)+(RZ1-18.5))/2,aw=24,ah=30,ay=42,az=dz-3,c=mkCanvas(480,600),x=c.getContext('2d');
     x.fillStyle='#f0e7d4';x.fillRect(0,0,480,600);
     x.fillStyle='#d19a2a';x.beginPath();x.arc(300,210,80,0,Math.PI*2);x.fill();
     x.fillStyle='#b07658';x.beginPath();x.moveTo(0,600);x.lineTo(0,340);x.quadraticCurveTo(160,250,300,330);x.quadraticCurveTo(400,380,480,320);x.lineTo(480,600);x.fill();
