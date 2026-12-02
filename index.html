@@ -2144,7 +2144,7 @@ var BUILD={
        shorter ones are bushy rubber-plant style clumps: arching stems from the soil, glossy oval leaves.
        Leaves are curved, folded along the midrib and drooping at the tip; pots are glazed ceramic with a rim and soil. */
     var w=it.w,h=it.h,g=new THREE.Group(),R=rng(it.id||3),tall=h>=56;
-    var potCols=[0xe9e4da,0x3b3936,0xb36a48],pc=potCols[Math.floor(R()*3)];
+    var potCols=[0xe9e4da,0x3b3936,0xb36a48],pc=potCols[Math.floor(R()*3)];if(it.pot==='white')pc=0xe9e4da;
     var potH=Math.min(tall?15:12,h*0.28),pr=w*0.33;
     var potM=new THREE.MeshStandardMaterial({color:pc,roughness:pc===0xb36a48?0.85:0.35});
     var pot=new THREE.Mesh(new THREE.CylinderGeometry(pr,pr*0.8,potH,28),potM);pot.position.y=potH/2;pot.castShadow=true;pot.receiveShadow=true;g.add(pot);
@@ -3987,7 +3987,8 @@ try{if(!localStorage.getItem('rp_bed_churia')){localStorage.setItem('rp_bed_chur
 try{if(!localStorage.getItem('rp_bed_dedupe')){localStorage.setItem('rp_bed_dedupe','1');var _br=items.filter(function(c){return c.type==='rug'&&c.x>=320;});_br.slice(1).forEach(function(c){removeItem(c.id);});}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_monda')){localStorage.setItem('rp_bed_monda','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,x:368,z:24,rot:0,h:0.5,color:'#ece5d5',pattern:'monda'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_babai')){localStorage.setItem('rp_bed_babai','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,x:377,z:24,rot:0,h:0.7,color:'#d8d9cf',pattern:'babai'});buildGroup(_b);save();}}}catch(e){}
-try{if(!localStorage.getItem('rp_bed_fix1')){localStorage.setItem('rp_bed_fix1','1');localStorage.setItem('rp_bedpaint','redend');if(typeof BPAINT!=='undefined'){BPAINT.forEach(function(q,ii){if(q.k==='redend')bedPaintI=ii;});}if(!items.some(function(c){return c.type==='plant'&&c.x>=320;}))addItem({type:'plant',name:'Plant (between bedroom windows)',x:413,z:-35,rot:0,w:16,d:16,h:48,color:'#3f7a45'});}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_fix1')){localStorage.setItem('rp_bed_fix1','1');localStorage.setItem('rp_bedpaint','redend');if(typeof BPAINT!=='undefined'){BPAINT.forEach(function(q,ii){if(q.k==='redend')bedPaintI=ii;});}if(!items.some(function(c){return c.type==='plant'&&c.x>=320;}))addItem({type:'plant',name:'Plant (bedroom corner, white pot)',x:336,z:-34,rot:0,w:16,d:16,h:48,color:'#3f7a45',pot:'white'});}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_plant2')){localStorage.setItem('rp_bed_plant2','1');var _pl=items.filter(function(c){return c.type==='plant'&&c.x>=320;})[0];if(_pl){Object.assign(_pl,{name:'Plant (bedroom corner, white pot)',x:336,z:-34,pot:'white'});clampItem(_pl);buildGroup(_pl);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
