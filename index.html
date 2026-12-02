@@ -1654,6 +1654,7 @@ function setNowColours(on){nowCols=on;
 /* ---------- bedroom 1 rug options (Bedroom rug button) ---------- */
 var BRUGS=[
   {key:'greenmod',label:'Green modern',name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
+  {key:'monda',label:'Monda',name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,h:0.5,color:'#ece5d5',pattern:'monda'},
   {key:'churia',label:'Churia',name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.8,color:'#bba78c',pattern:'churia'}
 ];
 function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];}
@@ -1769,6 +1770,24 @@ var BUILD={
   },
   rug:function(it){
     var g=new THREE.Group();
+    if(it.pattern==='monda'){
+      /* Carmeon Hamilton x Rugs USA 'Monda' (green): cream ground, two big plush green curved triangles meeting at the centre (hourglass), green-and-cream checkerboard down both sides, fringe on the short ends */
+      var hn=Math.max(0.4,it.h),Wc=720,Hc=Math.round(720*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(3434),G='#5d6c45',C='#ece5d5';
+      x.fillStyle=C;x.fillRect(0,0,Wc,Hc);
+      function tri(top,inset){var y0=top?Hc*0.015:Hc*0.985,ya=top?Hc*0.47:Hc*0.53,xl=Wc*(0.06+inset),xr=Wc*(0.94-inset),yy0=y0+(top?1:-1)*inset*Hc*0.5,yya=ya-(top?1:-1)*inset*Hc*0.6;
+        x.beginPath();x.moveTo(xl,yy0);x.lineTo(xr,yy0);x.quadraticCurveTo(Wc*(0.66-inset*0.6),yy0+(yya-yy0)*0.42,Wc/2,yya);x.quadraticCurveTo(Wc*(0.34+inset*0.6),yy0+(yya-yy0)*0.42,xl,yy0);x.closePath();}
+      /* checkerboard everywhere, then a cream halo, then the green triangles on top */
+      var cs=Wc/22;for(var cx=0;cx<Wc;cx+=cs)for(var cy=0;cy<Hc;cy+=cs){if(((cx/cs|0)+(cy/cs|0))%2===0){x.fillStyle=G;x.fillRect(cx,cy,cs+0.5,cs+0.5);}}
+      x.fillStyle=C;[true,false].forEach(function(t){tri(t,-0.07);x.fill();});
+      x.fillStyle=C;x.fillRect(Wc*0.36,Hc*0.47,Wc*0.28,Hc*0.06);
+      x.fillStyle=G;[true,false].forEach(function(t){tri(t,0);x.fill();});
+      x.fillStyle=C;x.fillRect(0,0,Wc,Hc*0.012);x.fillRect(0,Hc*0.988,Wc,Hc*0.012);x.fillRect(0,0,Wc*0.012,Hc);x.fillRect(Wc*0.988,0,Wc*0.012,Hc);
+      for(var q=0;q<32000;q++){x.fillStyle=rr()<0.5?'rgba(255,252,240,0.10)':'rgba(30,35,20,0.09)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1+rr()*2);}
+      var tn=new THREE.CanvasTexture(c);tn.anisotropy=8;var snm=new THREE.MeshStandardMaterial({color:0xece5d5,roughness:1});
+      var rn=new THREE.Mesh(new THREE.BoxGeometry(it.w,hn,it.d),[snm,snm,new THREE.MeshStandardMaterial({map:tn,color:0xd6d2ca,roughness:1}),snm,snm,snm]);rn.position.y=hn/2;rn.receiveShadow=true;g.add(rn);
+      /* fringe on both short ends */
+      var fm=new THREE.MeshStandardMaterial({color:0xe2d9c4,roughness:1});[-1,1].forEach(function(sg){for(var f=0;f<36;f++){var fr=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.12,2.6+rr()*0.8),fm);fr.position.set(-it.w/2+1+f*(it.w-2)/35,0.06,sg*(it.d/2+1.3));g.add(fr);}});
+      return g;}
     if(it.pattern==='churia'){
       /* 'Churia' bordered wool rug (taupe), handmade plush: taupe field, wavy hand-drawn borders - outer taupe edge, olive-brown band, cream band, then a thin brown inner frame */
       var hc=Math.max(0.6,it.h),Wc=900,Hc=Math.round(900*it.d/it.w),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(4747),k=Wc/it.w;
@@ -3921,7 +3940,7 @@ try{if(!localStorage.getItem('rp_lamp_arch')){localStorage.setItem('rp_lamp_arch
   items.forEach(function(c){if(c.type==='appot'&&c.style==='bullet'){c.x=-152;c.z=124;clampItem(c);buildGroup(c);}});
   if(!items.some(function(c){return c.type==='lamp'&&c.name==='Floor lamp';}))addItem({type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_switch_fig')){localStorage.setItem('rp_switch_fig','1');items.forEach(function(c){if(c.type==='plant'&&/TV wall/.test(c.name)){c.x=-216;c.z=116;clampItem(c);buildGroup(c);}});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.pattern==='collings';}))addItem({type:'rug',name:"Modern green abstract rug (7' x 9', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_rug2')){localStorage.setItem('rp_bed_rug2','1');if(!items.some(function(c){return c.type==='rug'&&c.x>=320;}))addItem({type:'rug',name:"Modern green abstract rug (7' x 9', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_rug3')){localStorage.setItem('rp_bed_rug3','1');items.forEach(function(c){if(c.pattern==='collings'){c.x=466;c.z=36;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_july')){localStorage.setItem('rp_rug_july','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss July Diamond flatweave, grey/tan (8' x 10')",w:96,d:120,h:0.25,color:'#ece5d6',pattern:'july',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_rug_nora')){localStorage.setItem('rp_rug_nora','1');var _r=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130;})[0];if(_r){Object.assign(_r,{name:"Livabliss Nora arch rug, cream/light beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#e7e0d4',pattern:'nora',round:false,x:65,z:68,rot:0});buildGroup(_r);save();}}}catch(e){}
@@ -3936,6 +3955,8 @@ try{if(!localStorage.getItem('rp_bed_rug69')){localStorage.setItem('rp_bed_rug69
 try{if(!localStorage.getItem('rp_bed_rug97')){localStorage.setItem('rp_bed_rug97','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Your 7' x 9' rug (bedroom)",w:84,d:108,x:374,z:24,rot:0});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_green')){localStorage.setItem('rp_bed_green','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,x:374,z:24,rot:0,h:0.5,color:'#8a9468',pattern:'greenmod'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_bed_churia')){localStorage.setItem('rp_bed_churia','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,x:377,z:24,rot:0,h:0.8,color:'#bba78c',pattern:'churia'});buildGroup(_b);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_dedupe')){localStorage.setItem('rp_bed_dedupe','1');var _br=items.filter(function(c){return c.type==='rug'&&c.x>=320;});_br.slice(1).forEach(function(c){removeItem(c.id);});}}catch(e){}
+try{if(!localStorage.getItem('rp_bed_monda')){localStorage.setItem('rp_bed_monda','1');var _b=items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];if(_b){Object.assign(_b,{name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,x:368,z:24,rot:0,h:0.5,color:'#ece5d5',pattern:'monda'});buildGroup(_b);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!_tt.rect||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
