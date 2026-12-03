@@ -475,6 +475,18 @@ function regCurt(m,axis,sAxis,openC,c0,c1){var w0=m.geometry.parameters?(m.geome
 function softDrape(wd,h,col){var seg=Math.max(18,Math.round(wd*2)),geo=new THREE.PlaneGeometry(wd,h,seg,8),pos=geo.attributes.position;
   for(var i=0;i<pos.count;i++){var u=(pos.getX(i)+wd/2)/wd,v=pos.getY(i)/h,amp=1.0+0.8*(0.5-v);pos.setZ(i,Math.sin(u*Math.PI*2*(wd/4.6))*amp+Math.sin(u*Math.PI*2*(wd/11)+1.3)*0.3);}
   geo.computeVertexNormals();var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col||0xefe6d6,roughness:1,side:THREE.DoubleSide}));m.castShadow=true;m.receiveShadow=true;return m;}
+function valance(parent,w,h,cx,ytop,cz,dep,ry,col){
+  /* gathered rod-pocket valance across the top of a window: shirred front with a ruffled header, small returns back to the wall; built facing +z, then turned by ry */
+  var g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:col||0xf1ebdf,roughness:1,side:THREE.DoubleSide}),seg=Math.round(w*3),geo=new THREE.PlaneGeometry(w,h,seg,6),pos=geo.attributes.position;
+  for(var i=0;i<pos.count;i++){var x=pos.getX(i),v=(pos.getY(i)+h/2)/h,amp=0.55+0.5*(1-v);pos.setZ(i,Math.sin(x*Math.PI*2/2.6)*amp+Math.sin(x*0.23+0.7)*0.25);}
+  geo.computeVertexNormals();var f=new THREE.Mesh(geo,mat);f.position.set(0,ytop-h/2,dep);f.castShadow=true;g.add(f);
+  /* rod pocket band and the little ruffle above it */
+  var hb=new THREE.Mesh(new THREE.BoxGeometry(w,2.4,1.6),mat);hb.position.set(0,ytop-3.2,dep-0.2);g.add(hb);
+  var rgeo=new THREE.PlaneGeometry(w,1.6,seg,1),rp=rgeo.attributes.position;for(var j=0;j<rp.count;j++)rp.setZ(j,Math.sin(rp.getX(j)*Math.PI*2/2.6)*0.5);rgeo.computeVertexNormals();
+  var rf=new THREE.Mesh(rgeo,mat);rf.position.set(0,ytop-1.2,dep-0.1);g.add(rf);
+  /* returns to the wall */
+  [-1,1].forEach(function(s){var r=new THREE.Mesh(new THREE.PlaneGeometry(dep,h),mat);r.rotation.y=Math.PI/2;r.position.set(s*w/2,ytop-h/2,dep/2);g.add(r);});
+  g.position.set(cx,0,cz);g.rotation.y=ry||0;parent.add(g);return g;}
 var ROD_MATS=[];function RM(o){var m=new THREE.MeshStandardMaterial(o);ROD_MATS.push(m);return m;}
 function curtainRod(parent,len,x,y,z,alongZ,col){var rm=RM({color:col||0x1a1512,metalness:0.3,roughness:0.4}),r=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,len,12),rm);r.position.set(x,y,z);if(alongZ)r.rotation.x=Math.PI/2;else r.rotation.z=Math.PI/2;parent.add(r);
   [-1,1].forEach(function(sg){var f=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),rm);if(alongZ)f.position.set(x,y,z+sg*len/2);else f.position.set(x+sg*len/2,y,z);parent.add(f);});}
@@ -1174,6 +1186,8 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     frameZ(cx,34,35.5,54,-24);sky(38,56,cx,62,-28);
     /* floor-length linen drapes on a dark rod, matching the rest of the house */
     var cL=softDrape(12,85),cR=softDrape(12,85);cL.position.set(cx-21,3+42.5,-18.4);cR.position.set(cx+21,3+42.5,-18.4);room.add(cL);room.add(cR);pairCurt(cL,cR,'x','x',cx-21,cx+21,12,cx-17.75,cx+17.75);curtainRod(room,52,cx,88.6,-18.8,false);
+    /* gathered cream valance over the top of each window, covering the rod */
+    valance(room,56,13,cx,89.6,RZ0+0.4,5.2,0);
   });
   B(room,14.4,58,0.8,'#1e1a1a',457,22,RZ0+0.4);B(room,12,54,0.4,'#dfe3e6',457,24,RZ0+0.9,{metalness:0.25,roughness:0.04});
   /* portable AC by the window removed (no longer in the room) */
@@ -1474,6 +1488,8 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     pairCurt(n1,n2,'x','x',nx-24,nx+24,14,nx-18,nx+18);rod(64,nx,88.5,Z0+6.2,false);
     var ez=(DZ0+DZ1)/2-12,e1=pane(14,H2),e2=pane(14,H2);[e1,e2].forEach(function(m){m.rotation.y=Math.PI/2;room.add(m);});e1.position.set(X1-6.6,yc,ez-24);e2.position.set(X1-6.6,yc,ez+24);
     pairCurt(e1,e2,'z','x',ez-24,ez+24,14,ez-18,ez+18);rod(64,X1-6.2,88.5,ez,true);
+    /* gathered valances over both windows, covering the rods */
+    valance(room,68,13,nx,89.6,Z0+0.2,7.6,0);valance(room,68,13,X1-0.2,89.6,ez,7.6,-Math.PI/2);
   })();
   /* ceiling fan with light, centred in the room */
   (function(){
@@ -1708,17 +1724,24 @@ function cycleLRug(){var r=livingRug();if(!r)return;var o=LRUGS[(lrugIndex(r)+1)
 
 var SECTS=[
   {key:'cur',label:'Sofa + daybed'},
-  {key:'cog',label:'L cognac leather',set:{name:'L sectional, cognac leather (98 x 65, chaise on window side)',color:'#8b4a22',fin:'leather'}},
-  {key:'rust',label:'L rust velvet',set:{name:'L sectional, rust velvet (98 x 65, chaise on window side)',color:'#9a4527',fin:'velvet'}},
-  {key:'ivory',label:'L off-white bouclé',set:{name:'L sectional, off-white bouclé (98 x 65, chaise on window side)',color:'#ece6da',fin:'boucle'}}];
+  {key:'swivel',label:'Sofa + swivel chair',add:{type:'swivel',name:'Leather swivel chair (by the window)',x:-186,z:58,rot:Math.PI/2-0.5,w:31,d:31,h:31,color:'#b9743a'}},
+  {key:'lounge',label:'Sofa + lounge chair',add:{type:'mcmlounge',name:'MCM lounge chair, olive (by the window)',x:-186,z:58,rot:Math.PI/2-0.5,w:30,d:32,h:30,color:'#77773c'}},
+  {key:'bigcog',label:'Big L cognac',set:{name:'Big L sectional, cognac leather (116 x 68, chaise on window side)',color:'#8b4a22',fin:'leather'}},
+  {key:'bigivory',label:'Big L off-white bouclé',set:{name:'Big L sectional, off-white bouclé (116 x 68, chaise on window side)',color:'#ece6da',fin:'boucle'}}];
 function sectItem(){return items.filter(function(c){return c.type==='lsect';})[0];}
-function sectIndex(){var s=sectItem();if(!s)return 0;for(var i=1;i<SECTS.length;i++)if(SECTS[i].set.fin===s.fin&&SECTS[i].set.color===s.color)return i;return 1;}
-function sectParked(){return items.filter(function(c){return c.x<-4&&(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name)));});}
-function cycleSect(){var o=SECTS[(sectIndex()+1)%SECTS.length],s=sectItem();
-  if(o.key==='cur'){if(s)removeItem(s.id);sectParked().forEach(function(c){delete c.hidden;buildGroup(c);});}
-  else{sectParked().forEach(function(c){c.hidden=true;buildGroup(c);});
-    if(!s)s=addItem({type:'lsect',name:o.set.name,x:-153,z:23.5,rot:0,w:98,d:65,h:30,color:o.set.color});
-    Object.assign(s,o.set,{x:-153,z:23.5,rot:0,w:98,d:65,h:30});buildGroup(s);}
+function sectIndex(){var s=sectItem();if(s){for(var i=0;i<SECTS.length;i++)if(SECTS[i].set&&SECTS[i].set.fin===s.fin&&SECTS[i].set.color===s.color)return i;return 3;}
+  var a=items.filter(function(c){return c.couchAdd;})[0];if(a){for(var j=0;j<SECTS.length;j++)if(SECTS[j].add&&SECTS[j].add.type===a.type)return j;}return 0;}
+function cycleSect(){var o=SECTS[(sectIndex()+1)%SECTS.length];
+  items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});
+  var big=!!o.set;
+  items.forEach(function(c){if(c.x>=-4)return;var ch=false;
+    if(c.type==='leathersofa'){if(big)c.hidden=true;else delete c.hidden;ch=true;}
+    else if(c.type==='daybed'){if(o.key!=='cur')c.hidden=true;else delete c.hidden;ch=true;}
+    else if(c.type==='plant'&&/end of the sofa/i.test(c.name)){if(big)c.hidden=true;else delete c.hidden;ch=true;}
+    else if(c.type==='noguchi'){c.x=big?-101:-118.5;c.z=64;ch=true;}
+    if(ch)buildGroup(c);});
+  if(o.add){var a=addItem(Object.assign({},o.add));a.couchAdd=true;}
+  if(big){var s=addItem({type:'lsect',x:-116,z:25,rot:0,w:116,d:68,h:30,color:o.set.color});Object.assign(s,o.set,{x:-116,z:25,w:116,d:68});buildGroup(s);}
   save();var b=document.getElementById('btnSect');if(b)b.textContent='Couch: '+o.label;}
 (function(){var b=document.getElementById('btnSect');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleSect();});setTimeout(function(){b.textContent='Couch: '+SECTS[sectIndex()].label;},0);}})();
 /* ---------- dining hutch options (Hutch button) ---------- */
@@ -2791,7 +2814,7 @@ function softSlab(g,w,h,d,mat,x,y,z,rx,ry,rz){/* soft rounded slab for draped te
 function throwMat(col,rep){var t=knitTex().clone();t.needsUpdate=true;t.repeat.set(rep||4,rep||4);return new THREE.MeshStandardMaterial({color:col,map:t,roughness:0.97});}
 BUILD.lsect=function(it){
   /* mid-century L sectional: chaise on the window (-x) end running forward (+z), low track arms, loose seat and back cushions, short tapered walnut legs; front = +z */
-  var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),c=it.color,sd=36,cw=35,arm=5,lg=5,seatH=18,backT=7,fin=it.fin||'leather';
+  var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),c=it.color,sd=36,cw=36,arm=5,lg=5,seatH=18,backT=7,fin=it.fin||'leather';
   var mat;
   if(fin==='boucle'){var cv=mkCanvas(256,256),cx=cv.getContext('2d'),rr=rng(4411);cx.fillStyle=c;cx.fillRect(0,0,256,256);
     for(var q=0;q<5000;q++){var px=rr()*256,py=rr()*256,rad=1+rr()*2.2;cx.fillStyle=rr()<0.5?'rgba(255,255,250,0.55)':'rgba(150,135,110,0.22)';cx.beginPath();cx.arc(px,py,rad,0,Math.PI*2);cx.fill();}
@@ -4180,6 +4203,7 @@ try{if(!localStorage.getItem('rp_lrug_path2')){localStorage.setItem('rp_lrug_pat
 try{if(!localStorage.getItem('rp_lrug_terra')){localStorage.setItem('rp_lrug_terra','1');var _lr4=items.filter(function(c){return c.type==='rug'&&c.x<-4&&(c.pattern==='aylin'||c.pattern==='aylinT');})[0];if(_lr4){Object.assign(_lr4,{name:"Aylin Diamond Tasseled rug, terracotta (7'10\" x 10')",color:'#a95a36',pattern:'aylinT',x:-135,z:40});clampItem(_lr4);buildGroup(_lr4);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_lrug_ctr')){localStorage.setItem('rp_lrug_ctr','1');var _lr5=items.filter(function(c){return c.type==='rug'&&c.x<-4&&(c.pattern==='aylin'||c.pattern==='aylinT');})[0];if(_lr5){_lr5.x=-118;clampItem(_lr5);buildGroup(_lr5);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_ldesk_bed')){localStorage.setItem('rp_ldesk_bed','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed'});clampItem(_ld);buildGroup(_ld);save();var _dc=items.filter(function(c){return c.name==='Desk chair';})[0];if(_dc){var a=_ld.rot||0;_dc.x=_ld.x+Math.sin(a)*(_ld.d/2-6);_dc.z=_ld.z+Math.cos(a)*(_ld.d/2-6);clampItem(_dc);buildGroup(_dc);save();}}}}catch(e){}
+try{if(!localStorage.getItem('rp_couch2')){localStorage.setItem('rp_couch2','1');var _ol=items.filter(function(c){return c.type==='lsect';});if(_ol.length){_ol.slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x<-4&&(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name)))){delete c.hidden;buildGroup(c);}});save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
