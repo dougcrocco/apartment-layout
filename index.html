@@ -1284,7 +1284,14 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     rail(w-6.8,dx-d/2+4,8.5,dz,true);
     /* lamp and a few things on top */
     /* one of your cork-and-chrome lamps; on at night: glowing shade and a warm pool of light on the desk */
-    var dsh=corkLamp(room,dx-3,30,dz+18);fxAdd({mat:dsh.material,e:0xffc27a,ei:0.75});nightLight(room,dx-3,41,dz+18,0xffd6a0,0.45,120);
+    /* small low-profile mushroom desk lamp (about 12 in tall): brass base and stem, white opal dome; glows at night */
+    (function(){var lx=dx-3,lz=dz+18,br=new THREE.MeshStandardMaterial({color:0xc9a24e,metalness:0.35,roughness:0.3});
+      var bs=new THREE.Mesh(new THREE.CylinderGeometry(3,3.3,0.6,24),br);bs.position.set(lx,30.3,lz);room.add(bs);
+      var st=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,7,12),br);st.position.set(lx,34,lz);room.add(st);
+      var dm=new THREE.MeshStandardMaterial({color:0xf6f1e6,roughness:0.5,emissive:0x000000});
+      var dome=new THREE.Mesh(new THREE.SphereGeometry(4.6,28,14,0,Math.PI*2,0,Math.PI/2),dm);dome.scale.y=0.75;dome.position.set(lx,37.2,lz);dome.castShadow=true;room.add(dome);
+      var rim=new THREE.Mesh(new THREE.CircleGeometry(4.6,28),new THREE.MeshStandardMaterial({color:0xfff1d6,emissive:0xffd9a0,emissiveIntensity:0.3,side:THREE.DoubleSide}));rim.rotation.x=Math.PI/2;rim.position.set(lx,37.2,lz);room.add(rim);
+      fxAdd({mat:dm,e:0xffc27a,ei:0.6});nightLight(room,lx,36,lz,0xffd6a0,0.4,100);})();
     B(room,9,0.6,7,'#e8e1d0',dx+2,30,dz-10);B(room,8,0.5,6,'#3a5a7a',dx+2,30.6,dz-10);
     /* mid-century walnut side chair with an upholstered seat, tucked into the desk's knee space */
     (function(){
@@ -1309,7 +1316,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     })();
   })();
   /* 43 in Samsung Frame-style TV above the desk in art mode: slim panel with a walnut bezel and white mat, showing a mid-century landscape (olive and teal hills under a mustard sun) */
-  (function(){var dz=((RZ0+4)+(RZ1-18.5))/2,aw=38.2,ah=22,ay=48,az=dz,c=mkCanvas(800,460),x=c.getContext('2d');
+  (function(){var dz=((RZ0+4)+(RZ1-18.5))/2,aw=38.2,ah=22,ay=44,az=dz,c=mkCanvas(800,460),x=c.getContext('2d');
     x.fillStyle='#f0e7d4';x.fillRect(0,0,800,460);
     x.fillStyle='#d19a2a';x.beginPath();x.arc(540,150,70,0,Math.PI*2);x.fill();
     x.fillStyle='#b07658';x.beginPath();x.moveTo(0,460);x.lineTo(0,250);x.quadraticCurveTo(260,170,500,240);x.quadraticCurveTo(660,290,800,230);x.lineTo(800,460);x.fill();
