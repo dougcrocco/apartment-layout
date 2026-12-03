@@ -1724,19 +1724,20 @@ function cycleLRug(){var r=livingRug();if(!r)return;var o=LRUGS[(lrugIndex(r)+1)
 
 var SECTS=[
   {key:'cur',label:'Sofa + daybed'},
+  {key:'bigsofa',label:'Bigger sofa (92") + daybed',sofaW:92},
   {key:'swivel',label:'Sofa + swivel chair',add:{type:'swivel',name:'Leather swivel chair (by the window)',x:-186,z:58,rot:Math.PI/2-0.5,w:31,d:31,h:31,color:'#b9743a'}},
   {key:'lounge',label:'Sofa + lounge chair',add:{type:'mcmlounge',name:'MCM lounge chair, olive (by the window)',x:-186,z:58,rot:Math.PI/2-0.5,w:30,d:32,h:30,color:'#77773c'}},
   {key:'bigcog',label:'Big L cognac',set:{name:'Big L sectional, cognac leather (116 x 68, chaise on window side)',color:'#8b4a22',fin:'leather'}},
   {key:'bigivory',label:'Big L off-white bouclé',set:{name:'Big L sectional, off-white bouclé (116 x 68, chaise on window side)',color:'#ece6da',fin:'boucle'}}];
 function sectItem(){return items.filter(function(c){return c.type==='lsect';})[0];}
 function sectIndex(){var s=sectItem();if(s){for(var i=0;i<SECTS.length;i++)if(SECTS[i].set&&SECTS[i].set.fin===s.fin&&SECTS[i].set.color===s.color)return i;return 3;}
-  var a=items.filter(function(c){return c.couchAdd;})[0];if(a){for(var j=0;j<SECTS.length;j++)if(SECTS[j].add&&SECTS[j].add.type===a.type)return j;}return 0;}
+  var sf=items.filter(function(c){return c.type==='leathersofa'&&c.x<-4;})[0];if(sf&&sf.w>=90&&!sf.hidden)return 1;var a=items.filter(function(c){return c.couchAdd;})[0];if(a){for(var j=0;j<SECTS.length;j++)if(SECTS[j].add&&SECTS[j].add.type===a.type)return j;}return 0;}
 function cycleSect(){var o=SECTS[(sectIndex()+1)%SECTS.length];
   items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});
   var big=!!o.set;
   items.forEach(function(c){if(c.x>=-4)return;var ch=false;
-    if(c.type==='leathersofa'){if(big)c.hidden=true;else delete c.hidden;ch=true;}
-    else if(c.type==='daybed'){if(o.key!=='cur')c.hidden=true;else delete c.hidden;ch=true;}
+    if(c.type==='leathersofa'){if(big)c.hidden=true;else delete c.hidden;c.w=o.sofaW||84;ch=true;}
+    else if(c.type==='daybed'){if(o.key!=='cur'&&o.key!=='bigsofa')c.hidden=true;else delete c.hidden;ch=true;}
     else if(c.type==='plant'&&/end of the sofa/i.test(c.name)){if(big)c.hidden=true;else delete c.hidden;ch=true;}
     else if(c.type==='noguchi'){c.x=big?-101:-118.5;c.z=64;ch=true;}
     if(ch)buildGroup(c);});
