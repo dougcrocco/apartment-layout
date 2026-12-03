@@ -1748,9 +1748,9 @@ function cycleSect(){var o=SECTS[(sectIndex()+1)%SECTS.length];
   save();var b=document.getElementById('btnSect');if(b)b.textContent='Couch: '+o.label;}
 (function(){var b=document.getElementById('btnSect');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleSect();});setTimeout(function(){b.textContent='Couch: '+SECTS[sectIndex()].label;},0);}})();
 
-var DBFAB=[{key:'black',label:'Black tufted',c:'#262422'},{key:'olive',label:'Olive',c:'#6b7040'},{key:'cream',label:'Cream',c:'#e6dccb'},{key:'barca',label:'Camel leather Barcelona',c:'#c39a64',style:'barcelona',w:78,d:39},{key:'barcaBk',label:'Black leather Barcelona ($125)',c:'#1e1d1c',style:'barcelona',w:78,d:39},{key:'mcbench',label:'Black tufted MCM bench (68")',c:'#1f1e1d',style:'mcbench',w:68,d:24.5}];
+var DBFAB=[{key:'black',label:'Black tufted',c:'#262422'},{key:'olive',label:'Olive',c:'#6b7040'},{key:'cream',label:'Cream',c:'#e6dccb'},{key:'barca',label:'Camel leather Barcelona',c:'#c39a64',style:'barcelona',w:78,d:39},{key:'barcaBk',label:'Black leather Barcelona ($125)',c:'#1e1d1c',style:'barcelona',w:78,d:39},{key:'mcbench',label:'Black tufted MCM bench (68")',c:'#1f1e1d',style:'mcbench',w:68,d:24.5},{key:'stockholm',label:'IKEA Stockholm 2025 bench ($225)',c:'#b36d38',style:'stockholm',w:74.4,d:26}];
 function daybedItem(){return items.filter(function(c){return c.type==='daybed'&&c.x<-4;})[0];}
-function dbIndex(){var d=daybedItem(),f=d&&d.fab||'#6b7040';if(d&&d.dstyle==='mcbench')return 5;if(d&&d.dstyle==='barcelona')return d.fab==='#1e1d1c'?4:3;for(var i=0;i<DBFAB.length;i++)if(DBFAB[i].c===f)return i;return 1;}
+function dbIndex(){var d=daybedItem(),f=d&&d.fab||'#6b7040';if(d&&d.dstyle==='stockholm')return 6;if(d&&d.dstyle==='mcbench')return 5;if(d&&d.dstyle==='barcelona')return d.fab==='#1e1d1c'?4:3;for(var i=0;i<DBFAB.length;i++)if(DBFAB[i].c===f)return i;return 1;}
 function cycleDaybed(){var d=daybedItem();if(!d)return;var o=DBFAB[(dbIndex()+1)%DBFAB.length];d.fab=o.c;if(o.style)d.dstyle=o.style;else delete d.dstyle;d.w=o.w||75;d.d=o.d||32;clampItem(d);buildGroup(d);save();var b=document.getElementById('btnDaybed');if(b)b.textContent='Daybed: '+o.label;}
 (function(){var b=document.getElementById('btnDaybed');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleDaybed();});setTimeout(function(){b.textContent='Daybed: '+DBFAB[dbIndex()].label;},0);}})();
 /* ---------- dining hutch options (Hutch button) ---------- */
@@ -3020,6 +3020,23 @@ BUILD.bench=function(it){
   return g;
 };
 BUILD.daybed=function(it){
+  if(it.dstyle==='stockholm'){
+    /* IKEA STOCKHOLM 2025 bench: lacquered solid pine frame with bevelled square legs and an open rail frame, cognac full-grain leather pad in five panels with a button at each seam (74.4 x 26, seat 17.75) */
+    var w=it.w,d=it.d,g=new THREE.Group(),top=17.75,pt=3.5,fy=top-pt,pine=woodMat('#c9975a',0.4);
+    function leg(x,z){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.0,0.8,fy,4),pine);l.rotation.y=Math.PI/4;l.scale.set(1,1,1);l.position.set(x,fy/2,z);l.castShadow=true;g.add(l);}
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){leg(q[0]*(w/2-2.2),q[1]*(d/2-2.2));});
+    [-1,1].forEach(function(s){BM(g,w,2.4,1.5,pine,0,fy-2.4,s*(d/2-0.75));BM(g,1.5,2.4,d-3,pine,s*(w/2-0.75),fy-2.4,0);});
+    for(var k=-2;k<=2;k++)BM(g,1.2,0.8,d-3,pine,k*(w/5.5),fy-0.8,0);
+    var lea=new THREE.MeshStandardMaterial({color:0xb36d38,roughness:0.42});
+    var hw=w/2,hd=d/2,r=1.6,sh=new THREE.Shape();sh.moveTo(-hw+r,-hd);sh.lineTo(hw-r,-hd);sh.quadraticCurveTo(hw,-hd,hw,-hd+r);sh.lineTo(hw,hd-r);sh.quadraticCurveTo(hw,hd,hw-r,hd);sh.lineTo(-hw+r,hd);sh.quadraticCurveTo(-hw,hd,-hw,hd-r);sh.lineTo(-hw,-hd+r);sh.quadraticCurveTo(-hw,-hd,-hw+r,-hd);
+    var cu=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:pt-1.4,bevelEnabled:true,bevelThickness:0.7,bevelSize:0.7,bevelSegments:4,curveSegments:8}),lea);cu.rotation.x=-Math.PI/2;cu.position.y=fy+0.7;cu.castShadow=true;cu.receiveShadow=true;g.add(cu);
+    var Wc=1024,Hc=Math.round(1024*d/w),c=mkCanvas(Wc,Hc),x=c.getContext('2d');x.fillStyle='#b8723c';x.fillRect(0,0,Wc,Hc);
+    for(var i=0;i<5;i++){var gr=x.createRadialGradient((i+0.5)*Wc/5,Hc/2,10,(i+0.5)*Wc/5,Hc/2,Wc/5*0.7);gr.addColorStop(0,'rgba(255,220,170,0.18)');gr.addColorStop(1,'rgba(70,35,10,0.18)');x.fillStyle=gr;x.fillRect(i*Wc/5,0,Wc/5,Hc);}
+    x.strokeStyle='rgba(80,40,15,0.6)';x.lineWidth=2.5;for(var i2=1;i2<5;i2++){x.beginPath();x.moveTo(i2*Wc/5,0);x.lineTo(i2*Wc/5,Hc);x.stroke();}
+    x.strokeStyle='rgba(80,40,15,0.35)';x.lineWidth=2;x.beginPath();x.moveTo(0,Hc*0.06);x.lineTo(Wc,Hc*0.06);x.moveTo(0,Hc*0.94);x.lineTo(Wc,Hc*0.94);x.stroke();
+    for(var i3=1;i3<5;i3++){x.fillStyle='rgba(90,45,15,0.9)';x.beginPath();x.arc(i3*Wc/5,Hc/2,6,0,Math.PI*2);x.fill();}
+    var tp=new THREE.Mesh(new THREE.PlaneGeometry(w-1.8,d-1.8),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),color:0xe6dccf,roughness:0.42}));tp.rotation.x=-Math.PI/2;tp.position.y=top+0.03;g.add(tp);
+    return g;}
   if(it.dstyle==='mcbench'){
     /* custom MCM tufted bench / daybed: black leather cushion with a grid of buttons, natural solid-wood platform on four tapered round legs, one matching bolster (68 x 24.5 x 16.5) */
     var w=it.w,d=it.d,g=new THREE.Group(),top=16.5,ct=5.6,fy=top-ct-1.6,wood=woodMat('#c08a52',0.45);
@@ -4310,6 +4327,7 @@ try{if(!localStorage.getItem('rp_daybed_barca')){localStorage.setItem('rp_daybed
 try{if(!localStorage.getItem('rp_gondola')){localStorage.setItem('rp_gondola','1');items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x>=-4)return;if(c.type==='leathersofa'){c.hidden=true;c.w=84;buildGroup(c);}else if(c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name))){delete c.hidden;buildGroup(c);}else if(c.type==='noguchi'){c.x=-118.5;c.z=64;buildGroup(c);}});var _g=addItem({type:'gondola',name:'MCM handcrafted gondola sofa, walnut + charcoal (90 x 32 x 30)',x:-118.5,z:5,rot:0,w:90,d:32,h:30,color:'#7a4626'});_g.couchAdd=true;save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
