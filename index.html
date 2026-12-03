@@ -2241,7 +2241,7 @@ var BUILD={
        shorter ones are bushy rubber-plant style clumps: arching stems from the soil, glossy oval leaves.
        Leaves are curved, folded along the midrib and drooping at the tip; pots are glazed ceramic with a rim and soil. */
     var w=it.w,h=it.h,g=new THREE.Group(),R=rng(it.id||3),tall=h>=56;
-    var potCols=[0xe9e4da,0x3b3936,0xb36a48],pc=potCols[Math.floor(R()*3)];if(it.pot==='white')pc=0xe9e4da;
+    var potCols=[0xe9e4da,0x2f6f6a,0xb36a48],pc=potCols[Math.floor(R()*3)];var PN={white:0xe9e4da,teal:0x2f6f6a,mustard:0xd19a2a,terracotta:0xb8603a};if(PN[it.pot])pc=PN[it.pot];
     var potH=Math.min(tall?15:12,h*0.28),pr=w*0.33;
     var potM=new THREE.MeshStandardMaterial({color:pc,roughness:pc===0xb36a48?0.85:0.35});
     var pot=new THREE.Mesh(new THREE.CylinderGeometry(pr,pr*0.8,potH,28),potM);pot.position.y=potH/2;pot.castShadow=true;pot.receiveShadow=true;g.add(pot);
@@ -4218,6 +4218,7 @@ try{if(!localStorage.getItem('rp_couch2')){localStorage.setItem('rp_couch2','1')
 try{if(!localStorage.getItem('rp_dpot_white')){localStorage.setItem('rp_dpot_white','1');items.forEach(function(c){if(c.type==='plant'&&c.x>0&&c.x<130){c.pot='white';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_dpot_ap')){localStorage.setItem('rp_dpot_ap','1');items.forEach(function(c){if(c.type==='plant'&&c.x>0&&c.x<130){c.pot='white';c.apstand=true;c.name='Tall plant in a white Architectural Pottery cylinder on a walnut stand (window corner)';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_dpot_small')){localStorage.setItem('rp_dpot_small','1');items.forEach(function(c){if(c.type==='plant'&&c.x>0&&c.x<130){c.h=56;c.w=17;c.d=17;clampItem(c);buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_pots_color')){localStorage.setItem('rp_pots_color','1');items.forEach(function(c){if(c.type!=='plant'||c.x>=-4)return;if(/TV wall/i.test(c.name))c.pot='teal';else if(/end of the sofa/i.test(c.name))c.pot='mustard';buildGroup(c);});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
