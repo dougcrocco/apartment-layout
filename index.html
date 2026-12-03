@@ -1691,7 +1691,7 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 /* ---------- collapse / expand the top button bar ---------- */
 (function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
-  var c0=false;try{c0=localStorage.getItem('rp_barcol')==='1';}catch(e){}set(c0);
+  set(true);/* always load with the buttons folded away */
   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!bar.classList.contains('collapsed'));});})();
 /* ---------- dining hutch options (Hutch button) ---------- */
 var HUTCHES=[{k:'cur',label:'Current',set:{style:'',w:40,d:16,h:72,name:'Walnut hutch (dining)'}},{k:'glass50',label:'Walnut glass 50',set:{style:'glass50',w:50,d:16.5,h:74,name:'Walnut china hutch with glass doors (50 x 74 x 16.5)'}}];
@@ -3646,7 +3646,7 @@ window.addEventListener('resize',resize);
 
 (function(){var h=$('hud'),b=$('hudTog');
   function set(c){h.classList.toggle('collapsed',c);b.textContent=c?'? Directions':'×';b.title=c?'Show directions':'Hide directions';b.setAttribute('aria-expanded',String(!c));try{localStorage.setItem('rp_hud_collapsed',c?'1':'0');}catch(e){}}
-  var start=false;try{start=localStorage.getItem('rp_hud_collapsed')==='1';}catch(e){}
+  var start=true;/* always load with the directions folded away */
   set(start);b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('collapsed'));});
 })();
 function updateHud(){
