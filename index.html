@@ -3034,8 +3034,8 @@ BUILD.daybed=function(it){
     x.strokeStyle='rgba(0,0,0,0.7)';x.lineWidth=1.6;for(var i2=1;i2<nx;i2++){x.beginPath();x.moveTo(i2*cw,0);x.lineTo(i2*cw,Hc);x.stroke();}for(var j2=1;j2<nz;j2++){x.beginPath();x.moveTo(0,j2*ch);x.lineTo(Wc,j2*ch);x.stroke();}
     for(var i3=1;i3<nx;i3++)for(var j3=1;j3<nz;j3++){x.fillStyle='rgba(10,10,10,0.95)';x.beginPath();x.arc(i3*cw,j3*ch,3,0,Math.PI*2);x.fill();}
     var tp=new THREE.Mesh(new THREE.PlaneGeometry(w-2.4,d-2.4),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:0.34}));tp.rotation.x=-Math.PI/2;tp.position.y=fy+1.6+ct+0.03;g.add(tp);
-    var bol=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,d-2,24),lea);bol.rotation.x=Math.PI/2;bol.position.set(-w/2+4.2,fy+1.6+ct+3.2,0);bol.castShadow=true;g.add(bol);
-    [-1,1].forEach(function(sz){var cap=new THREE.Mesh(new THREE.CircleGeometry(3.4,24),lea);cap.position.set(-w/2+4.2,fy+1.6+ct+3.2,sz*((d-2)/2+0.01));cap.rotation.y=sz>0?0:Math.PI;g.add(cap);});
+    var bol=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,d-2,24),lea);bol.rotation.x=Math.PI/2;bol.position.set(w/2-4.2,fy+1.6+ct+3.2,0);bol.castShadow=true;g.add(bol);
+    [-1,1].forEach(function(sz){var cap=new THREE.Mesh(new THREE.CircleGeometry(3.4,24),lea);cap.position.set(w/2-4.2,fy+1.6+ct+3.2,sz*((d-2)/2+0.01));cap.rotation.y=sz>0?0:Math.PI;g.add(cap);});
     return g;}
   if(it.dstyle==='barcelona'){
     /* Barcelona-style daybed: one thick camel leather cushion with grid button tufting and welted seams, on slim black steel legs */
