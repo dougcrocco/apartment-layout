@@ -32,6 +32,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #stage{position:absolute;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .bar{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.bar.collapsed>*:not(#btnBar){display:none!important}
+#btnBar{font-weight:600;min-width:32px}
 .bar>*{pointer-events:auto}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;backdrop-filter:blur(6px)}
 .title{font-weight:700;letter-spacing:.2px}
@@ -102,6 +104,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
   <div id="stage"></div>
 
   <div class="bar">
+    <button class="chip" id="btnBar" title="Hide or show these buttons" aria-label="Hide buttons">×</button>
     <div class="chip seg" role="group" aria-label="View">
       <button id="vWalk" class="on">Walk</button>
       <button id="vPlan">Plan</button>
@@ -1685,6 +1688,11 @@ var rodI=0;try{if(!localStorage.getItem('rp_rods_ab')){localStorage.setItem('rp_
 function applyRods(){var o=RODS[rodI];ROD_MATS.forEach(function(m){m.color.setHex(o.c);m.metalness=o.m;m.roughness=o.r;m.needsUpdate=true;});var b=document.getElementById('btnRods');if(b)b.textContent='Curtain rods: '+o.label;}
 function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods',RODS[rodI].k);}catch(e){}applyRods();toast('Curtain rods: '+RODS[rodI].label);}
 (function(){var b=document.getElementById('btnRods');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleRods();});setTimeout(applyRods,0);})();
+/* ---------- collapse / expand the top button bar ---------- */
+(function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
+  function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
+  var c0=false;try{c0=localStorage.getItem('rp_barcol')==='1';}catch(e){}set(c0);
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!bar.classList.contains('collapsed'));});})();
 /* ---------- dining hutch options (Hutch button) ---------- */
 var HUTCHES=[{k:'cur',label:'Current',set:{style:'',w:40,d:16,h:72,name:'Walnut hutch (dining)'}},{k:'glass50',label:'Walnut glass 50',set:{style:'glass50',w:50,d:16.5,h:74,name:'Walnut china hutch with glass doors (50 x 74 x 16.5)'}}];
 function diningHutch(){return items.filter(function(c){return c.type==='hutch'&&c.x>0&&c.x<130;})[0];}
