@@ -119,6 +119,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
     <button class="chip" id="btnDCurt" title="Try curtain colours in the dining room">Dining curtains: Ivory (now)</button>
     <button class="chip" id="btnRods" title="Try curtain rod finishes in every room">Curtain rods: Black (now)</button>
+    <button class="chip" id="btnLRug" title="Compare living room rugs">Living rug</button>
     <button class="chip" id="btnHutch" title="Compare dining hutches">Hutch: Current</button>
     <button class="chip" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Dining table</button>
     <button class="chip" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Bedroom rug</button>
@@ -1693,6 +1694,15 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
   set(true);/* always load with the buttons folded away */
   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!bar.classList.contains('collapsed'));});})();
+/* ---------- living room rug options (Living rug button) ---------- */
+var LRUGS=[
+  {key:'mcm',label:'Placeholder',set:{name:'Living rug',w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm',rot:0,x:-110,z:42}},
+  {key:'aylinL',label:'Aylin beige',set:{name:"Aylin Diamond Tasseled rug, beige (8'10\" x 12')",w:106,d:144,h:0.8,color:'#d6cab4',pattern:'aylin',rot:Math.PI/2,x:-118,z:60}}];
+function livingRug(){return items.filter(function(c){return c.type==='rug'&&c.x<-4;})[0];}
+function lrugIndex(r){if(!r)return 0;for(var i=0;i<LRUGS.length;i++)if(LRUGS[i].set.pattern===r.pattern)return i;return 0;}
+function cycleLRug(){var r=livingRug();if(!r)return;var o=LRUGS[(lrugIndex(r)+1)%LRUGS.length];Object.assign(r,o.set,{round:false});clampItem(r);buildGroup(r);save();
+  var b=document.getElementById('btnLRug');if(b)b.textContent='Living rug: '+o.label;toast(o.set.name);}
+(function(){var b=document.getElementById('btnLRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleLRug();});setTimeout(function(){b.textContent='Living rug: '+LRUGS[lrugIndex(livingRug())].label;},0);}})();
 /* ---------- dining hutch options (Hutch button) ---------- */
 var HUTCHES=[{k:'cur',label:'Current',set:{style:'',w:40,d:16,h:72,name:'Walnut hutch (dining)'}},{k:'glass50',label:'Walnut glass 50',set:{style:'glass50',w:50,d:16.5,h:74,name:'Walnut china hutch with glass doors (50 x 74 x 16.5)'}}];
 function diningHutch(){return items.filter(function(c){return c.type==='hutch'&&c.x>0&&c.x<130;})[0];}
@@ -4098,6 +4108,7 @@ try{if(!localStorage.getItem('rp_bed_plant6')){localStorage.setItem('rp_bed_plan
 try{if(!localStorage.getItem('rp_bed_plant7')){localStorage.setItem('rp_bed_plant7','1');var _p7=items.filter(function(c){return c.type==='plant'&&c.x>=320;})[0];if(_p7){Object.assign(_p7,{w:17,d:17,h:54,x:337,z:-33});buildGroup(_p7);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_globe_left')){localStorage.setItem('rp_globe_left','1');var _gl=items.filter(function(c){return c.type==='globelamp'&&c.x<-4;})[0];if(_gl){_gl.x=-171;_gl.z=-4;clampItem(_gl);buildGroup(_gl);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_globe_corner')){localStorage.setItem('rp_globe_corner','1');var _gl2=items.filter(function(c){return c.type==='globelamp'&&c.x<-4;})[0],_pl2=items.filter(function(c){return c.type==='plant'&&c.x<-200&&c.z<20;})[0];if(_gl2){_gl2.x=-217;_gl2.z=-25;clampItem(_gl2);buildGroup(_gl2);}if(_pl2){_pl2.x=-172;_pl2.z=-5;_pl2.name='Plant (end of the sofa)';clampItem(_pl2);buildGroup(_pl2);}save();}}catch(e){}
+try{if(!localStorage.getItem('rp_lrug_aylin')){localStorage.setItem('rp_lrug_aylin','1');var _lr=items.filter(function(c){return c.type==='rug'&&c.x<-4;})[0];if(_lr){Object.assign(_lr,{name:"Aylin Diamond Tasseled rug, beige (8'10\" x 12')",w:106,d:144,h:0.8,color:'#d6cab4',pattern:'aylin',rot:Math.PI/2,x:-118,z:60,round:false});clampItem(_lr);buildGroup(_lr);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
