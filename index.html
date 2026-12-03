@@ -3036,6 +3036,9 @@ BUILD.daybed=function(it){
     x.strokeStyle='rgba(80,40,15,0.35)';x.lineWidth=2;x.beginPath();x.moveTo(0,Hc*0.06);x.lineTo(Wc,Hc*0.06);x.moveTo(0,Hc*0.94);x.lineTo(Wc,Hc*0.94);x.stroke();
     for(var i3=1;i3<5;i3++){x.fillStyle='rgba(90,45,15,0.9)';x.beginPath();x.arc(i3*Wc/5,Hc/2,6,0,Math.PI*2);x.fill();}
     var tp=new THREE.Mesh(new THREE.PlaneGeometry(w-1.8,d-1.8),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),color:0xe6dccf,roughness:0.42}));tp.rotation.x=-Math.PI/2;tp.position.y=top+0.03;g.add(tp);
+    /* one black leather bolster (about 7 x 24) at the end away from the door */
+    var bm=new THREE.MeshStandardMaterial({color:0x1f1e1d,roughness:0.34}),bol=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,24,24),bm);bol.rotation.x=Math.PI/2;bol.position.set(w/2-4.5,top+3.5,0);bol.castShadow=true;g.add(bol);
+    [-1,1].forEach(function(sz){var cp=new THREE.Mesh(new THREE.CircleGeometry(3.5,24),bm);cp.position.set(w/2-4.5,top+3.5,sz*12.01);cp.rotation.y=sz>0?0:Math.PI;g.add(cp);});
     return g;}
   if(it.dstyle==='mcbench'){
     /* custom MCM tufted bench / daybed: black leather cushion with a grid of buttons, natural solid-wood platform on four tapered round legs, one matching bolster (68 x 24.5 x 16.5) */
@@ -4328,6 +4331,7 @@ try{if(!localStorage.getItem('rp_gondola')){localStorage.setItem('rp_gondola','1
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_lplant_one')){localStorage.setItem('rp_lplant_one','1');items.filter(function(c){return c.type==='plant'&&c.x<-4&&/end of the sofa/i.test(c.name);}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.type==='plant'&&c.x<-4&&/TV wall/i.test(c.name)){c.name='Tall plant (corner opposite the door, end of the window)';c.x=-205;c.z=-4;c.pot='teal';delete c.hidden;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
