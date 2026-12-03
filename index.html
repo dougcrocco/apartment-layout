@@ -482,7 +482,7 @@ function valance(parent,w,h,cx,ytop,cz,dep,ry,col){
   for(var i=0;i<pos.count;i++){var x=pos.getX(i),v=(pos.getY(i)+h/2)/h,amp=0.55+0.5*(1-v);pos.setZ(i,Math.sin(x*Math.PI*2/2.6)*amp+Math.sin(x*0.23+0.7)*0.25);}
   geo.computeVertexNormals();var f=new THREE.Mesh(geo,mat);f.position.set(0,ytop-h/2,dep);f.castShadow=true;g.add(f);
   /* rod pocket band and the little ruffle above it */
-  var hb=new THREE.Mesh(new THREE.BoxGeometry(w,2.4,1.6),mat);hb.position.set(0,ytop-3.2,dep-0.2);g.add(hb);
+  var hb=new THREE.Mesh(new THREE.BoxGeometry(w,Math.min(2.4,h*0.3),1.6),mat);hb.position.set(0,ytop-Math.min(3.2,h*0.4),dep-0.2);g.add(hb);
   var rgeo=new THREE.PlaneGeometry(w,1.6,seg,1),rp=rgeo.attributes.position;for(var j=0;j<rp.count;j++)rp.setZ(j,Math.sin(rp.getX(j)*Math.PI*2/2.6)*0.5);rgeo.computeVertexNormals();
   var rf=new THREE.Mesh(rgeo,mat);rf.position.set(0,ytop-1.2,dep-0.1);g.add(rf);
   /* returns to the wall */
@@ -1188,7 +1188,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     /* floor-length linen drapes on a dark rod, matching the rest of the house */
     var cL=softDrape(12,85),cR=softDrape(12,85);cL.position.set(cx-21,3+42.5,-18.4);cR.position.set(cx+21,3+42.5,-18.4);room.add(cL);room.add(cR);pairCurt(cL,cR,'x','x',cx-21,cx+21,12,cx-17.75,cx+17.75);curtainRod(room,52,cx,88.6,-18.8,false);
     /* gathered cream valance over the top of each window, covering the rod */
-    valance(room,56,13,cx,89.6,RZ0+0.4,5.2,0);
+    valance(room,56,6,cx,89.6,RZ0+0.4,5.2,0);
   });
   B(room,14.4,58,0.8,'#1e1a1a',457,22,RZ0+0.4);B(room,12,54,0.4,'#dfe3e6',457,24,RZ0+0.9,{metalness:0.25,roughness:0.04});
   /* portable AC by the window removed (no longer in the room) */
@@ -1498,7 +1498,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     var ez=(DZ0+DZ1)/2-12,e1=pane(14,H2),e2=pane(14,H2);[e1,e2].forEach(function(m){m.rotation.y=Math.PI/2;room.add(m);});e1.position.set(X1-6.6,yc,ez-24);e2.position.set(X1-6.6,yc,ez+24);
     pairCurt(e1,e2,'z','x',ez-24,ez+24,14,ez-18,ez+18);rod(64,X1-6.2,88.5,ez,true);
     /* gathered valances over both windows, covering the rods */
-    valance(room,68,13,nx,89.6,Z0+0.2,7.6,0);valance(room,68,13,X1-0.2,89.6,ez,7.6,-Math.PI/2);
+    valance(room,68,6,nx,89.6,Z0+0.2,7.6,0);valance(room,68,6,X1-0.2,89.6,ez,7.6,-Math.PI/2);
   })();
   /* ceiling fan with light, centred in the room */
   (function(){
