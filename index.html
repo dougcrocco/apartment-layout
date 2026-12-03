@@ -2812,6 +2812,16 @@ function softSlab(g,w,h,d,mat,x,y,z,rx,ry,rz){/* soft rounded slab for draped te
   geo.rotateX(-Math.PI/2);geo.translate(0,b,0);
   var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);m.castShadow=true;m.receiveShadow=true;g.add(m);return m;}
 function throwMat(col,rep){var t=knitTex().clone();t.needsUpdate=true;t.repeat.set(rep||4,rep||4);return new THREE.MeshStandardMaterial({color:col,map:t,roughness:0.97});}
+(function(){var P=BUILD.plant;BUILD.plant=function(it){var g=P(it);if(!it.apstand)return g;
+  /* Architectural Pottery-style: straight white cylinder pot raised on a walnut three-leg stand */
+  var sh=it.apstand===true?12:it.apstand,pot=g.children[0],potH=pot.geometry.parameters.height,pr=pot.geometry.parameters.radiusTop;
+  pot.geometry.dispose();pot.geometry=new THREE.CylinderGeometry(pr,pr,potH,32);
+  g.children.forEach(function(c){c.position.y+=sh;});
+  var wal=new THREE.MeshStandardMaterial({color:0x5a321a,roughness:0.45});
+  for(var k=0;k<3;k++){var a=k*Math.PI*2/3+0.5,l=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.45,sh+0.6,8),wal);l.position.set(Math.cos(a)*pr*0.95,sh/2,Math.sin(a)*pr*0.95);l.rotation.set(Math.sin(a)*0.12,0,-Math.cos(a)*0.12);l.castShadow=true;g.add(l);}
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(pr*0.92,0.55,8,28),wal);ring.rotation.x=Math.PI/2;ring.position.y=sh-0.2;g.add(ring);
+  var tr=new THREE.Mesh(new THREE.CylinderGeometry(pr*0.9,pr*0.9,0.6,28),wal);tr.position.y=sh-0.3;g.add(tr);
+  return g;};})();
 BUILD.lsect=function(it){
   /* mid-century L sectional: chaise on the window (-x) end running forward (+z), low track arms, loose seat and back cushions, short tapered walnut legs; front = +z */
   var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),c=it.color,sd=36,cw=36,arm=5,lg=5,seatH=18,backT=7,fin=it.fin||'leather';
@@ -4205,6 +4215,7 @@ try{if(!localStorage.getItem('rp_lrug_ctr')){localStorage.setItem('rp_lrug_ctr',
 try{if(!localStorage.getItem('rp_ldesk_bed')){localStorage.setItem('rp_ldesk_bed','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed'});clampItem(_ld);buildGroup(_ld);save();var _dc=items.filter(function(c){return c.name==='Desk chair';})[0];if(_dc){var a=_ld.rot||0;_dc.x=_ld.x+Math.sin(a)*(_ld.d/2-6);_dc.z=_ld.z+Math.cos(a)*(_ld.d/2-6);clampItem(_dc);buildGroup(_dc);save();}}}}catch(e){}
 try{if(!localStorage.getItem('rp_couch2')){localStorage.setItem('rp_couch2','1');var _ol=items.filter(function(c){return c.type==='lsect';});if(_ol.length){_ol.slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x<-4&&(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name)))){delete c.hidden;buildGroup(c);}});save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_dpot_white')){localStorage.setItem('rp_dpot_white','1');items.forEach(function(c){if(c.type==='plant'&&c.x>0&&c.x<130){c.pot='white';buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_dpot_ap')){localStorage.setItem('rp_dpot_ap','1');items.forEach(function(c){if(c.type==='plant'&&c.x>0&&c.x<130){c.pot='white';c.apstand=true;c.name='Tall plant in a white Architectural Pottery cylinder on a walnut stand (window corner)';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
