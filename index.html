@@ -1697,7 +1697,7 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 /* ---------- living room rug options (Living rug button) ---------- */
 var LRUGS=[
   {key:'mcm',label:'Placeholder',set:{name:'Living rug',w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm',rot:0,x:-110,z:42}},
-  {key:'aylinL',label:'Aylin beige 8x10',set:{name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#d6cab4',pattern:'aylin',rot:Math.PI/2,x:-118,z:55}}];
+  {key:'aylinL',label:'Aylin beige 8x10',set:{name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#d6cab4',pattern:'aylin',rot:Math.PI/2,x:-118,z:40}}];
 function livingRug(){return items.filter(function(c){return c.type==='rug'&&c.x<-4;})[0];}
 function lrugIndex(r){if(!r)return 0;for(var i=0;i<LRUGS.length;i++)if(LRUGS[i].set.pattern===r.pattern)return i;return 0;}
 function cycleLRug(){var r=livingRug();if(!r)return;var o=LRUGS[(lrugIndex(r)+1)%LRUGS.length];Object.assign(r,o.set,{round:false});clampItem(r);buildGroup(r);save();
@@ -4110,6 +4110,7 @@ try{if(!localStorage.getItem('rp_globe_left')){localStorage.setItem('rp_globe_le
 try{if(!localStorage.getItem('rp_globe_corner')){localStorage.setItem('rp_globe_corner','1');var _gl2=items.filter(function(c){return c.type==='globelamp'&&c.x<-4;})[0],_pl2=items.filter(function(c){return c.type==='plant'&&c.x<-200&&c.z<20;})[0];if(_gl2){_gl2.x=-217;_gl2.z=-25;clampItem(_gl2);buildGroup(_gl2);}if(_pl2){_pl2.x=-172;_pl2.z=-5;_pl2.name='Plant (end of the sofa)';clampItem(_pl2);buildGroup(_pl2);}save();}}catch(e){}
 try{if(!localStorage.getItem('rp_lrug_aylin')){localStorage.setItem('rp_lrug_aylin','1');var _lr=items.filter(function(c){return c.type==='rug'&&c.x<-4;})[0];if(_lr){Object.assign(_lr,{name:"Aylin Diamond Tasseled rug, beige (8'10\" x 12')",w:106,d:144,h:0.8,color:'#d6cab4',pattern:'aylin',rot:Math.PI/2,x:-118,z:60,round:false});clampItem(_lr);buildGroup(_lr);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_lrug_aylin810')){localStorage.setItem('rp_lrug_aylin810','1');var _lr2=items.filter(function(c){return c.type==='rug'&&c.x<-4;})[0];if(_lr2){Object.assign(_lr2,{name:"Aylin Diamond Tasseled rug, beige (7'10\" x 10')",w:94,d:120,h:0.8,color:'#d6cab4',pattern:'aylin',rot:Math.PI/2,x:-118,z:55,round:false});clampItem(_lr2);buildGroup(_lr2);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_lrug_path2')){localStorage.setItem('rp_lrug_path2','1');var _lr3=items.filter(function(c){return c.type==='rug'&&c.x<-4&&c.pattern==='aylin';})[0];if(_lr3){_lr3.z=40;clampItem(_lr3);buildGroup(_lr3);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
