@@ -803,17 +803,17 @@ if(window.__livSkin)window.__livSkin();if(window.__archLine)window.__archLine();
       B(room,w,h,0.2,'#f6f1e6',cx,cy-h/2,HZ1-1.05);
       var m=new THREE.Mesh(new THREE.PlaneGeometry(w-3.2,h-3.2),new THREE.MeshStandardMaterial({map:t,roughness:0.85}));m.rotation.y=Math.PI;m.position.set(cx,cy,HZ1-1.2);room.add(m);}
     /* 1: olive leaf on cream */
-    print(360,60,14,18,'#2a1d14',function(x,W,H){x.fillStyle='#6b7040';x.beginPath();x.ellipse(W/2,H/2,W*0.22,H*0.36,0.35,0,Math.PI*2);x.fill();x.strokeStyle='#3d4224';x.lineWidth=W*0.012;x.beginPath();x.moveTo(W*0.4,H*0.82);x.quadraticCurveTo(W*0.5,H*0.5,W*0.62,H*0.18);x.stroke();
+    print(364.5,57,14,18,'#2a1d14',function(x,W,H){x.fillStyle='#6b7040';x.beginPath();x.ellipse(W/2,H/2,W*0.22,H*0.36,0.35,0,Math.PI*2);x.fill();x.strokeStyle='#3d4224';x.lineWidth=W*0.012;x.beginPath();x.moveTo(W*0.4,H*0.82);x.quadraticCurveTo(W*0.5,H*0.5,W*0.62,H*0.18);x.stroke();
       for(var i=1;i<6;i++){var t=i/6,px=W*(0.4+0.22*t),py=H*(0.82-0.64*t);x.beginPath();x.moveTo(px,py);x.lineTo(px-W*0.14,py-H*0.03);x.moveTo(px,py);x.lineTo(px+W*0.12,py-H*0.07);x.stroke();}});
     /* 2: stacked circles (mustard, rust, teal) */
-    print(382,60,14,18,'#2a1d14',function(x,W,H){[['#c48a1e',0.3],['#a4552c',0.52],['#2f6f6a',0.74]].forEach(function(c){x.fillStyle=c[0];x.beginPath();x.arc(W/2,H*c[1],W*0.2,0,Math.PI*2);x.fill();});
+    print(382,57,14,18,'#2a1d14',function(x,W,H){[['#c48a1e',0.3],['#a4552c',0.52],['#2f6f6a',0.74]].forEach(function(c){x.fillStyle=c[0];x.beginPath();x.arc(W/2,H*c[1],W*0.2,0,Math.PI*2);x.fill();});
       x.fillStyle='#2a1d14';x.fillRect(W*0.2,H*0.9,W*0.6,H*0.008);});
     /* 3: line-drawn hills and sun */
-    print(404,60,14,18,'#2a1d14',function(x,W,H){x.strokeStyle='#2a1d14';x.lineWidth=W*0.012;x.beginPath();x.arc(W*0.62,H*0.32,W*0.12,0,Math.PI*2);x.stroke();
+    print(399.5,57,14,18,'#2a1d14',function(x,W,H){x.strokeStyle='#2a1d14';x.lineWidth=W*0.012;x.beginPath();x.arc(W*0.62,H*0.32,W*0.12,0,Math.PI*2);x.stroke();
       [[0.62,0.5],[0.72,0.4],[0.82,0.3]].forEach(function(r){x.beginPath();x.moveTo(W*0.12,H*r[0]);x.bezierCurveTo(W*0.35,H*(r[0]-0.12),W*0.6,H*(r[0]+0.08),W*0.88,H*(r[0]-0.06));x.stroke();});
       x.fillStyle='#a4552c';x.beginPath();x.arc(W*0.62,H*0.32,W*0.06,0,Math.PI*2);x.fill();});
     /* larger piece by the dining arch, opposite the kitchen doorway: abstract mid-century composition */
-    print(182,58,20,26,'#4a2e1c',function(x,W,H){x.fillStyle='#2f6f6a';x.fillRect(W*0.12,H*0.55,W*0.76,H*0.32);x.fillStyle='#c48a1e';x.beginPath();x.arc(W*0.38,H*0.42,W*0.2,Math.PI,0);x.fill();
+    print(182,57,24,30,'#4a2e1c',function(x,W,H){x.fillStyle='#2f6f6a';x.fillRect(W*0.12,H*0.55,W*0.76,H*0.32);x.fillStyle='#c48a1e';x.beginPath();x.arc(W*0.38,H*0.42,W*0.2,Math.PI,0);x.fill();
       x.fillStyle='#a4552c';x.beginPath();x.arc(W*0.66,H*0.3,W*0.12,0,Math.PI*2);x.fill();x.fillStyle='#6b7040';x.fillRect(W*0.56,H*0.42,W*0.06,H*0.13);
       x.strokeStyle='#2a1d14';x.lineWidth=W*0.01;x.beginPath();x.moveTo(W*0.12,H*0.93);x.lineTo(W*0.88,H*0.93);x.stroke();});
   })();
