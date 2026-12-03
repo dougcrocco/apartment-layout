@@ -1748,9 +1748,9 @@ function cycleSect(){var o=SECTS[(sectIndex()+1)%SECTS.length];
   save();var b=document.getElementById('btnSect');if(b)b.textContent='Couch: '+o.label;}
 (function(){var b=document.getElementById('btnSect');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleSect();});setTimeout(function(){b.textContent='Couch: '+SECTS[sectIndex()].label;},0);}})();
 
-var DBFAB=[{key:'black',label:'Black tufted',c:'#262422'},{key:'olive',label:'Olive',c:'#6b7040'},{key:'cream',label:'Cream',c:'#e6dccb'},{key:'barca',label:'Camel leather Barcelona',c:'#c39a64',style:'barcelona',w:78,d:39}];
+var DBFAB=[{key:'black',label:'Black tufted',c:'#262422'},{key:'olive',label:'Olive',c:'#6b7040'},{key:'cream',label:'Cream',c:'#e6dccb'},{key:'barca',label:'Camel leather Barcelona',c:'#c39a64',style:'barcelona',w:78,d:39},{key:'barcaBk',label:'Black leather Barcelona ($125)',c:'#1e1d1c',style:'barcelona',w:78,d:39}];
 function daybedItem(){return items.filter(function(c){return c.type==='daybed'&&c.x<-4;})[0];}
-function dbIndex(){var d=daybedItem(),f=d&&d.fab||'#6b7040';if(d&&d.dstyle==='barcelona')return 3;for(var i=0;i<DBFAB.length;i++)if(DBFAB[i].c===f)return i;return 1;}
+function dbIndex(){var d=daybedItem(),f=d&&d.fab||'#6b7040';if(d&&d.dstyle==='barcelona')return d.fab==='#1e1d1c'?4:3;for(var i=0;i<DBFAB.length;i++)if(DBFAB[i].c===f)return i;return 1;}
 function cycleDaybed(){var d=daybedItem();if(!d)return;var o=DBFAB[(dbIndex()+1)%DBFAB.length];d.fab=o.c;if(o.style)d.dstyle=o.style;else delete d.dstyle;d.w=o.w||75;d.d=o.d||32;clampItem(d);buildGroup(d);save();var b=document.getElementById('btnDaybed');if(b)b.textContent='Daybed: '+o.label;}
 (function(){var b=document.getElementById('btnDaybed');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleDaybed();});setTimeout(function(){b.textContent='Daybed: '+DBFAB[dbIndex()].label;},0);}})();
 /* ---------- dining hutch options (Hutch button) ---------- */
@@ -3026,22 +3026,31 @@ BUILD.daybed=function(it){
     var steel=new THREE.MeshStandardMaterial({color:0x151515,roughness:0.4,metalness:0.6});
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){var l=new THREE.Mesh(new THREE.BoxGeometry(0.9,lgH,0.9),steel);l.position.set(s[0]*(w/2-6),lgH/2,s[1]*(d/2-4));l.castShadow=true;g.add(l);});
     [-1,1].forEach(function(s){B(g,0.8,0.8,d-8,'#151515',s*(w/2-6),lgH-0.8,0,{metalness:0.6,roughness:0.4});});B(g,w-12,0.8,0.8,'#151515',0,lgH-0.8,0,{metalness:0.6,roughness:0.4});
-    var lea=new THREE.MeshStandardMaterial({color:0xa97e4a,roughness:0.42});
+    var BK=it.fab==='#1e1d1c',lea=new THREE.MeshStandardMaterial({color:BK?0x1e1d1c:0xa97e4a,roughness:BK?0.32:0.42});
     var hw=w/2,hd=d/2,r=2.2,sh=new THREE.Shape();sh.moveTo(-hw+r,-hd);sh.lineTo(hw-r,-hd);sh.quadraticCurveTo(hw,-hd,hw,-hd+r);sh.lineTo(hw,hd-r);sh.quadraticCurveTo(hw,hd,hw-r,hd);sh.lineTo(-hw+r,hd);sh.quadraticCurveTo(-hw,hd,-hw,hd-r);sh.lineTo(-hw,-hd+r);sh.quadraticCurveTo(-hw,-hd,-hw+r,-hd);
     var cu=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:ct-1.6,bevelEnabled:true,bevelThickness:0.8,bevelSize:0.8,bevelSegments:4,curveSegments:8}),lea);cu.rotation.x=-Math.PI/2;cu.position.y=lgH+0.8;cu.castShadow=true;cu.receiveShadow=true;g.add(cu);
     /* tufted top: grid of welted panels with a button at every crossing, a little shading round each button */
     var nx=Math.round(w/5.2),nz=Math.round(d/5.2),px=24,Wc=nx*px*2,Hc=nz*px*2,c=mkCanvas(Wc,Hc),x=c.getContext('2d');
-    x.fillStyle='#b08650';x.fillRect(0,0,Wc,Hc);
+    x.fillStyle=BK?'#232120':'#b08650';x.fillRect(0,0,Wc,Hc);
     var cw=Wc/nx,ch=Hc/nz;
-    for(var i=0;i<nx;i++)for(var j=0;j<nz;j++){var gr=x.createRadialGradient((i+0.5)*cw,(j+0.5)*ch,2,(i+0.5)*cw,(j+0.5)*ch,cw*0.7);gr.addColorStop(0,'rgba(255,230,190,0.16)');gr.addColorStop(1,'rgba(80,50,22,0.22)');x.fillStyle=gr;x.fillRect(i*cw,j*ch,cw,ch);}
-    x.strokeStyle='rgba(90,58,28,0.5)';x.lineWidth=1.6;
+    for(var i=0;i<nx;i++)for(var j=0;j<nz;j++){var gr=x.createRadialGradient((i+0.5)*cw,(j+0.5)*ch,2,(i+0.5)*cw,(j+0.5)*ch,cw*0.7);gr.addColorStop(0,BK?'rgba(255,255,255,0.13)':'rgba(255,230,190,0.16)');gr.addColorStop(1,BK?'rgba(0,0,0,0.35)':'rgba(80,50,22,0.22)');x.fillStyle=gr;x.fillRect(i*cw,j*ch,cw,ch);}
+    x.strokeStyle=BK?'rgba(0,0,0,0.7)':'rgba(90,58,28,0.5)';x.lineWidth=1.6;
     for(var i2=1;i2<nx;i2++){x.beginPath();x.moveTo(i2*cw,0);x.lineTo(i2*cw,Hc);x.stroke();}
     for(var j2=1;j2<nz;j2++){x.beginPath();x.moveTo(0,j2*ch);x.lineTo(Wc,j2*ch);x.stroke();}
-    for(var i3=1;i3<nx;i3++)for(var j3=1;j3<nz;j3++){x.fillStyle='rgba(70,45,22,0.9)';x.beginPath();x.arc(i3*cw,j3*ch,4,0,Math.PI*2);x.fill();}
+    for(var i3=1;i3<nx;i3++)for(var j3=1;j3<nz;j3++){x.fillStyle=BK?'rgba(150,150,150,0.8)':'rgba(70,45,22,0.9)';x.beginPath();x.arc(i3*cw,j3*ch,BK?3:4,0,Math.PI*2);x.fill();}
     var tx=new THREE.CanvasTexture(c);tx.anisotropy=8;
-    var tp=new THREE.Mesh(new THREE.PlaneGeometry(w-1.2,d-1.2),new THREE.MeshStandardMaterial({map:tx,color:0xdcd0c0,roughness:0.42}));tp.rotation.x=-Math.PI/2;tp.position.y=lgH+ct+0.03;tp.receiveShadow=true;g.add(tp);
+    var tp=new THREE.Mesh(new THREE.PlaneGeometry(w-1.2,d-1.2),new THREE.MeshStandardMaterial({map:tx,color:BK?0xffffff:0xdcd0c0,roughness:BK?0.32:0.42}));tp.rotation.x=-Math.PI/2;tp.position.y=lgH+ct+0.03;tp.receiveShadow=true;g.add(tp);
     /* welt piping round the top edge */
-    var pm=new THREE.MeshStandardMaterial({color:0xa8804e,roughness:0.5});B(g,w-2,0.5,0.5,'#a8804e',0,lgH+ct-0.6,d/2+0.5);B(g,w-2,0.5,0.5,'#a8804e',0,lgH+ct-0.6,-d/2-0.5);
+    var pm=new THREE.MeshStandardMaterial({color:0xa8804e,roughness:0.5});var pc=BK?'#3a3836':'#a8804e';B(g,w-2,0.5,0.5,pc,0,lgH+ct-0.6,d/2+0.5);B(g,w-2,0.5,0.5,pc,0,lgH+ct-0.6,-d/2-0.5);
+    if(BK){ /* chrome version: tube rails with black leather straps across, round chrome legs, and a black bolster at the head */
+      g.children.slice().forEach(function(o){if(o.material===steel)g.remove(o);});
+      var chr=new THREE.MeshStandardMaterial({color:0xe4e6e8,metalness:0.35,roughness:0.22});g.children.slice().forEach(function(o){if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()===0x151515)g.remove(o);});
+      [-1,1].forEach(function(sz){var rl=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,w-2,14),chr);rl.rotation.z=Math.PI/2;rl.position.set(0,lgH-0.6,sz*(d/2-1.5));g.add(rl);});
+      [-1,1].forEach(function(sx){var er=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,d-3,14),chr);er.rotation.x=Math.PI/2;er.position.set(sx*(w/2-1),lgH-0.6,0);g.add(er);});
+      for(var t=-w/2+5;t<w/2-3;t+=4.5){B(g,1.6,0.35,d-1.5,'#141313',t,lgH-0.1,0,{roughness:0.5});B(g,1.6,1.4,0.3,'#141313',t,lgH-1.2,d/2-0.6,{roughness:0.5});B(g,1.6,1.4,0.3,'#141313',t,lgH-1.2,-d/2+0.6,{roughness:0.5});}
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){var lg=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,lgH-0.6,12),chr);lg.position.set(q[0]*(w/2-8),(lgH-0.6)/2,q[1]*(d/2-1.5));lg.castShadow=true;g.add(lg);});
+      var bol=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.6,d-6,24),lea);bol.rotation.x=Math.PI/2;bol.position.set(-w/2+5,lgH+ct+3.5,0);bol.castShadow=true;g.add(bol);}
+
     return g;}
   /* slim Nelson-style walnut daybed: platform frame on tapered legs, oatmeal mattress, round bolsters, back pillows against the wall (front = +z) */
   var w=it.w,d=it.d,h=it.h,c=it.color,g=new THREE.Group();
@@ -4282,6 +4291,7 @@ try{if(!localStorage.getItem('rp_pots_color')){localStorage.setItem('rp_pots_col
 try{if(!localStorage.getItem('rp_daybed_black')){localStorage.setItem('rp_daybed_black','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#262422';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barca')){localStorage.setItem('rp_daybed_barca','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#c39a64';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_gondola')){localStorage.setItem('rp_gondola','1');items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x>=-4)return;if(c.type==='leathersofa'){c.hidden=true;c.w=84;buildGroup(c);}else if(c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name))){delete c.hidden;buildGroup(c);}else if(c.type==='noguchi'){c.x=-118.5;c.z=64;buildGroup(c);}});var _g=addItem({type:'gondola',name:'MCM handcrafted gondola sofa, walnut + charcoal (90 x 32 x 30)',x:-118.5,z:5,rot:0,w:90,d:32,h:30,color:'#7a4626'});_g.couchAdd=true;save();}}catch(e){}
+try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_coronet')){localStorage.setItem('rp_coronet','1');items.forEach(function(c){if(c.type==='mcmchair'&&!/desk/i.test(c.name)&&c.x>0&&c.x<130){c.coronet=true;c.name='Coronet folding chair';c.w=19.5;c.d=19.5;c.h=31;c.color='#1c1a19';buildGroup(c);}});save();}}catch(e){}
 try{localStorage.setItem('rp_show_rect7','1');}catch(e){}
 try{var _tt=items.filter(function(a){return a.type==='mcmtable';})[0];var _nt=items.filter(function(a){return (a.type==='mcmtable'||a.type==='table')&&a.x>0&&a.x<130&&a.h>=24;}).length;if(!localStorage.getItem('rp_dining_norm8')||!_tt||!(_tt.rect||_tt.oval||_tt.flip)||_nt>1){localStorage.setItem('rp_dining_norm8','1');normalizeDining();}}catch(e){}
