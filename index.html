@@ -1308,18 +1308,19 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
       var bk2=new THREE.Mesh(new THREE.CylinderGeometry(13.6,13.6,5.5,24,1,true,-0.62,1.24),bk.material);bk2.position.copy(bk.position);bk2.rotation.copy(bk.rotation);room.add(bk2);
     })();
   })();
-  /* framed abstract print above the desk: layered olive and teal hills under a mustard sun, on cream, walnut frame */
-  (function(){var dz=((RZ0+4)+(RZ1-18.5))/2,aw=24,ah=30,ay=42,az=dz-3,c=mkCanvas(480,600),x=c.getContext('2d');
-    x.fillStyle='#f0e7d4';x.fillRect(0,0,480,600);
-    x.fillStyle='#d19a2a';x.beginPath();x.arc(300,210,80,0,Math.PI*2);x.fill();
-    x.fillStyle='#b07658';x.beginPath();x.moveTo(0,600);x.lineTo(0,340);x.quadraticCurveTo(160,250,300,330);x.quadraticCurveTo(400,380,480,320);x.lineTo(480,600);x.fill();
-    x.fillStyle='#6b7040';x.beginPath();x.moveTo(0,600);x.lineTo(0,420);x.quadraticCurveTo(200,330,360,420);x.quadraticCurveTo(430,460,480,430);x.lineTo(480,600);x.fill();
-    x.fillStyle='#2f6f6a';x.beginPath();x.moveTo(0,600);x.lineTo(0,500);x.quadraticCurveTo(140,440,280,500);x.quadraticCurveTo(380,540,480,500);x.lineTo(480,600);x.fill();
-    x.strokeStyle='#3a2a22';x.lineWidth=3;x.beginPath();x.moveTo(60,120);x.lineTo(180,120);x.stroke();x.beginPath();x.moveTo(60,140);x.lineTo(140,140);x.stroke();
+  /* 43 in Samsung Frame-style TV above the desk in art mode: slim panel with a walnut bezel and white mat, showing a mid-century landscape (olive and teal hills under a mustard sun) */
+  (function(){var dz=((RZ0+4)+(RZ1-18.5))/2,aw=38.2,ah=22,ay=48,az=dz,c=mkCanvas(800,460),x=c.getContext('2d');
+    x.fillStyle='#f0e7d4';x.fillRect(0,0,800,460);
+    x.fillStyle='#d19a2a';x.beginPath();x.arc(540,150,70,0,Math.PI*2);x.fill();
+    x.fillStyle='#b07658';x.beginPath();x.moveTo(0,460);x.lineTo(0,250);x.quadraticCurveTo(260,170,500,240);x.quadraticCurveTo(660,290,800,230);x.lineTo(800,460);x.fill();
+    x.fillStyle='#6b7040';x.beginPath();x.moveTo(0,460);x.lineTo(0,320);x.quadraticCurveTo(330,250,600,320);x.quadraticCurveTo(720,350,800,320);x.lineTo(800,460);x.fill();
+    x.fillStyle='#2f6f6a';x.beginPath();x.moveTo(0,460);x.lineTo(0,390);x.quadraticCurveTo(230,345,470,390);x.quadraticCurveTo(640,420,800,385);x.lineTo(800,460);x.fill();
+    x.strokeStyle='#3a2a22';x.lineWidth=3;x.beginPath();x.moveTo(70,90);x.lineTo(230,90);x.stroke();x.beginPath();x.moveTo(70,110);x.lineTo(170,110);x.stroke();
     var t=new THREE.CanvasTexture(c);
-    B(room,1.1,ah+2.6,aw+2.6,'#3a2418',RX0+0.95,ay-1.3,az,{roughness:0.5});
-    B(room,0.2,ah+0.6,aw+0.6,'#f6f1e6',RX0+1.6,ay-0.3,az);
-    var pm=new THREE.Mesh(new THREE.PlaneGeometry(aw-3,ah-3),new THREE.MeshStandardMaterial({map:t,roughness:0.8}));pm.rotation.y=Math.PI/2;pm.position.set(RX0+1.75,ay+ah/2,az);room.add(pm);
+    B(room,1.0,ah,aw,'#151515',RX0+0.6,ay,az,{roughness:0.4}); /* panel body, flush to the wall */
+    B(room,0.6,ah+0.2,aw+0.2,'#5a3420',RX0+1.35,ay-0.1,az,{roughness:0.45}); /* walnut bezel */
+    B(room,0.2,ah-2.2,aw-2.2,'#f4efe4',RX0+1.75,ay+1.1,az,{roughness:0.9}); /* digital white mat */
+    var pm=new THREE.Mesh(new THREE.PlaneGeometry(aw-6.5,ah-6.5),new THREE.MeshStandardMaterial({map:t,roughness:0.85,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0.08}));pm.rotation.y=Math.PI/2;pm.position.set(RX0+1.9,ay+ah/2,az);room.add(pm);
   })();
   /* Danish teak six-drawer chest by G.J. Mobler (30 w x 41 t x 16 d), beside the entry door under the 51 in switch: matched teak drawer fronts, long sculpted solid-teak wing pulls along the top of each drawer, keyhole in the top drawer, slim tapered legs */
   (function(){
@@ -3036,9 +3037,11 @@ BUILD.daybed=function(it){
     x.strokeStyle='rgba(80,40,15,0.35)';x.lineWidth=2;x.beginPath();x.moveTo(0,Hc*0.06);x.lineTo(Wc,Hc*0.06);x.moveTo(0,Hc*0.94);x.lineTo(Wc,Hc*0.94);x.stroke();
     for(var i3=1;i3<5;i3++){x.fillStyle='rgba(90,45,15,0.9)';x.beginPath();x.arc(i3*Wc/5,Hc/2,6,0,Math.PI*2);x.fill();}
     var tp=new THREE.Mesh(new THREE.PlaneGeometry(w-1.8,d-1.8),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),color:0xe6dccf,roughness:0.42}));tp.rotation.x=-Math.PI/2;tp.position.y=top+0.03;g.add(tp);
-    /* one dark brown leather bolster (about 7 x 24) at the end away from the door */
-    var bm=new THREE.MeshStandardMaterial({color:0x4a2c1a,roughness:0.38}),bol=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,24,24),bm);bol.rotation.x=Math.PI/2;bol.position.set(w/2-4.5,top+3.5,0);bol.castShadow=true;g.add(bol);
+    /* one warm chestnut leather bolster (about 7 x 24) at the end away from the door */
+    var bm=new THREE.MeshStandardMaterial({color:0x7a4422,roughness:0.38}),bol=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,24,24),bm);bol.rotation.x=Math.PI/2;bol.position.set(w/2-4.5,top+3.5,0);bol.castShadow=true;g.add(bol);
     [-1,1].forEach(function(sz){var cp=new THREE.Mesh(new THREE.CircleGeometry(3.5,24),bm);cp.position.set(w/2-4.5,top+3.5,sz*12.01);cp.rotation.y=sz>0?0:Math.PI;g.add(cp);});
+    /* teal wool throw folded across the other end, hanging over the front edge */
+    (function(){var tm=throwMat(0x2f6f6a,6),tx=-w/2+16,tw=16;softSlab(g,tw,1.8,d-4,tm,tx,top,0.5);softSlab(g,tw-2,1.3,d-9,tm,tx+0.4,top+1.6,-1,0,0.05,0);softSlab(g,tw,9,1.2,tm,tx,top-8.6,d/2+0.6);})();
     return g;}
   if(it.dstyle==='mcbench'){
     /* custom MCM tufted bench / daybed: black leather cushion with a grid of buttons, natural solid-wood platform on four tapered round legs, one matching bolster (68 x 24.5 x 16.5) */
