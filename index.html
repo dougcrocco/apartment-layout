@@ -1801,19 +1801,22 @@ var BRUGS=[
   {key:'monda',label:'Monda',name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,h:0.5,color:'#ece5d5',pattern:'monda'},
   {key:'babai',label:'Babai',name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.7,color:'#d8d9cf',pattern:'babai'},
   {key:'churia',label:'Churia',name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.8,color:'#bba78c',pattern:'churia'},
-  {key:'split',label:'Rust runners by bed + plain desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid'}
+  {key:'split',split:1,label:'Rust runners by bed + plain desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Alexia Diamond Tasseled runner, rust (2'6\" x 6')",w:72,d:30,h:1.2,x:440,zs:[-27,49],color:'#ece5d8',pattern:'alexia'}},
+  {key:'splitOat',split:1,label:'Oatmeal runners by bed + desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Plain oatmeal low-pile runner (2' x 5')",w:60,d:24,h:0.6,x:446,zs:[-27,54],color:'#cbbb9f',pattern:'solid'}},
+  {key:'splitSage',split:1,label:'Sage runners by bed + desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Plain sage low-pile runner (2' x 5')",w:60,d:24,h:0.6,x:446,zs:[-27,54],color:'#a3ad8f',pattern:'solid'}},
+  {key:'splitOlive',split:1,label:'Olive runners by bed + desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Plain soft olive low-pile runner (2' x 5')",w:60,d:24,h:0.6,x:446,zs:[-27,54],color:'#878a5c',pattern:'solid'}}
 ];
 function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320&&!c.bedrun;})[0];}
-function bedRugIdx(r){if(r.split)return BRUGS.findIndex(function(d){return d.key==='split';});return BRUGS.findIndex(function(d){return d.pattern===r.pattern&&d.key!=='split';});}
+function bedRugIdx(r){if(r.split)return Math.max(0,BRUGS.findIndex(function(d){return d.key===(r.splitKey||'split');}));return BRUGS.findIndex(function(d){return d.pattern===r.pattern&&!d.split;});}
 function bedRugLabel(){var r=bedRug();if(!r)return '';var o=BRUGS[bedRugIdx(r)];return o?o.label:'';}
 function cycleBedRug(){var r=bedRug();if(!r)return;var o=BRUGS[(bedRugIdx(r)+1)%BRUGS.length];
   /* clear the runners and any duplicate bedroom rugs so only the chosen layout shows */
   items.filter(function(c){return c.bedrun||(c.type==='rug'&&c.x>=320&&c!==r);}).slice().forEach(function(c){removeItem(c.id);});
-  if(o.key==='split'){
-    /* small rug under the desk plus the rust Alexia runners from the hall, one along each side of the bed, starting just past the nightstands so they don't wobble */
-    Object.assign(r,{name:o.name,w:48,d:72,h:o.h,color:o.color,pattern:o.pattern,round:false,x:354,z:17,rot:0,split:true});buildGroup(r);
-    [[-27,'window side'],[49,'door side']].forEach(function(q){var a=addItem({type:'rug',name:"Alexia Diamond Tasseled runner, rust (2'6\" x 6', beside the bed, "+q[1]+")",x:440,z:q[0],rot:0,w:72,d:30,h:1.2,color:'#ece5d8',pattern:'alexia'});Object.assign(a,{x:440,z:q[0],w:72,d:30,rot:0});a.bedrun=true;buildGroup(a);});
-  }else{delete r.split;Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);}
+  if(o.split){
+    /* plain desk rug plus a runner along each side of the bed, starting just past the nightstands; the door-side runner is tucked under the bed edge so the door swings clear */
+    Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:354,z:17,rot:0,split:true,splitKey:o.key});buildGroup(r);
+    var R=o.run;R.zs.forEach(function(zz,ix){var a=addItem({type:'rug',name:R.nm+(ix?' - door side':' - window side'),x:R.x,z:zz,rot:0,w:R.w,d:R.d,h:R.h,color:R.color,pattern:R.pattern});Object.assign(a,{x:R.x,z:zz,w:R.w,d:R.d,rot:0});a.bedrun=true;buildGroup(a);});
+  }else{delete r.split;delete r.splitKey;Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);}
   save();var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);}
 (function(){var b=document.getElementById('btnBedRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedRug();});setTimeout(function(){var l=bedRugLabel();if(l)b.textContent='Bedroom rug: '+l;},0);}})();
 /* ---------- bedroom 1 wall paint options (Bedroom walls button) ---------- */
@@ -4371,7 +4374,7 @@ try{if(!localStorage.getItem('rp_lrug_ctr')){localStorage.setItem('rp_lrug_ctr',
 try{if(!localStorage.getItem('rp_ldesk_bed')){localStorage.setItem('rp_ldesk_bed','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed'});clampItem(_ld);buildGroup(_ld);save();var _dc=items.filter(function(c){return c.name==='Desk chair';})[0];if(_dc){var a=_ld.rot||0;_dc.x=_ld.x+Math.sin(a)*(_ld.d/2-6);_dc.z=_ld.z+Math.cos(a)*(_ld.d/2-6);clampItem(_dc);buildGroup(_dc);save();}}}}catch(e){}
 try{if(!localStorage.getItem('rp_bedsplit2')){localStorage.setItem('rp_bedsplit2','1');var _bs=items.filter(function(c){return c.type==='rug'&&c.split;})[0];items.filter(function(c){return c.bedrun;}).slice().forEach(function(c){removeItem(c.id);});if(_bs){delete _bs.split;Object.assign(_bs,{name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.7,color:'#d8d9cf',pattern:'babai',x:377,z:24,rot:0});buildGroup(_bs);}save();}}catch(e){}
 try{items.forEach(function(c){if(c.type==='rug'&&c.split&&c.pattern==='alexia'){Object.assign(c,{name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",h:0.4,color:'#cdbfa6',pattern:'solid'});buildGroup(c);}});}catch(e){}
-try{items.forEach(function(c){if(c.bedrun){c.x=440;c.h=1.2;if(c.z>0)c.z=49;clampItem(c);buildGroup(c);}});}catch(e){} /* Alexia shag pile; the door-side runner stays tucked under the bed edge so the door swings clear */
+ /* Alexia shag pile; the door-side runner stays tucked under the bed edge so the door swings clear */
 try{var _br=items.filter(function(c){return c.type==='rug'&&c.x>=320&&!c.bedrun;});if(_br.length>1){var _keep=_br.filter(function(c){return c.split;})[0]||_br[0];_br.forEach(function(c){if(c!==_keep)removeItem(c.id);});save();}}catch(e){} /* always keep a single main bedroom rug */
 try{if(!localStorage.getItem('rp_couch2')){localStorage.setItem('rp_couch2','1');var _ol=items.filter(function(c){return c.type==='lsect';});if(_ol.length){_ol.slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x<-4&&(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name)))){delete c.hidden;buildGroup(c);}});save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_dpot_white')){localStorage.setItem('rp_dpot_white','1');items.forEach(function(c){if(c.type==='plant'&&c.x>0&&c.x<130){c.pot='white';buildGroup(c);}});save();}}catch(e){}
