@@ -1806,7 +1806,8 @@ var BRUGS=[
   {key:'splitSage',split:1,label:'Sage runners by bed + desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Plain sage low-pile runner (2' x 4')",w:48,d:24,h:0.6,x:457,zs:[-27,57],color:'#a3ad8f',pattern:'solid'}},
   {key:'splitOlive',split:1,label:'Olive runners by bed + desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Plain soft olive low-pile runner (2' x 4')",w:48,d:24,h:0.6,x:457,zs:[-27,57],color:'#878a5c',pattern:'solid'}},
   {key:'splitDBB',split:1,label:'Oatmeal + brown double border',name:"Oatmeal rug with a thin brown double border (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'dborder',bcol:'#6b4a30',run:{nm:"Oatmeal runner with a thin brown double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,57],color:'#cbbb9f',pattern:'dborder',bcol:'#6b4a30'}},
-  {key:'splitDBO',split:1,label:'Oatmeal + olive double border',name:"Oatmeal rug with a thin olive double border (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'dborder',bcol:'#6d7046',run:{nm:"Oatmeal runner with a thin olive double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,57],color:'#cbbb9f',pattern:'dborder',bcol:'#6d7046'}}
+  {key:'splitDBO',split:1,label:'Oatmeal + olive double border',name:"Oatmeal rug with a thin olive double border (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'dborder',bcol:'#6d7046',run:{nm:"Oatmeal runner with a thin olive double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,57],color:'#cbbb9f',pattern:'dborder',bcol:'#6d7046'}},
+  {key:'splitDBB68',split:1,label:'Brown double border + 6x8 desk rug',name:"Oatmeal rug with a thin brown double border (6' x 8', desk area)",w:72,d:96,h:0.4,dx:364,color:'#cdbfa6',pattern:'dborder',bcol:'#6b4a30',run:{nm:"Oatmeal runner with a thin brown double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,57],color:'#cbbb9f',pattern:'dborder',bcol:'#6b4a30'}}
 ];
 function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320&&!c.bedrun;})[0];}
 function bedRugIdx(r){if(r.split)return Math.max(0,BRUGS.findIndex(function(d){return d.key===(r.splitKey||'split');}));return BRUGS.findIndex(function(d){return d.pattern===r.pattern&&!d.split;});}
@@ -1816,7 +1817,7 @@ function cycleBedRug(){var r=bedRug();if(!r)return;var o=BRUGS[(bedRugIdx(r)+1)%
   items.filter(function(c){return c.bedrun||(c.type==='rug'&&c.x>=320&&c!==r);}).slice().forEach(function(c){removeItem(c.id);});
   if(o.split){
     /* plain desk rug plus a runner along each side of the bed, starting just past the nightstands; doors have a 1.1 in gap so low-pile runners sit out from the bed; the 1.2 in rust shag stays tucked */
-    Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,bcol:o.bcol,round:false,x:354,z:17,rot:0,split:true,splitKey:o.key});buildGroup(r);
+    Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,bcol:o.bcol,round:false,x:o.dx||354,z:17,rot:0,split:true,splitKey:o.key});buildGroup(r);
     var R=o.run;R.zs.forEach(function(zz,ix){var a=addItem({type:'rug',name:R.nm+(ix?' - door side':' - window side'),x:R.x,z:zz,rot:0,w:R.w,d:R.d,h:R.h,color:R.color,pattern:R.pattern,bcol:R.bcol});Object.assign(a,{x:R.x,z:zz,w:R.w,d:R.d,rot:0});a.bedrun=true;buildGroup(a);});
   }else{delete r.split;delete r.splitKey;Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);}
   save();var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);}
