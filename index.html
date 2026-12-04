@@ -1800,13 +1800,20 @@ var BRUGS=[
   {key:'greenmod',label:'Green modern',name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
   {key:'monda',label:'Monda',name:"Monda Moroccan hand woven rug, green (6' x 9', bedroom)",w:72,d:108,h:0.5,color:'#ece5d5',pattern:'monda'},
   {key:'babai',label:'Babai',name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.7,color:'#d8d9cf',pattern:'babai'},
-  {key:'churia',label:'Churia',name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.8,color:'#bba78c',pattern:'churia'}
+  {key:'churia',label:'Churia',name:"Churia bordered wool rug, taupe (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.8,color:'#bba78c',pattern:'churia'},
+  {key:'split',label:'Bedside runners + desk rug',name:"Babai wool rug, green (4' x 6', under the desk)",w:48,d:72,h:0.7,color:'#d8d9cf',pattern:'babai'}
 ];
-function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320;})[0];}
-function bedRugLabel(){var r=bedRug();if(!r)return '';var o=BRUGS.filter(function(d){return d.pattern===r.pattern;})[0];return o?o.label:'';}
-function cycleBedRug(){var r=bedRug();if(!r)return;var i=BRUGS.findIndex(function(d){return d.pattern===r.pattern;}),o=BRUGS[(i+1)%BRUGS.length];
-  Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);save();
-  var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);}
+function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320&&!c.bedrun;})[0];}
+function bedRugIdx(r){if(r.split)return BRUGS.findIndex(function(d){return d.key==='split';});return BRUGS.findIndex(function(d){return d.pattern===r.pattern&&d.key!=='split';});}
+function bedRugLabel(){var r=bedRug();if(!r)return '';var o=BRUGS[bedRugIdx(r)];return o?o.label:'';}
+function cycleBedRug(){var r=bedRug();if(!r)return;var o=BRUGS[(bedRugIdx(r)+1)%BRUGS.length];
+  items.filter(function(c){return c.bedrun;}).slice().forEach(function(c){removeItem(c.id);});
+  if(o.key==='split'){
+    /* small rug under the desk (chair rolls on it) plus a runner along each side of the bed, starting past the nightstands */
+    Object.assign(r,{name:o.name,w:48,d:72,h:o.h,color:o.color,pattern:o.pattern,round:false,x:354,z:17,rot:0,split:true});buildGroup(r);
+    [[-27,'north (window) side'],[56,'south side']].forEach(function(q){var a=addItem({type:'rug',name:"Babai wool runner, green (2' x 5', bedside, "+q[1]+")",x:452,z:q[0],rot:0,w:60,d:24,h:o.h,color:o.color,pattern:o.pattern});a.bedrun=true;buildGroup(a);});
+  }else{delete r.split;Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});buildGroup(r);}
+  save();var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);}
 (function(){var b=document.getElementById('btnBedRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedRug();});setTimeout(function(){var l=bedRugLabel();if(l)b.textContent='Bedroom rug: '+l;},0);}})();
 /* ---------- bedroom 1 wall paint options (Bedroom walls button) ---------- */
 var BPAINT=[{k:'clay',label:'Clay (now)',hex:0x9c7567},{k:'cavern',label:'Cavern Clay',hex:0xac6b53},{k:'redend',label:'Redend Point',hex:0xae8e7e},{k:'abeige',label:'Accessible Beige',hex:0xd1c7b8},{k:'alab',label:'Alabaster',hex:0xedeae0}];
