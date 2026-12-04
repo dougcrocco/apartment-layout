@@ -819,7 +819,7 @@ if(window.__livSkin)window.__livSkin();if(window.__archLine)window.__archLine();
       for(var n=0;n<W*H/3;n++){var r=Math.random();g.fillStyle=r<0.45?'rgba(235,222,198,0.3)':(r<0.85?'rgba(110,88,60,0.2)':'rgba(215,200,172,0.4)');g.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*1.6,1+Math.random()*2.4);}
       var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.rotation=Math.PI/2;t.center.set(0.5,0.5);
       var bm=new THREE.MeshStandardMaterial({color:0xcfc1a7,roughness:1}),mt=new THREE.MeshStandardMaterial({map:t,color:0xd8d0c4,roughness:1});
-      var top=new THREE.Mesh(new THREE.BoxGeometry(RL,1.2,24),[bm,bm,mt,bm,bm,bm]);top.position.set(cx,0.6,rz);top.receiveShadow=true;hrB.add(top);})();
+      var top=new THREE.Mesh(new THREE.BoxGeometry(RL,0.8,24),[bm,bm,mt,bm,bm,bm]); /* 0.8 in pile */top.position.set(cx,0.4,rz);top.receiveShadow=true;hrB.add(top);})();
     var HRUNS=[{key:'beige',label:'Beige shag 2x28'},{key:'alexia',label:'Alexia rust (2 runners)'}];
     function hrSet(k){hrA.visible=(k==='alexia');hrB.visible=(k!=='alexia');var b=document.getElementById('btnHRun');if(b){var o=HRUNS.filter(function(h){return h.key===(k==='alexia'?'alexia':'beige');})[0];b.textContent='Hall runner: '+o.label;}}
     var hk='beige';try{hk=localStorage.getItem('rp_hrun')||'beige';}catch(e){}
