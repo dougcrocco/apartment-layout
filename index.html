@@ -122,6 +122,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnLRug" title="Compare living room rugs">Living rug</button>
     <button class="chip" id="btnSect" title="Compare a sectional with the sofa and daybed">Couch</button>
     <button class="chip" id="btnDaybed" title="Compare daybed upholstery colours">Daybed</button>
+    <button class="chip" id="btnHRun" title="Compare hall runners">Hall runner</button>
     <button class="chip" id="btnHutch" title="Compare dining hutches">Hutch: Current</button>
     <button class="chip" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Dining table</button>
     <button class="chip" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Bedroom rug</button>
@@ -799,14 +800,25 @@ if(window.__livSkin)window.__livSkin();if(window.__archLine)window.__archLine();
       g.fillStyle='rgba(236,229,216,0.9)';g.fillRect(0,0,W,22);g.fillRect(0,H-22,W,22);
       var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.rotation=Math.PI/2;t.center.set(0.5,0.5);return t;}
     var edge=new THREE.MeshStandardMaterial({color:0xe4ddd0,roughness:1}),tasM=new THREE.MeshStandardMaterial({color:0xefe9de,roughness:1});
-    var rw=30,rz=(HZ0+HZ1)/2,pile=1.4;
+    var rw=30,rz=(HZ0+HZ1)/2,pile=1.4,hrA=new THREE.Group(),hrB=new THREE.Group();room.add(hrA);room.add(hrB);
     [[ (130+238)/2, 72 ],[ 285+72, 144 ]].forEach(function(rr2){var cx=rr2[0],RL=rr2[1];
       var mat=new THREE.MeshStandardMaterial({map:shagTex(RL),roughness:1});
       var top=new THREE.Mesh(new THREE.BoxGeometry(RL,pile,rw),[edge,edge,mat,edge,edge,edge]);
-      top.position.set(cx,pile/2,rz);top.receiveShadow=true;room.add(top);
+      top.position.set(cx,pile/2,rz);top.receiveShadow=true;hrA.add(top);
       [-1,1].forEach(function(sx){for(var q=0;q<=13;q++){var tz=rz-rw/2+1.2+q*(rw-2.4)/13,ts=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.25,2.8,5),tasM);
-        ts.rotation.z=Math.PI/2+(Math.random()-0.5)*0.25;ts.rotation.y=(Math.random()-0.5)*0.3;ts.position.set(cx+sx*(RL/2+1.3),0.3,tz);room.add(ts);}});
+        ts.rotation.z=Math.PI/2+(Math.random()-0.5)*0.25;ts.rotation.y=(Math.random()-0.5)*0.3;ts.position.set(cx+sx*(RL/2+1.3),0.3,tz);hrA.add(ts);}});
     });
+    /* option: one solid beige shag runner, 2'6" x 28', centred down the whole hall, bound edges, no pattern */
+    (function(){var RL=336,cx=(HX0+HX1)/2,W=200,H=RL*3,c=mkCanvas(W,H),g=c.getContext('2d');g.fillStyle='#c4b294';g.fillRect(0,0,W,H);
+      for(var n=0;n<W*H/3;n++){var r=Math.random();g.fillStyle=r<0.45?'rgba(235,222,198,0.3)':(r<0.85?'rgba(110,88,60,0.2)':'rgba(215,200,172,0.4)');g.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*1.6,1+Math.random()*2.4);}
+      var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.rotation=Math.PI/2;t.center.set(0.5,0.5);
+      var bm=new THREE.MeshStandardMaterial({color:0xcfc1a7,roughness:1}),mt=new THREE.MeshStandardMaterial({map:t,color:0xd8d0c4,roughness:1});
+      var top=new THREE.Mesh(new THREE.BoxGeometry(RL,1.6,rw),[bm,bm,mt,bm,bm,bm]);top.position.set(cx,0.8,rz);top.receiveShadow=true;hrB.add(top);})();
+    var HRUNS=[{key:'beige',label:'Beige shag 28 ft'},{key:'alexia',label:'Alexia rust (2 runners)'}];
+    function hrSet(k){hrA.visible=(k==='alexia');hrB.visible=(k!=='alexia');var b=document.getElementById('btnHRun');if(b){var o=HRUNS.filter(function(h){return h.key===(k==='alexia'?'alexia':'beige');})[0];b.textContent='Hall runner: '+o.label;}}
+    var hk='beige';try{hk=localStorage.getItem('rp_hrun')||'beige';}catch(e){}
+    setTimeout(function(){hrSet(hk);var b=document.getElementById('btnHRun');if(b)b.addEventListener('click',function(e){e.preventDefault();hk=hk==='alexia'?'beige':'alexia';try{localStorage.setItem('rp_hrun',hk);}catch(e2){}hrSet(hk);});},0);
+    hrSet(hk);
   })();
   var hn2=makeWall(466-402,[],6,creamMat);hn2.position.set(402,0,HZ0-6);room.add(hn2);
   var hs=makeWall(HX1-136,[],6,creamMat);hs.position.set(136,0,HZ1);room.add(hs);
