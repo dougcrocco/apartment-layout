@@ -1256,7 +1256,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     var wm=new THREE.MeshStandardMaterial({color:0x7a4a28,roughness:0.55});[-W/2+1.2,-W/2+13,W/2-13,W/2-1.2].forEach(function(o){var l=new THREE.Mesh(new THREE.BoxGeometry(2.2,py+ph-2,1.8),wm);l.position.set(hx+0.4,(py+ph-2)/2,cz+o);l.castShadow=true;bedG.add(l);});
   })();
   /* your two 22 in nightstands, one each side of the bed against the east wall: walnut box frame (the walnut ones you plan to get), one recessed drawer with a small wood bar pull, four tapered splayed legs (front faces -x) */
-  [-10,79].forEach(function(nz){ /* window-side one centred in the 30 in between the bed and the window wall */
+  [-10,82].forEach(function(nz){ /* both sit 4 in off the bed; the window-side one is centred in the 30 in to the window wall */
     var nx=RX1-8,w=22,d=14,h=24,lg=12,ch=h-lg,t=0.9,oak='#6b3f24',oak2='#7a4a2a',om=new THREE.MeshStandardMaterial({color:0x5a341d,roughness:0.6});
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s2){var l=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.4,lg+0.6,12),om);l.position.set(nx+s2[0]*(d/2-2),(lg+0.6)/2,nz+s2[1]*(w/2-2));l.rotation.z=-s2[0]*0.1;l.rotation.x=s2[1]*0.1;l.castShadow=true;bedG.add(l);});
     B(bedG,d,t,w,oak,nx,h-t,nz,{roughness:0.55});B(bedG,d,t,w,oak,nx,lg,nz,{roughness:0.55});
