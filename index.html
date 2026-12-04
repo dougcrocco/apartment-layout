@@ -1204,7 +1204,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
   [411.75,502.25].forEach(function(cx){
     frameZ(cx,24,35.5,56,-24);sky(38,58,cx,52,-28);
     /* valance only (no curtains): a 6 in gathered cream valance across the top of each window */
-    valance(room,44,6,cx,88.4,RZ0+0.4,3.5,0);
+    valance(room,44,6,cx,84.5,RZ0+0.6,3.5,0);
   });
   B(room,14.4,58,0.8,'#1e1a1a',457,22,RZ0+0.4);B(room,12,54,0.4,'#dfe3e6',457,24,RZ0+0.9,{metalness:0.25,roughness:0.04});
   /* portable AC by the window removed (no longer in the room) */
@@ -1512,7 +1512,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     /* valances only, no curtains */
     var nx=X0+28,ez=(DZ0+DZ1)/2-12;
     /* gathered valances over both windows, covering the rods */
-    valance(room,52,6,nx,88.4,Z0+0.2,3.5,0);valance(room,52,6,X1-0.2,88.4,ez,3.5,-Math.PI/2);
+    valance(room,52,6,nx,84.5,Z0+0.4,3.5,0);valance(room,52,6,X1-0.4,84.5,ez,3.5,-Math.PI/2);
   })();
   /* ceiling fan with light, centred in the room */
   (function(){
