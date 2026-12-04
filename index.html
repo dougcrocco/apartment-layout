@@ -1267,10 +1267,10 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     var lx=nx+1.5,sh=corkLamp(bedG,lx,h,nz);
     /* bedside lamp comes on at night: glowing shade + warm light */
     fxAdd({mat:sh.material,e:0xffc27a,ei:0.75});nightLight(bedG,lx,h+12.5,nz,0xffd29a,0.5,150);
-    /* round wireless charging pad on the closet-side nightstand, at the front corner nearest the bed */
-    if(nz>40){var cpm=new THREE.MeshStandardMaterial({color:0xe9e6e0,roughness:0.6}),cp=new THREE.Mesh(new THREE.CylinderGeometry(2,2.1,0.45,32),cpm);cp.position.set(nx-3.5,h+0.23,nz-6.5);bedG.add(cp);
-      var ring=new THREE.Mesh(new THREE.TorusGeometry(1.2,0.08,6,32),new THREE.MeshBasicMaterial({color:0x9fd6ff}));ring.rotation.x=Math.PI/2;ring.position.set(nx-3.5,h+0.47,nz-6.5);bedG.add(ring);
-      var cb=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,6,6),new THREE.MeshStandardMaterial({color:0xe9e6e0}));cb.rotation.z=Math.PI/2;cb.position.set(nx-0.5,h+0.12,nz-6.5);bedG.add(cb);}
+    /* round wireless charging pad on the closet-side nightstand */
+    if(nz>40){var cpm=new THREE.MeshStandardMaterial({color:0x1b1b1c,roughness:0.55}),cp=new THREE.Mesh(new THREE.CylinderGeometry(2,2.1,0.45,32),cpm);cp.position.set(nx+3.5,h+0.23,nz-7);bedG.add(cp); /* black charging pad, back corner by the wall, bed side */
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(1.2,0.08,6,32),new THREE.MeshBasicMaterial({color:0x9fd6ff}));ring.rotation.x=Math.PI/2;ring.position.set(nx+3.5,h+0.47,nz-7);bedG.add(ring);
+      var cb=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,2,6),new THREE.MeshStandardMaterial({color:0x1b1b1c}));cb.rotation.z=Math.PI/2;cb.position.set(nx+6.3,h+0.12,nz-7);bedG.add(cb);}
   });B(room,0.8,8,14,'#f2eee4',541.6,3,98);B(room,0.4,6,12,'#3a3a3a',541.3,4,98);
   var zr=tex(512,440,function(g,w,h){/* oatmeal wool with a soft olive diamond lattice, rust dot at each crossing, olive border */
     g.fillStyle='#d6c9ae';g.fillRect(0,0,w,h);
