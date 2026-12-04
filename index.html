@@ -1267,6 +1267,10 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     var lx=nx+1.5,sh=corkLamp(bedG,lx,h,nz);
     /* bedside lamp comes on at night: glowing shade + warm light */
     fxAdd({mat:sh.material,e:0xffc27a,ei:0.75});nightLight(bedG,lx,h+12.5,nz,0xffd29a,0.5,150);
+    /* round wireless charging pad on the closet-side nightstand, at the front corner nearest the bed */
+    if(nz>40){var cpm=new THREE.MeshStandardMaterial({color:0xe9e6e0,roughness:0.6}),cp=new THREE.Mesh(new THREE.CylinderGeometry(2,2.1,0.45,32),cpm);cp.position.set(nx-3.5,h+0.23,nz-6.5);bedG.add(cp);
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(1.2,0.08,6,32),new THREE.MeshBasicMaterial({color:0x9fd6ff}));ring.rotation.x=Math.PI/2;ring.position.set(nx-3.5,h+0.47,nz-6.5);bedG.add(ring);
+      var cb=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,6,6),new THREE.MeshStandardMaterial({color:0xe9e6e0}));cb.rotation.z=Math.PI/2;cb.position.set(nx-0.5,h+0.12,nz-6.5);bedG.add(cb);}
   });B(room,0.8,8,14,'#f2eee4',541.6,3,98);B(room,0.4,6,12,'#3a3a3a',541.3,4,98);
   var zr=tex(512,440,function(g,w,h){/* oatmeal wool with a soft olive diamond lattice, rust dot at each crossing, olive border */
     g.fillStyle='#d6c9ae';g.fillRect(0,0,w,h);
@@ -1808,7 +1812,8 @@ var BRUGS=[
   {key:'splitOlive',split:1,label:'Olive runners by bed + desk rug',name:"Plain oatmeal flatweave rug (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'solid',run:{nm:"Plain soft olive low-pile runner (2' x 4')",w:48,d:24,h:0.6,x:457,zs:[-27,65],color:'#878a5c',pattern:'solid'}},
   {key:'splitDBB',split:1,label:'Oatmeal + brown double border',name:"Oatmeal rug with a thin brown double border (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'dborder',bcol:'#6b4a30',run:{nm:"Oatmeal runner with a thin brown double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,65],color:'#cbbb9f',pattern:'dborder',bcol:'#6b4a30'}},
   {key:'splitDBO',split:1,label:'Oatmeal + olive double border',name:"Oatmeal rug with a thin olive double border (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'dborder',bcol:'#6d7046',run:{nm:"Oatmeal runner with a thin olive double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,65],color:'#cbbb9f',pattern:'dborder',bcol:'#6d7046'}},
-  {key:'splitDBB68',split:1,label:'Brown double border + 6x8 desk rug',name:"Oatmeal rug with a thin brown double border (6' x 8', desk area)",w:72,d:96,h:0.4,dx:364,color:'#cdbfa6',pattern:'dborder',bcol:'#6b4a30',run:{nm:"Oatmeal runner with a thin brown double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,65],color:'#cbbb9f',pattern:'dborder',bcol:'#6b4a30'}}
+  {key:'splitDBB68',split:1,label:'Brown double border + 6x8 desk rug',name:"Oatmeal rug with a thin brown double border (6' x 8', desk area)",w:72,d:96,h:0.4,dx:364,color:'#cdbfa6',pattern:'dborder',bcol:'#6b4a30',run:{nm:"Oatmeal runner with a thin brown double border (2' x 4')",w:48,d:24,h:0.5,x:457,zs:[-27,65],color:'#cbbb9f',pattern:'dborder',bcol:'#6b4a30'}},
+  {key:'splitFur',split:1,label:'Faux fur bedsides + bordered desk rug',name:"Oatmeal rug with a thin brown double border (4' x 6', under the desk)",w:48,d:72,h:0.4,color:'#cdbfa6',pattern:'dborder',bcol:'#6b4a30',run:{nm:"Faux sheepskin / faux fur bedside rug, ivory (2' x 4')",w:48,d:24,h:1.8,x:457,zs:[-27,65],color:'#eee6d8',pattern:'fur'}}
 ];
 function bedRug(){return items.filter(function(c){return c.type==='rug'&&c.x>=320&&!c.bedrun;})[0];}
 function bedRugIdx(r){if(r.split)return Math.max(0,BRUGS.findIndex(function(d){return d.key===(r.splitKey||'split');}));return BRUGS.findIndex(function(d){return d.pattern===r.pattern&&!d.split;});}
@@ -2004,6 +2009,21 @@ var BUILD={
       for(var q=0;q<20000;q++){x.fillStyle=rr()<0.5?'rgba(255,252,246,0.18)':'rgba(80,65,50,0.08)';x.fillRect(rr()*Wc,rr()*Hc,1+rr()*2,1);}
       var tg=new THREE.CanvasTexture(c);tg.anisotropy=8;var sg=new THREE.MeshStandardMaterial({color:0xcfc4b0,roughness:1});
       var rg=new THREE.Mesh(new THREE.BoxGeometry(it.w,hg,it.d),[sg,sg,new THREE.MeshStandardMaterial({map:tg,color:0xc9c4bb,roughness:1}),sg,sg,sg]);rg.position.y=hg/2;rg.receiveShadow=true;g.add(rg);
+      return g;}
+    if(it.pattern==='fur'){
+      /* faux sheepskin / faux fur bedside rug: deep ivory pile with soft rounded corners and a wispy fringe of longer fibres round the edge */
+      var hf=Math.max(1,it.h),k=10,Wc=Math.round(it.w*k),Hc=Math.round(it.d*k),c=mkCanvas(Wc,Hc),x=c.getContext('2d'),rr=rng(7131),fc=it.color||'#eee6d8';
+      x.fillStyle=fc;x.fillRect(0,0,Wc,Hc);
+      for(var q=0;q<Wc*Hc/6;q++){var px=rr()*Wc,py=rr()*Hc,a=rr()*Math.PI*2,l=4+rr()*14;x.strokeStyle=rr()<0.55?'rgba(255,253,248,0.35)':'rgba(120,100,75,0.16)';x.lineWidth=1+rr()*1.4;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a)*l*0.6+3,py+Math.sin(a)*l*0.6,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke();}
+      for(var q2=0;q2<160;q2++){var gx=rr()*Wc,gy=rr()*Hc,gr=x.createRadialGradient(gx,gy,1,gx,gy,20+rr()*30);gr.addColorStop(0,'rgba(90,70,45,0.08)');gr.addColorStop(1,'rgba(90,70,45,0)');x.fillStyle=gr;x.fillRect(gx-50,gy-50,100,100);}
+      var tf=new THREE.CanvasTexture(c);tf.anisotropy=8;var fm=new THREE.MeshStandardMaterial({map:tf,roughness:1}),fs=new THREE.MeshStandardMaterial({color:fc,roughness:1});
+      var hw=it.w/2,hd=it.d/2,r=Math.min(hw,hd)*0.45,sh=new THREE.Shape();sh.moveTo(-hw+r,-hd);sh.lineTo(hw-r,-hd);sh.quadraticCurveTo(hw,-hd,hw,-hd+r);sh.lineTo(hw,hd-r);sh.quadraticCurveTo(hw,hd,hw-r,hd);sh.lineTo(-hw+r,hd);sh.quadraticCurveTo(-hw,hd,-hw,hd-r);sh.lineTo(-hw,-hd+r);sh.quadraticCurveTo(-hw,-hd,-hw+r,-hd);
+      var geo=new THREE.ExtrudeGeometry(sh,{depth:hf-0.8,bevelEnabled:true,bevelThickness:0.4,bevelSize:0.9,bevelSegments:5,curveSegments:14});
+      var uv=geo.attributes.uv,ps=geo.attributes.position;for(var i=0;i<uv.count;i++){uv.setXY(i,(ps.getX(i)+hw)/it.w,(ps.getY(i)+hd)/it.d);}
+      var fb=new THREE.Mesh(geo,[fm,fs]);fb.rotation.x=-Math.PI/2;fb.position.y=0.4;fb.receiveShadow=true;fb.castShadow=true;g.add(fb);
+      /* wispy fringe */
+      var wm=new THREE.MeshStandardMaterial({color:fc,roughness:1});var pts=sh.getSpacedPoints(90);
+      pts.forEach(function(pt,ix){if(ix%1)return;var t=new THREE.Mesh(new THREE.ConeGeometry(0.7,1.1+rr()*0.8,5),wm);var a=Math.atan2(pt.y,pt.x);t.position.set(pt.x*1.03,hf*0.55,-pt.y*1.03);t.rotation.z=-Math.PI/2+0.25;t.rotation.y=a+(rr()-0.5)*0.6;g.add(t);});
       return g;}
     if(it.pattern==='dborder'){
       /* plain oatmeal low-pile rug with a thin tone-on-tone double border (outer line 2 in in, inner line 3.5 in in) */
