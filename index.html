@@ -123,6 +123,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
     <button class="chip" id="btnSect" title="Compare a sectional with the sofa and daybed">Couch</button>
     <button class="chip" id="btnDaybed" title="Compare daybed upholstery colours">Daybed</button>
     <button class="chip" id="btnDbRun" title="Rust runner under the daybed on/off">Daybed runner</button>
+    <button class="chip" id="btnLDesk" title="Compare living-room desks">Living desk</button>
     <button class="chip" id="btnHRun" title="Compare hall runners">Hall runner</button>
     <button class="chip" id="btnHutch" title="Compare dining hutches">Hutch: Current</button>
     <button class="chip" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Dining table</button>
@@ -1788,6 +1789,14 @@ function dbRun(){return items.filter(function(c){return c.dbrun;})[0];}
 function toggleDbRun(){var r=dbRun();if(r){removeItem(r.id);}else{r=addItem({type:'rug',name:"Alexia Diamond Tasseled runner, rust (2'6\" x 6', under the daybed)",x:-208,z:47.5,rot:Math.PI/2,w:72,d:30,h:1.2,color:'#ece5d8',pattern:'alexia'});Object.assign(r,{x:-208,z:47.5,rot:Math.PI/2,w:72,d:30});r.dbrun=true;buildGroup(r);}
   save();var b=document.getElementById('btnDbRun');if(b)b.textContent='Daybed runner: '+(dbRun()?'Rust Alexia':'None');}
 (function(){var b=document.getElementById('btnDbRun');if(b){b.addEventListener('click',function(e){e.preventDefault();toggleDbRun();});setTimeout(function(){b.textContent='Daybed runner: '+(dbRun()?'Rust Alexia':'None');},0);}})();
+
+/* living-room desk options (Living desk button) */
+var LDESKS=[{key:'bed',label:'Walnut (same as bedroom)',set:{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed',x:-19}},
+  {key:'chromex',label:'Walnut + chrome X 48x24',set:{name:'Walnut desk with two drawers on chrome X legs (48 x 24)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20}}];
+function livDesk(){return items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];}
+function ldIdx(){var d=livDesk();if(!d)return 0;var i=LDESKS.findIndex(function(o){return o.set.style===d.style;});return i<0?0:i;}
+function cycleLDesk(){var d=livDesk();if(!d)return;var o=LDESKS[(ldIdx()+1)%LDESKS.length];Object.assign(d,o.set);clampItem(d);buildGroup(d);save();var b=document.getElementById('btnLDesk');if(b)b.textContent='Living desk: '+o.label;toast(o.set.name);}
+(function(){var b=document.getElementById('btnLDesk');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleLDesk();});setTimeout(function(){b.textContent='Living desk: '+LDESKS[ldIdx()].label;},0);}})();
 /* ---------- dining hutch options (Hutch button) ---------- */
 var HUTCHES=[{k:'cur',label:'Current',set:{style:'',w:40,d:16,h:72,name:'Walnut hutch (dining)'}},{k:'glass50',label:'Walnut glass 50',set:{style:'glass50',w:50,d:16.5,h:74,name:'Walnut china hutch with glass doors (50 x 74 x 16.5)'}}];
 function diningHutch(){return items.filter(function(c){return c.type==='hutch'&&c.x>0&&c.x<130;})[0];}
@@ -3086,6 +3095,17 @@ BUILD.arclamp=function(it){
   return g;
 };
 BUILD.desk=function(it){
+  if(it.style==='chromex'){ /* walnut veneer box-top desk with two flush drawers on polished chrome X legs (48 x 24) - front faces +z */
+    var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),bh=5.5,wv=woodMat('#9a5a2e',0.4),chr=new THREE.MeshStandardMaterial({color:0xe6e8ea,metalness:0.45,roughness:0.18});
+    var tb=new THREE.Mesh(new THREE.BoxGeometry(w,bh,d),wv);tb.position.y=h-bh/2;tb.castShadow=true;g.add(tb);
+    var dw=(w-4)/2;[-1,1].forEach(function(s){B(g,dw-0.6,bh-1.4,0.3,'#a5653a',s*(dw/2+0.3),h-bh+0.7,d/2+0.05,{roughness:0.45});});
+    B(g,w-2.6,0.25,0.35,'#5a3418',0,h-bh+0.55,d/2+0.12,{roughness:0.6}); /* finger-pull shadow line under the drawers */
+    function strut(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.sqrt(dx*dx+dy*dy+dz*dz),m=new THREE.Mesh(new THREE.BoxGeometry(2.2,L,0.6),chr);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L));m.castShadow=true;g.add(m);}
+    var yt=h-bh;[-1,1].forEach(function(s){var lx=s*(w/2-7);
+      strut([lx,yt,-d/2+1.5],[lx,0.3,d/2-1.5]);strut([lx,yt,d/2-1.5],[lx,0.3,-d/2+1.5]);
+      var ft=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.6,d-2),chr);ft.position.set(lx,0.3,0);g.add(ft);
+      var tp=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.6,d-2),chr);tp.position.set(lx,yt-0.3,0);g.add(tp);});
+    return g;}
   if(it.style==='bed'){ /* same desk as bedroom 1: 48 x 22 walnut, two side drawers with long brass bar pulls, slim centre drawer with two brass knobs, splayed tapered legs with side and back stretchers; front faces +z */
     var w=it.w,d=it.d,g=new THREE.Group(),fz=d/2,wd='#8e4f26',wd2='#9a5a2c',wm=new THREE.MeshStandardMaterial({color:0x8e4f26,roughness:0.45}),brass={metalness:0.7,roughness:0.3};
     function tleg(x,z,len,ax,az){var l=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.5,len,12),wm);l.position.set(x,len/2,z);l.rotation.x=ax;l.rotation.z=az;l.castShadow=true;g.add(l);}
