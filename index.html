@@ -1338,7 +1338,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     rail(w-6.8,dx-d/2+4,8.5,dz,true);
     /* desk toggle (Bedroom desk button): A = this walnut desk, B = the $100 walnut desk on chrome legs, back to the same wall */
     (function(){var gA=new THREE.Group();room.children.slice(_bdn0).forEach(function(m){gA.add(m);});room.add(gA);
-      window.__bdesk={a:gA,mk:function(k){var gB=k==='onedrawer'?BUILD.desk({type:'desk',style:'onedrawer',w:47,d:18,h:30,color:'#b06a32'}):k==='mcm'?BUILD.desk({type:'desk',style:'mcm',w:56,d:24,h:30,color:'#8e4f26',noLamp:true}):BUILD.desk({type:'desk',style:'chromex',w:48,d:24,h:30,color:'#9a5a2e'});gB.rotation.y=Math.PI/2;gB.position.set(RX0+0.5+(k==='onedrawer'?9:12),0,dz);room.add(gB);return gB;}};})();
+      window.__bdesk={a:gA,mk:function(k){var gB=k==='wemc'?BUILD.desk({type:'desk',style:'wemc',w:51,d:24,h:30,paint:'grosse'}):k==='onedrawer'?BUILD.desk({type:'desk',style:'onedrawer',w:47,d:18,h:30,color:'#b06a32'}):k==='mcm'?BUILD.desk({type:'desk',style:'mcm',w:56,d:24,h:30,color:'#8e4f26',noLamp:true}):BUILD.desk({type:'desk',style:'chromex',w:48,d:24,h:30,color:'#9a5a2e'});gB.rotation.y=Math.PI/2;gB.position.set(RX0+0.5+(k==='onedrawer'?9:12),0,dz);room.add(gB);return gB;}};})();
     /* lamp and a few things on top */
     /* one of your cork-and-chrome lamps; on at night: glowing shade and a warm pool of light on the desk */
     /* small low-profile mushroom desk lamp (about 12 in tall): brass base and stem, white opal dome; glows at night */
@@ -1774,7 +1774,7 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 (function(){var st={living:true};try{st=JSON.parse(localStorage.getItem('rp_acc')||'{"living":true}');}catch(e){}
   document.querySelectorAll('.acc').forEach(function(d){var k=d.getAttribute('data-k');d.open=!!st[k];
     d.addEventListener('toggle',function(){st[k]=d.open;try{localStorage.setItem('rp_acc',JSON.stringify(st));}catch(e){}});});})();
-(function(){var BD=[{k:'bed',l:'Walnut (current)'},{k:'chromex',l:'Walnut + chrome legs ($100)'},{k:'mcm',l:'MCM double pedestal 56" (3 drawers each side)'},{k:'onedrawer',l:'Honey one-drawer 47x18'}];
+(function(){var BD=[{k:'bed',l:'Walnut (current)'},{k:'chromex',l:'Walnut + chrome legs ($100)'},{k:'mcm',l:'MCM double pedestal 56" (3 drawers each side)'},{k:'onedrawer',l:'Honey one-drawer 47x18'},{k:'wemc',l:'Mid-century 51x24, Katharina Grosse spray paint'}];
   function cur(){var k='bed';try{k=localStorage.getItem('rp_bdesk')||'bed';}catch(e){}return BD.some(function(o){return o.k===k;})?k:'bed';}
   function apply(k){var d=window.__bdesk;if(d){d.g=d.g||{};if(k!=='bed'&&!d.g[k])d.g[k]=d.mk(k);d.a.visible=(k==='bed');Object.keys(d.g).forEach(function(q){d.g[q].visible=(q===k);});}var b=document.getElementById('btnBDesk');if(b)b.textContent='Desk: '+(BD.filter(function(o){return o.k===k;})[0]||BD[0]).l;}
   var b=document.getElementById('btnBDesk');if(b)b.addEventListener('click',function(e){e.preventDefault();var i=BD.findIndex(function(o){return o.k===cur();}),k=BD[(i+1)%BD.length].k;try{localStorage.setItem('rp_bdesk',k);}catch(err){}apply(k);});
@@ -1843,7 +1843,8 @@ function toggleDbRun(){var r=dbRun();if(r){removeItem(r.id);}else{r=addItem({typ
 var LDESKS=[{key:'bed',label:'Walnut (bedroom style)',set:{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed',x:-19}},
   {key:'chromex',label:'Walnut + chrome legs 48x24 ($100)',set:{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20}},
   {key:'mcm',label:'MCM double pedestal 56" (3 drawers each side)',set:{name:'Mid-century walnut double-pedestal desk (56 x 24, three drawers each side)',w:56,d:24,h:30,color:'#8e4f26',style:'mcm',x:-20}},
-  {key:'onedrawer',label:'Honey one-drawer 47x18',set:{name:'Honey-toned one-drawer desk on tapered legs (47 x 18, 30 high)',w:47,d:18,h:30,color:'#b06a32',style:'onedrawer',x:-17}}];
+  {key:'onedrawer',label:'Honey one-drawer 47x18',set:{name:'Honey-toned one-drawer desk on tapered legs (47 x 18, 30 high)',w:47,d:18,h:30,color:'#b06a32',style:'onedrawer',x:-17}},
+  {key:'wemc',label:'Mid-century 51x24, Katharina Grosse spray paint',set:{name:'Mid-century desk 51 x 24, sprayed in the manner of Katharina Grosse',w:51,d:24,h:30,color:'#ece8de',style:'wemc',paint:'grosse',x:-20}}];
 function livDesk(){return items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];}
 function ldIdx(){var d=livDesk();if(!d)return 0;var i=LDESKS.findIndex(function(o){return o.set.style===d.style;});return i<0?0:i;}
 function cycleLDesk(){var d=livDesk();if(!d)return;var o=LDESKS[(ldIdx()+1)%LDESKS.length];Object.assign(d,o.set);clampItem(d);buildGroup(d);save();var b=document.getElementById('btnLDesk');if(b)b.textContent='Desk: '+o.label;toast(o.set.name);}
@@ -3145,6 +3146,28 @@ BUILD.arclamp=function(it){
   var pl=new THREE.PointLight(0xffe0b0,0.55,200,1.3);pl.position.set(0,h*0.84-10,reach);g.add(pl);
   return g;
 };
+function grosseTex(){ /* spray-gun colour fields in the manner of Katharina Grosse: big soft overlapping blooms of fluorescent pink, orange, yellow, green, violet and blue, broad diagonal sweeps, a few hard stencil edges and overspray speckle */
+  if(grosseTex.t)return grosseTex.t;var S=1024,c=mkCanvas(S,S),x=c.getContext('2d'),r=rng(4711);
+  x.fillStyle='#f3efe6';x.fillRect(0,0,S,S);
+  var cols=['#ff2d8a','#ff6a00','#ffd400','#16c45b','#2448ff','#a100ff','#ff1f3d','#00b7d6'];
+  function bloom(cx,cy,rad,col,a){var gr=x.createRadialGradient(cx,cy,0,cx,cy,rad);gr.addColorStop(0,col);gr.addColorStop(0.55,col);gr.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=gr;x.beginPath();x.arc(cx,cy,rad,0,Math.PI*2);x.fill();x.globalAlpha=1;}
+  for(var i=0;i<15;i++)bloom(r()*S,r()*S,140+r()*300,cols[i%cols.length],0.5+r()*0.4);
+  /* broad sweeping passes of the spray gun */
+  for(var k=0;k<5;k++){x.save();x.translate(S/2,S/2);x.rotate(-0.7+r()*1.4);var col=cols[Math.floor(r()*cols.length)],y0=(r()-0.5)*S*0.9,bw=60+r()*110;
+    var lg=x.createLinearGradient(0,y0-bw,0,y0+bw);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(0.5,col);lg.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=0.75;x.fillStyle=lg;x.fillRect(-S,y0-bw,2*S,2*bw);x.restore();}
+  x.globalAlpha=1;
+  /* hard stencil edges: a couple of sharp-edged fields sprayed against a mask */
+  for(var m=0;m<3;m++){x.save();x.beginPath();var px=r()*S,py=r()*S;x.moveTo(px,py);for(var v=0;v<4;v++)x.lineTo(px+(r()-0.3)*520,py+(r()-0.3)*520);x.closePath();x.clip();bloom(px+120,py+120,380,cols[Math.floor(r()*cols.length)],0.92);x.restore();}
+  /* overspray speckle */
+  for(var p=0;p<9000;p++){x.globalAlpha=0.25+r()*0.5;x.fillStyle=cols[Math.floor(r()*cols.length)];var rr=r()*1.8+0.3;x.beginPath();x.arc(r()*S,r()*S,rr,0,Math.PI*2);x.fill();}
+  x.globalAlpha=1;var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;grosseTex.t=t;return t;}
+function grosseUV(g,w,h,d){ /* re-map UVs from each vertex's position on the piece, so the spray runs continuously across edges and from one part to the next */
+  g.updateMatrixWorld(true);var inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
+  g.traverse(function(o){if(!o.isMesh||!o.material||o.material.map!==grosseTex.t)return;var geo=o.geometry=o.geometry.clone(),P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv;if(!U||!N)return;
+    var M=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(M);
+    for(var i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(M);n.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();var ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z),u,vv;
+      if(ay>=ax&&ay>=az){u=v.x/w+0.5;vv=v.z/d*0.47+0.5;}else if(az>=ax){u=v.x/w+0.5;vv=v.y/h*0.6+0.2;}else{u=(n.x>0?1.05:-0.05)+v.z/d*0.47*(n.x>0?1:-1);vv=v.y/h*0.6+0.2;}
+      U.setXY(i,u*0.95,vv);}U.needsUpdate=true;});}
 function chromeEnv(){ /* tiny fake room reflection so polished chrome reads as mirror-bright: warm wood floor below, cream walls with a bright window band, white ceiling */
   if(chromeEnv.t)return chromeEnv.t;var faces=[];for(var i=0;i<6;i++){var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');
     if(i===2){x.fillStyle='#f4f4f4';x.fillRect(0,0,64,64);}else if(i===3){x.fillStyle='#6f655c';x.fillRect(0,0,64,64);}
@@ -3152,6 +3175,21 @@ function chromeEnv(){ /* tiny fake room reflection so polished chrome reads as m
     faces.push(c);}
   var t=new THREE.CubeTexture(faces);t.needsUpdate=true;chromeEnv.t=t;return t;}
 BUILD.desk=function(it){
+  if(it.style==='wemc'){ /* West Elm-style mid-century desk from the listing photos: 51 x 24, 30 high. Two drawer boxes at the ends (dark bar pulls, drawer faces set into a frame), a thin top bridging them over a shallower recessed centre drawer with a small knob, four round tapered splayed legs under the boxes, flat side stretchers and a back stretcher. it.paint==='grosse': the whole piece is sprayed in the manner of Katharina Grosse - saturated, overlapping spray-gun colour fields that sweep across every surface and ignore edges, with a few hard stencil-cut edges and overspray speckle. Front faces +z */
+    var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),painted=it.paint==='grosse';
+    var base=painted?new THREE.MeshStandardMaterial({map:grosseTex(),roughness:0.55}):new THREE.MeshStandardMaterial({color:0xece8de,roughness:0.55});
+    var inner=painted?base:new THREE.MeshStandardMaterial({color:0xe2ddd2,roughness:0.6});
+    var bw=13,bh=7,by=h-bh,bx=w/2-bw/2;
+    [-1,1].forEach(function(s){var x=s*bx;BM(g,bw,bh,d,base,x,by,0);
+      BM(g,bw-2.4,bh-2.2,0.6,inner,x,by+1.1,d/2-0.1);
+      B(g,7,0.45,0.45,'#2a2622',x,by+bh/2,d/2+0.7,{metalness:0.4,roughness:0.4});B(g,0.4,0.4,0.9,'#2a2622',x-3.2,by+bh/2,d/2+0.25,{});B(g,0.4,0.4,0.9,'#2a2622',x+3.2,by+bh/2,d/2+0.25,{});});
+    var cw=w-2*bw;BM(g,cw,1.3,d,base,0,h-1.3,0);
+    BM(g,cw-1,3.6,d-2,base,0,h-1.3-3.6,-1);BM(g,cw-3,3,0.5,inner,0,h-1.3-3.3,d/2-1.7);
+    var kb=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,10),new THREE.MeshStandardMaterial({color:0x2a2622,roughness:0.4}));kb.position.set(0,h-1.3-1.8,d/2-1.2);g.add(kb);
+    var LL=by+0.4;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.0,0.55,LL,14),base);l.position.set(q[0]*(w/2-3.2),LL/2,q[1]*(d/2-3));l.rotation.z=-q[0]*0.05;l.rotation.x=q[1]*0.05;l.castShadow=true;g.add(l);});
+    [-1,1].forEach(function(s){BM(g,0.9,1.6,d-6,base,s*(w/2-3.4),8.2,0);});BM(g,w-7,1.6,0.9,base,0,8.2,-(d/2-3.2));
+    if(painted)grosseUV(g,w,h,d);
+    return g;}
   if(it.style==='onedrawer'){ /* listing photo: 47 x 18 top, 30 high, honey-toned wood. Thin slightly overhanging top, a 4" apron with one wide centred drawer and a small round brushed-nickel knob, four round tapered legs splayed a touch, joined by thin round side stretchers and one long back stretcher about 9" up. Front faces +z */
     var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),col=it.color||'#b06a32',wm=woodMat(col,0.42),lm=new THREE.MeshStandardMaterial({color:new THREE.Color(col),roughness:0.45});
     BM(g,w,0.8,d,wm,0,h-0.8,0);
