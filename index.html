@@ -1832,7 +1832,7 @@ function toggleDbRun(){var r=dbRun();if(r){removeItem(r.id);}else{r=addItem({typ
 
 /* living-room desk options (Living desk button) */
 var LDESKS=[{key:'bed',label:'Walnut (same as bedroom)',set:{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed',x:-19}},
-  {key:'chromex',label:'Walnut + chrome X 48x24',set:{name:'Walnut desk with two drawers on chrome X legs (48 x 24)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20}}];
+  {key:'chromex',label:'Walnut + chrome legs 48x24 ($100)',set:{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20}}];
 function livDesk(){return items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];}
 function ldIdx(){var d=livDesk();if(!d)return 0;var i=LDESKS.findIndex(function(o){return o.set.style===d.style;});return i<0?0:i;}
 function cycleLDesk(){var d=livDesk();if(!d)return;var o=LDESKS[(ldIdx()+1)%LDESKS.length];Object.assign(d,o.set);clampItem(d);buildGroup(d);save();var b=document.getElementById('btnLDesk');if(b)b.textContent='Living desk: '+o.label;toast(o.set.name);}
@@ -3609,7 +3609,7 @@ var PRESET=[
   {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
-  {type:'desk',name:'Walnut desk (same as bedroom)',x:-19,z:-2,rot:-Math.PI/2,w:48,d:22,h:30,color:'#8e4f26',style:'bed'},
+  {type:'desk',name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',x:-20,z:-2,rot:-Math.PI/2,w:48,d:24,h:30,color:'#9a5a2e',style:'chromex'},
   {type:'mcmchair',name:'Desk chair',x:-21,z:-2,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
   {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:121.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',art:true},
   /* living room */
@@ -4528,6 +4528,7 @@ try{if(!localStorage.getItem('rp_daybed_black')){localStorage.setItem('rp_daybed
 try{if(!localStorage.getItem('rp_daybed_barca')){localStorage.setItem('rp_daybed_barca','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#c39a64';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_gondola')){localStorage.setItem('rp_gondola','1');items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x>=-4)return;if(c.type==='leathersofa'){c.hidden=true;c.w=84;buildGroup(c);}else if(c.type==='daybed'||(c.type==='plant'&&/end of the sofa/i.test(c.name))){delete c.hidden;buildGroup(c);}else if(c.type==='noguchi'){c.x=-118.5;c.z=64;buildGroup(c);}});var _g=addItem({type:'gondola',name:'MCM handcrafted gondola sofa, walnut + charcoal (90 x 32 x 30)',x:-118.5,z:5,rot:0,w:90,d:32,h:30,color:'#7a4626'});_g.couchAdd=true;save();}}catch(e){}
 try{if(!localStorage.getItem('rp_couch_orig')){localStorage.setItem('rp_couch_orig','1');items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x>=-4)return;if(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the (sofa|couch)/i.test(c.name))){delete c.hidden;if(c.type==='leathersofa')c.w=84;buildGroup(c);}else if(c.type==='noguchi'){c.x=-118.5;c.z=64;buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_ldesk_chromex')){localStorage.setItem('rp_ldesk_chromex','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20});clampItem(_ld);buildGroup(_ld);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
@@ -4547,7 +4548,7 @@ try{if(!localStorage.getItem('rp_living_norm3')){localStorage.setItem('rp_living
   var L=pref(items.filter(function(c){return c.type==='leaner';}));L.slice(1).forEach(function(c){removeItem(c.id);});
   var ln=L[0]||addItem({type:'leaner',name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128});Object.assign(ln,{name:'Leaner mirror (24 x 66, walnut)',x:-34,z:128,rot:Math.PI,w:24,d:5,h:66,color:'#5a321a'});delete ln.hidden;
   var pre=function(f){var q=PRESET.filter(f)[0];return q?addItem(Object.assign({},q)):null;};
-  var dk=items.filter(function(c){return c.type==='desk';})[0]||pre(function(q){return q.type==='desk';});if(dk){Object.assign(dk,{x:-19,z:-2,rot:-Math.PI/2,w:48,d:22,h:30,color:'#8e4f26',style:'bed',name:'Walnut desk (same as bedroom)'});delete dk.hidden;}
+  var dk=items.filter(function(c){return c.type==='desk';})[0]||pre(function(q){return q.type==='desk';});if(dk){Object.assign(dk,{x:-20,z:-2,rot:-Math.PI/2,w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)'});delete dk.hidden;}
   var dc=items.filter(function(c){return c.type==='mcmchair'&&/desk/i.test(c.name);})[0]||pre(function(q){return q.type==='mcmchair'&&/desk/i.test(q.name);});if(dc){Object.assign(dc,{x:-21,z:-2,rot:Math.PI/2});delete dc.hidden;delete dc.coronet;}
   items.forEach(function(c){if(c.x<-4)buildGroup(c);});save();
   var mb=document.getElementById('btnMyLayout');if(mb)mb.classList.remove('on');}}catch(e){}
