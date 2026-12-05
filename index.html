@@ -1801,7 +1801,7 @@ var DTBL=[
   {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
   {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
   {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
-  {key:'glassA',label:'Glass + oak 51x37',set:{rect:false,oval:false,flip:false,glassA:true,w:37,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 37 in)'}}];
+  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}}];
 function diningTable(){return items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];}
 function dtblIndex(t){if(!t)return 0;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
 function seatChairs(t){var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});var ow=t.w/2+1,od=t.d/2+1;
@@ -2412,7 +2412,7 @@ BUILD.mcmtable=function(it){
     var legs=[];[-1,1].forEach(function(sx){[-1,1].forEach(function(sz){var lx=sx*(w/2-5),topP=[lx,yb,sz*ez],foot=[lx,0,sz*(d/2-2.5)];strut(topP,foot,1.7);legs.push([lx+0,yb*0.42,sz*(ez+(d/2-2.5-ez)*0.58)]);});});
     legs.forEach(function(p){strut([0,yb-0.4,0],p,1.3);});
     /* four round burnt-sienna placemats */
-    var pmG=new THREE.MeshStandardMaterial({color:0x9a4a26,roughness:0.85});[[-10.5,0],[10.5,0],[0,-17],[0,17]].forEach(function(q){var pm=new THREE.Mesh(new THREE.CylinderGeometry(6.5,6.5,0.18,40),pmG);pm.position.set(q[0],h+0.1,q[1]);g.add(pm);});
+    var pmG=new THREE.MeshStandardMaterial({color:0x9a4a26,roughness:0.85});[[-w/2+6.5,0],[w/2-6.5,0],[0,-d/2+7],[0,d/2-7]].forEach(function(q){var pm=new THREE.Mesh(new THREE.CylinderGeometry(5.5,5.5,0.18,40),pmG);pm.position.set(q[0],h+0.1,q[1]);g.add(pm);});
     return g;}
   if(it.flip){ /* mid-century flip-top table: teak top, dark apron, light tapered round legs; 36 x 36 closed, the top swivels and unfolds to 36 x 72 (legs stay on the 36 in square) */
     var th=1,k3=6,cv3=mkCanvas(Math.round(w*k3),Math.round(d*k3)),c3=cv3.getContext('2d'),R3=rng(36);c3.fillStyle='#a8572a';c3.fillRect(0,0,cv3.width,cv3.height);
@@ -4443,6 +4443,7 @@ try{if(!localStorage.getItem('rp_lrug_terra')){localStorage.setItem('rp_lrug_ter
 try{if(!localStorage.getItem('rp_lrug_ctr')){localStorage.setItem('rp_lrug_ctr','1');var _lr5=items.filter(function(c){return c.type==='rug'&&c.x<-4&&(c.pattern==='aylin'||c.pattern==='aylinT');})[0];if(_lr5){_lr5.x=-118;clampItem(_lr5);buildGroup(_lr5);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_ldesk_bed')){localStorage.setItem('rp_ldesk_bed','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed'});clampItem(_ld);buildGroup(_ld);save();var _dc=items.filter(function(c){return c.name==='Desk chair';})[0];if(_dc){var a=_ld.rot||0;_dc.x=_ld.x+Math.sin(a)*(_ld.d/2-6);_dc.z=_ld.z+Math.cos(a)*(_ld.d/2-6);clampItem(_dc);buildGroup(_dc);save();}}}}catch(e){}
 try{if(!localStorage.getItem('rp_bedsplit2')){localStorage.setItem('rp_bedsplit2','1');var _bs=items.filter(function(c){return c.type==='rug'&&c.split;})[0];items.filter(function(c){return c.bedrun;}).slice().forEach(function(c){removeItem(c.id);});if(_bs){delete _bs.split;Object.assign(_bs,{name:"Babai New Zealand wool rug, green (7'6\" x 9'6\", bedroom)",w:90,d:114,h:0.7,color:'#d8d9cf',pattern:'babai',x:377,z:24,rot:0});buildGroup(_bs);}save();}}catch(e){}
+try{items.forEach(function(c){if(c.type==='mcmtable'&&c.glassA&&c.w!==27){c.w=27;c.name='Glass-top table on an oak trestle base (51 x 27 in)';buildGroup(c);}});}catch(e){}
 try{items.forEach(function(c){if(c.type==='rug'&&c.split){delete c.split;delete c.splitKey;if(c.w===72&&c.d===96)c.x=364;else if(c.w===48&&c.d===72)c.x=354;buildGroup(c);}});}catch(e){}
 try{if(!localStorage.getItem('rp_bed30')){localStorage.setItem('rp_bed30','1');items.forEach(function(c){if(c.bedrun){if(c.z>0)c.z+=4;else c.z=(c.d>=30?-27:-25);clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{items.forEach(function(c){if(c.bedrun&&c.h<1&&c.w!==48){c.w=48;c.name=c.name.replace("(2' x 5')","(2' x 4')");clampItem(c);buildGroup(c);}});}catch(e){} /* low-pile bedside runners are 2 x 4 */
