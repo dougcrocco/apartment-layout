@@ -3134,16 +3134,22 @@ BUILD.arclamp=function(it){
   var pl=new THREE.PointLight(0xffe0b0,0.55,200,1.3);pl.position.set(0,h*0.84-10,reach);g.add(pl);
   return g;
 };
+function chromeEnv(){ /* tiny fake room reflection so polished chrome reads as mirror-bright: warm wood floor below, cream walls with a bright window band, white ceiling */
+  if(chromeEnv.t)return chromeEnv.t;var faces=[];for(var i=0;i<6;i++){var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');
+    if(i===2){x.fillStyle='#e9e4dc';x.fillRect(0,0,64,64);}else if(i===3){x.fillStyle='#b8692e';x.fillRect(0,0,64,64);}
+    else{var gr=x.createLinearGradient(0,0,0,64);gr.addColorStop(0,'#d8cdbd');gr.addColorStop(0.5,'#a8957e');gr.addColorStop(0.56,'#3a2a20');gr.addColorStop(1,'#9a5a2a');x.fillStyle=gr;x.fillRect(0,0,64,64);if(i%2===0){x.fillStyle='#f4f1ea';x.fillRect(24,10,12,18);}}
+    faces.push(c);}
+  var t=new THREE.CubeTexture(faces);t.needsUpdate=true;chromeEnv.t=t;return t;}
 BUILD.desk=function(it){
   if(it.style==='chromex'){ /* walnut veneer box-top desk with two flush drawers on polished chrome X legs (48 x 24) - front faces +z */
-    var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),bh=5.5,wv=woodMat('#a8692f',0.38),chr=new THREE.MeshStandardMaterial({color:0xf6f8fa,metalness:0.35,roughness:0.14});
+    var w=it.w,d=it.d,h=it.h||30,g=new THREE.Group(),bh=5.5,wv=woodMat('#a8692f',0.38),chr=new THREE.MeshStandardMaterial({color:0xe8ebee,metalness:1,roughness:0.16,envMap:chromeEnv(),envMapIntensity:1});
     var tb=new THREE.Mesh(new THREE.BoxGeometry(w,bh,d),wv);tb.position.y=h-bh/2;tb.castShadow=true;g.add(tb);
     var dw=(w-4)/2;[-1,1].forEach(function(s){B(g,dw-0.6,bh-1.4,0.3,'#a5653a',s*(dw/2+0.3),h-bh+0.7,d/2+0.05,{roughness:0.45});});
     B(g,w-2.6,0.25,0.35,'#5a3418',0,h-bh+0.55,d/2+0.12,{roughness:0.6}); /* finger-pull shadow line under the drawers */
-    function strut(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.sqrt(dx*dx+dy*dy+dz*dz),m=new THREE.Mesh(new THREE.BoxGeometry(2.6,L,0.5),chr);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L));m.castShadow=true;g.add(m);}
-    var yt=h-bh,T=d/2-1.3,F=d/2*0.72;[-1,1].forEach(function(s){var lx=s*(w/2-6.5); /* each end is one bent flat chrome strap (2.6" wide, faces the front): top bar under the box, two diagonals crossing low (~40% up), and a shorter foot bar on the floor - a bow-tie seen from the side */
-      strut([lx,yt-0.3,-T],[lx,0.3,F]);strut([lx,yt-0.3,T],[lx,0.3,-F]);
-      var ft=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.5,2*F+0.6),chr);ft.position.set(lx,0.25,0);ft.castShadow=true;g.add(ft);
+    function strut(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.sqrt(dx*dx+dy*dy+dz*dz),m=new THREE.Mesh(new THREE.BoxGeometry(2.3,L,0.55),chr);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L));m.castShadow=true;g.add(m);}
+    var yt=h-bh,T=d/2-1.2,Fb=-(d/2-2.2),Ff=d/2-6.5;[-1,1].forEach(function(s){var lx=s*13.5; /* traced from the listing photos: each end is a bent flat chrome strap (2.3" wide face to the front) set ~10.5" in from the desk end - a bar under the box, two diagonals (top-back to front foot, top-front to back foot) crossing about a third of the way up, and a foot bar that is shorter than the top and set back from the front; the two diagonals pass either side of each other, so from the front they read as a slim splayed X */
+      strut([lx-s*0.6,yt-0.3,-T],[lx+s*0.9,0.3,Ff]);strut([lx+s*0.6,yt-0.3,T],[lx-s*0.9,0.3,Fb]);
+      var ft=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.55,Ff-Fb+1),chr);ft.position.set(lx,0.28,(Ff+Fb)/2);ft.castShadow=true;g.add(ft);
       var tp=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.5,2*T+0.6),chr);tp.position.set(lx,yt-0.25,0);g.add(tp);});
     return g;}
   if(it.style==='bed'){ /* same desk as bedroom 1: 48 x 22 walnut, two side drawers with long brass bar pulls, slim centre drawer with two brass knobs, splayed tapered legs with side and back stretchers; front faces +z */
