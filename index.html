@@ -164,7 +164,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
   </div>
 
   <aside id="catalog" class="panel hidden" aria-label="Furniture catalog">
-    <h3>Add furniture</h3>
+    <h3 style="display:flex;justify-content:space-between;align-items:center">Add furniture <button id="catClose" title="Close" aria-label="Close furniture list" style="padding:2px 8px">×</button></h3>
     <div id="catList"></div>
     <div class="col">
       <button id="btnReset">Restore original layout</button>
@@ -4012,7 +4012,9 @@ function toggleGrab(){
     list.appendChild(b);
   });
 })();
-$('btnCat').onclick=function(){$('catalog').classList.toggle('hidden');};
+$('btnCat').onclick=function(){var c=$('catalog'),open=c.classList.contains('hidden');c.classList.toggle('hidden',!open);if(open){var bar=document.querySelector('.bar');if(bar&&!bar.classList.contains('collapsed'))$('btnBar').click();}};
+$('catClose').onclick=function(){$('catalog').classList.add('hidden');};
+$('btnBar').addEventListener('click',function(){if(!document.querySelector('.bar').classList.contains('collapsed'))$('catalog').classList.add('hidden');});
 $('btnReset').onclick=function(){items.slice().forEach(function(i){removeItem(i.id);});loadPreset();markMigrated();save();toast('Restored your current layout');};
 $('btnClear').onclick=function(){items.slice().forEach(function(i){removeItem(i.id);});save();toast('Room cleared');};
 
