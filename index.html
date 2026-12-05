@@ -130,25 +130,25 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
         <button class="row" id="btnSect" title="Compare a sectional with the sofa and daybed">Couch</button>
         <button class="row" id="btnDaybed" title="Compare daybed upholstery colours">Daybed</button>
         <button class="row" id="btnDbRun" title="Rust runner under the daybed on/off">Daybed runner</button>
-        <button class="row" id="btnLRug" title="Compare living room rugs">Living rug</button>
-        <button class="row" id="btnLDesk" title="Compare living-room desks">Living desk</button>
-        <button class="row" id="btnMyLayout" title="Try Claude's living-room layout (and back)">Claude's layout</button>
+        <button class="row" id="btnLRug" title="Compare living room rugs">Rug</button>
+        <button class="row" id="btnLDesk" title="Compare living-room desks">Desk</button>
       </div></details>
       <details class="acc" data-k="dining"><summary>Dining room</summary><div class="accb">
-        <button class="row" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Dining table</button>
+        <button class="row" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Table</button>
         <button class="row" id="btnHutch" title="Compare dining hutches">Hutch: Current</button>
-        <button class="row" id="btnDCurt" title="Try curtain colours in the dining room">Dining curtains: Ivory (now)</button>
+        <button class="row" id="btnDCurt" title="Try curtain colours in the dining room">Curtains: Ivory (now)</button>
         <button class="row" id="btnRug" style="display:none" title="Cycle through the dining rugs we have mocked up">Rug: Bonita</button>
         <button class="row" id="btnTableShape" style="display:none" title="Swap the round dining table for your 63 x 34 in mid-century table (and back)">63×34 table</button>
         <button class="row" id="btnLeaf" style="display:none" title="Add or remove the dining table leaf (L)">Table leaf</button>
       </div></details>
       <details class="acc" data-k="bed1"><summary>Bedroom 1</summary><div class="accb">
-        <button class="row" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Bedroom rug</button>
+        <button class="row" id="btnBDesk" title="Compare bedroom desks">Desk</button>
+        <button class="row" id="btnBedRug" title="Cycle through the bedroom 1 rugs we have mocked up">Rug</button>
         <button class="row" id="btnBedSide" title="Cycle bedside rugs, separate from the main or desk rug">Bedsides</button>
-        <button class="row" id="btnBedPaint" title="Try wall colours in bedroom 1">Bedroom walls: Clay (now)</button>
+        <button class="row" id="btnBedPaint" title="Try wall colours in bedroom 1">Walls: Clay (now)</button>
       </div></details>
       <details class="acc" data-k="hall"><summary>Hall</summary><div class="accb">
-        <button class="row" id="btnHRun" title="Compare hall runners">Hall runner</button>
+        <button class="row" id="btnHRun" title="Compare hall runners">Runner</button>
       </div></details>
       <details class="acc" data-k="home"><summary>Whole apartment</summary><div class="accb">
         <button class="row" id="btnRods" title="Try curtain rod finishes in every room">Curtain rods: Black (now)</button>
@@ -853,7 +853,7 @@ if(window.__livSkin)window.__livSkin();if(window.__archLine)window.__archLine();
       var bm=new THREE.MeshStandardMaterial({color:0xcfc1a7,roughness:1}),mt=new THREE.MeshStandardMaterial({map:t,color:0xd8d0c4,roughness:1});
       var top=new THREE.Mesh(new THREE.BoxGeometry(RL,0.8,24),[bm,bm,mt,bm,bm,bm]); /* 0.8 in pile */top.position.set(cx,0.4,rz);top.receiveShadow=true;hrB.add(top);})();
     var HRUNS=[{key:'beige',label:'Beige shag 2x28'},{key:'alexia',label:'Alexia rust (2 runners)'}];
-    function hrSet(k){hrA.visible=(k==='alexia');hrB.visible=(k!=='alexia');var b=document.getElementById('btnHRun');if(b){var o=HRUNS.filter(function(h){return h.key===(k==='alexia'?'alexia':'beige');})[0];b.textContent='Hall runner: '+o.label;}}
+    function hrSet(k){hrA.visible=(k==='alexia');hrB.visible=(k!=='alexia');var b=document.getElementById('btnHRun');if(b){var o=HRUNS.filter(function(h){return h.key===(k==='alexia'?'alexia':'beige');})[0];b.textContent='Runner: '+o.label;}}
     var hk='beige';try{hk=localStorage.getItem('rp_hrun')||'beige';}catch(e){}
     setTimeout(function(){hrSet(hk);var b=document.getElementById('btnHRun');if(b)b.addEventListener('click',function(e){e.preventDefault();hk=hk==='alexia'?'beige':'alexia';try{localStorage.setItem('rp_hrun',hk);}catch(e2){}hrSet(hk);});},0);
     hrSet(hk);
@@ -1317,6 +1317,7 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
   var rug=new THREE.Mesh(new THREE.PlaneGeometry(82,70),new THREE.MeshStandardMaterial({map:zr,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set((RX0+RX1)/2,0.09,(RZ0+RZ1)/2);rug.visible=false;/* swapped out for the Collingsworth shag (a movable piece) */rug.receiveShadow=true;room.add(rug);
   /* mid-century desk on the west wall, opposite the bed, with a shell chair */
   (function(){
+    var _bdn0=room.children.length;
     /* your 48 w x 22 d x 30 t walnut desk: two side drawers with long brass bar pulls, a slim centre drawer with two round brass knobs, tapered splayed legs joined by side and long back stretchers (front faces into the room, +x) */
     var w=48,d=22,dx=RX0+11.5,dz=((RZ0+4)+(RZ1-18.5))/2,wd='#8e4f26',wd2='#9a5a2c',fx=dx+d/2,oc=dz,
         wm=new THREE.MeshStandardMaterial({color:0x8e4f26,roughness:0.45}),brass={metalness:0.7,roughness:0.3};
@@ -1335,6 +1336,9 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     [-5,5].forEach(function(kz){var k=new THREE.Mesh(new THREE.SphereGeometry(0.7,12,10),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.7,roughness:0.3}));k.position.set(fx+0.4,26.9,dz+kz);room.add(k);});
     /* long stretcher toward the back */
     rail(w-6.8,dx-d/2+4,8.5,dz,true);
+    /* desk toggle (Bedroom desk button): A = this walnut desk, B = the $100 walnut desk on chrome legs, back to the same wall */
+    (function(){var gA=new THREE.Group();room.children.slice(_bdn0).forEach(function(m){gA.add(m);});room.add(gA);
+      window.__bdesk={a:gA,mk:function(){var gB=BUILD.desk({type:'desk',style:'chromex',w:48,d:24,h:30,color:'#9a5a2e'});gB.rotation.y=Math.PI/2;gB.position.set(RX0+12.5,0,dz);room.add(gB);return gB;}};})();
     /* lamp and a few things on top */
     /* one of your cork-and-chrome lamps; on at night: glowing shade and a warm pool of light on the desk */
     /* small low-profile mushroom desk lamp (about 12 in tall): brass base and stem, white opal dome; glows at night */
@@ -1757,7 +1761,7 @@ function setNowColours(on){nowCols=on;
 /* ---------- dining curtain colour (Dining curtains button) ---------- */
 var DCURTS=[{k:'ivory',label:'Ivory (now)',c:0xefe6d6},{k:'warmwhite',label:'Warm white',c:0xf7f3ea},{k:'oatmeal',label:'Oatmeal',c:0xd8cab0},{k:'sage',label:'Sage',c:0xaab597}];
 var dcurtI=0;try{var _dc=localStorage.getItem('rp_dcurt');DCURTS.forEach(function(o,i){if(o.k===_dc)dcurtI=i;});}catch(e){}
-function applyDCurt(){var o=DCURTS[dcurtI];DCURT_MATS.forEach(function(m){m.color.setHex(o.c);});var b=document.getElementById('btnDCurt');if(b)b.textContent='Dining curtains: '+o.label;}
+function applyDCurt(){var o=DCURTS[dcurtI];DCURT_MATS.forEach(function(m){m.color.setHex(o.c);});var b=document.getElementById('btnDCurt');if(b)b.textContent='Curtains: '+o.label;}
 function cycleDCurt(){dcurtI=(dcurtI+1)%DCURTS.length;try{localStorage.setItem('rp_dcurt',DCURTS[dcurtI].k);}catch(e){}applyDCurt();toast('Dining curtains: '+DCURTS[dcurtI].label);}
 (function(){var b=document.getElementById('btnDCurt');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleDCurt();});setTimeout(applyDCurt,0);})();
 /* ---------- curtain rod finish (Curtain rods button) ---------- */
@@ -1770,6 +1774,11 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 (function(){var st={living:true};try{st=JSON.parse(localStorage.getItem('rp_acc')||'{"living":true}');}catch(e){}
   document.querySelectorAll('.acc').forEach(function(d){var k=d.getAttribute('data-k');d.open=!!st[k];
     d.addEventListener('toggle',function(){st[k]=d.open;try{localStorage.setItem('rp_acc',JSON.stringify(st));}catch(e){}});});})();
+(function(){var BD=[{k:'bed',l:'Walnut (current)'},{k:'chromex',l:'Walnut + chrome legs ($100)'}];
+  function cur(){var k='bed';try{k=localStorage.getItem('rp_bdesk')||'bed';}catch(e){}return k;}
+  function apply(k){var d=window.__bdesk;if(d){if(k==='chromex'&&!d.b)d.b=d.mk();d.a.visible=(k!=='chromex');if(d.b)d.b.visible=(k==='chromex');}var b=document.getElementById('btnBDesk');if(b)b.textContent='Desk: '+(BD.filter(function(o){return o.k===k;})[0]||BD[0]).l;}
+  var b=document.getElementById('btnBDesk');if(b)b.addEventListener('click',function(e){e.preventDefault();var k=cur()==='chromex'?'bed':'chromex';try{localStorage.setItem('rp_bdesk',k);}catch(err){}apply(k);});
+  setTimeout(function(){apply(cur());},0);})();
 (function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
   set(true);/* always load with the buttons folded away */
@@ -1782,8 +1791,8 @@ var LRUGS=[
 function livingRug(){return items.filter(function(c){return c.type==='rug'&&c.x<-4;})[0];}
 function lrugIndex(r){if(!r)return 0;for(var i=0;i<LRUGS.length;i++)if(LRUGS[i].set.pattern===r.pattern)return i;return 0;}
 function cycleLRug(){var r=livingRug();if(!r)return;var o=LRUGS[(lrugIndex(r)+1)%LRUGS.length];Object.assign(r,o.set,{round:false});clampItem(r);buildGroup(r);save();
-  var b=document.getElementById('btnLRug');if(b)b.textContent='Living rug: '+o.label;toast(o.set.name);}
-(function(){var b=document.getElementById('btnLRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleLRug();});setTimeout(function(){b.textContent='Living rug: '+LRUGS[lrugIndex(livingRug())].label;},0);}})();
+  var b=document.getElementById('btnLRug');if(b)b.textContent='Rug: '+o.label;toast(o.set.name);}
+(function(){var b=document.getElementById('btnLRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleLRug();});setTimeout(function(){b.textContent='Rug: '+LRUGS[lrugIndex(livingRug())].label;},0);}})();
 
 var SECTS=[
   {key:'cur',label:'Sofa + daybed'},
@@ -1831,12 +1840,12 @@ function toggleDbRun(){var r=dbRun();if(r){removeItem(r.id);}else{r=addItem({typ
 (function(){var b=document.getElementById('btnDbRun');if(b){b.addEventListener('click',function(e){e.preventDefault();toggleDbRun();});setTimeout(function(){b.textContent='Daybed runner: '+(dbRun()?'Rust Alexia':'None');},0);}})();
 
 /* living-room desk options (Living desk button) */
-var LDESKS=[{key:'bed',label:'Walnut (same as bedroom)',set:{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed',x:-19}},
+var LDESKS=[{key:'bed',label:'Walnut (bedroom style)',set:{name:'Walnut desk (same as bedroom)',w:48,d:22,h:30,color:'#8e4f26',style:'bed',x:-19}},
   {key:'chromex',label:'Walnut + chrome legs 48x24 ($100)',set:{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20}}];
 function livDesk(){return items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];}
 function ldIdx(){var d=livDesk();if(!d)return 0;var i=LDESKS.findIndex(function(o){return o.set.style===d.style;});return i<0?0:i;}
-function cycleLDesk(){var d=livDesk();if(!d)return;var o=LDESKS[(ldIdx()+1)%LDESKS.length];Object.assign(d,o.set);clampItem(d);buildGroup(d);save();var b=document.getElementById('btnLDesk');if(b)b.textContent='Living desk: '+o.label;toast(o.set.name);}
-(function(){var b=document.getElementById('btnLDesk');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleLDesk();});setTimeout(function(){b.textContent='Living desk: '+LDESKS[ldIdx()].label;},0);}})();
+function cycleLDesk(){var d=livDesk();if(!d)return;var o=LDESKS[(ldIdx()+1)%LDESKS.length];Object.assign(d,o.set);clampItem(d);buildGroup(d);save();var b=document.getElementById('btnLDesk');if(b)b.textContent='Desk: '+o.label;toast(o.set.name);}
+(function(){var b=document.getElementById('btnLDesk');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleLDesk();});setTimeout(function(){b.textContent='Desk: '+LDESKS[ldIdx()].label;},0);}})();
 /* ---------- dining hutch options (Hutch button) ---------- */
 var HUTCHES=[{k:'cur',label:'Current',set:{style:'',w:40,d:16,h:72,name:'Walnut hutch (dining)'}},{k:'glass50',label:'Walnut glass 50',set:{style:'glass50',w:50,d:16.5,h:74,name:'Walnut china hutch with glass doors (50 x 74 x 16.5)'}}];
 function diningHutch(){return items.filter(function(c){return c.type==='hutch'&&c.x>0&&c.x<130;})[0];}
@@ -1856,8 +1865,8 @@ function dtblIndex(t){if(!t)return 0;if(t.glassA)return 5;if(t.flip)return t.d>t
 function seatChairs(t){var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});var ow=t.w/2+1,od=t.d/2+1;
   ch.forEach(function(c){var r=((c.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(Math.abs(r-Math.PI/2)<0.3){c.x=t.x-ow;c.z=t.z;}else if(Math.abs(r-3*Math.PI/2)<0.3){c.x=t.x+ow;c.z=t.z;}else if(r<0.3||r>2*Math.PI-0.3){c.x=t.x;c.z=t.z-od;}else{c.x=t.x;c.z=t.z+od;}buildGroup(c);});try{_tst[t.id]=tstate(t);}catch(e){}}
 function cycleTable(){var t=diningTable();if(!t)return;var o=DTBL[(dtblIndex(t)+1)%DTBL.length];Object.assign(t,o.set);buildGroup(t);seatChairs(t);save();
-  var b=document.getElementById('btnTable');if(b)b.textContent='Dining table: '+o.label;toast(o.set.name);}
-(function(){var b=document.getElementById('btnTable');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleTable();});setTimeout(function(){b.textContent='Dining table: '+DTBL[dtblIndex(diningTable())].label;},0);}})();
+  var b=document.getElementById('btnTable');if(b)b.textContent='Table: '+o.label;toast(o.set.name);}
+(function(){var b=document.getElementById('btnTable');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleTable();});setTimeout(function(){b.textContent='Table: '+DTBL[dtblIndex(diningTable())].label;},0);}})();
 /* ---------- bedroom 1 rug options (Bedroom rug button) ---------- */
 var BRUGS=[
   {key:'greenmod',label:'Green modern',name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
@@ -1889,23 +1898,23 @@ function cycleBedRug(){var r=bedRug();if(!r)return;var o=BRUGS[(bedRugIdx(r)+1)%
   /* drop any duplicate main bedroom rugs */
   items.filter(function(c){return c.type==='rug'&&c.x>=320&&!c.bedrun&&c!==r;}).slice().forEach(function(c){removeItem(c.id);});
   delete r.split;delete r.splitKey;
-  if(o.key==='none'){r.hidden=true;buildGroup(r);save();var bn=document.getElementById('btnBedRug');if(bn)bn.textContent='Bedroom rug: None';toast('No main bedroom rug');return;}
+  if(o.key==='none'){r.hidden=true;buildGroup(r);save();var bn=document.getElementById('btnBedRug');if(bn)bn.textContent='Rug: None';toast('No main bedroom rug');return;}
   delete r.hidden;
   if(o.desk)Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,bcol:o.bcol,round:false,x:o.dx,z:o.dz||17,rot:0});
   else{delete r.bcol;Object.assign(r,{name:o.name,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,round:false,x:332+o.w/2,z:24,rot:0});}
-  buildGroup(r);save();var b=document.getElementById('btnBedRug');if(b)b.textContent='Bedroom rug: '+o.label;toast(o.name);}
+  buildGroup(r);save();var b=document.getElementById('btnBedRug');if(b)b.textContent='Rug: '+o.label;toast(o.name);}
 function bedSideIdx(){var a=items.filter(function(c){return c.bedrun;})[0];if(!a)return 0;var i=BSIDES.findIndex(function(d){return d.pattern===a.pattern&&d.color===a.color&&(d.bcol||'')===(a.bcol||'');});return i<0?0:i;}
 function setBedSide(o){items.filter(function(c){return c.bedrun;}).slice().forEach(function(c){removeItem(c.id);});
   if(o.zs)o.zs.forEach(function(zz,ix){var a=addItem({type:'rug',name:o.nm+(ix?' - closet side':' - window side'),x:o.x,z:zz,rot:0,w:o.w,d:o.d,h:o.h,color:o.color,pattern:o.pattern,bcol:o.bcol});Object.assign(a,{x:o.x,z:zz,w:o.w,d:o.d,rot:0});a.bedrun=true;buildGroup(a);});
   save();var b=document.getElementById('btnBedSide');if(b)b.textContent='Bedsides: '+o.label;}
 function cycleBedSide(){var o=BSIDES[(bedSideIdx()+1)%BSIDES.length];setBedSide(o);toast('Bedsides: '+(o.nm||'none'));}
 (function(){var b=document.getElementById('btnBedSide');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedSide();});setTimeout(function(){b.textContent='Bedsides: '+BSIDES[bedSideIdx()].label;},0);}})();
-(function(){var b=document.getElementById('btnBedRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedRug();});setTimeout(function(){var l=bedRugLabel();if(l)b.textContent='Bedroom rug: '+l;},0);}})();
+(function(){var b=document.getElementById('btnBedRug');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleBedRug();});setTimeout(function(){var l=bedRugLabel();if(l)b.textContent='Rug: '+l;},0);}})();
 /* ---------- bedroom 1 wall paint options (Bedroom walls button) ---------- */
 var BPAINT=[{k:'clay',label:'Clay (now)',hex:0x9c7567},{k:'cavern',label:'Cavern Clay',hex:0xac6b53},{k:'redend',label:'Redend Point',hex:0xae8e7e},{k:'abeige',label:'Accessible Beige',hex:0xd1c7b8},{k:'alab',label:'Alabaster',hex:0xedeae0}];
 var bedPaintI=0;try{var _bp=localStorage.getItem('rp_bedpaint');BPAINT.forEach(function(p,i){if(p.k===_bp)bedPaintI=i;});}catch(e){}
 function applyBedPaint(){if(!_paint)setNowColours(nowCols);if(nowCols)return;var h=BPAINT[bedPaintI].hex;_paint.bed.forEach(function(m){m.color.setHex(h);});
-  var b=document.getElementById('btnBedPaint');if(b)b.textContent='Bedroom walls: '+BPAINT[bedPaintI].label;}
+  var b=document.getElementById('btnBedPaint');if(b)b.textContent='Walls: '+BPAINT[bedPaintI].label;}
 function cycleBedPaint(){bedPaintI=(bedPaintI+1)%BPAINT.length;try{localStorage.setItem('rp_bedpaint',BPAINT[bedPaintI].k);}catch(e){}if(nowCols)setNowColours(false);applyBedPaint();toast('Bedroom 1 walls: '+BPAINT[bedPaintI].label);}
 (function(){var b=document.getElementById('btnBedPaint');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleBedPaint();});setTimeout(applyBedPaint,0);})();
 /* ---------- night mode: daylight off, window views go dark blue, every lamp and fixture glows brighter (N key or the Night button) ---------- */
