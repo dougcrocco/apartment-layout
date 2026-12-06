@@ -3706,7 +3706,7 @@ var CATALOG=[
 ];
 var PRESET=[
   {type:'rug',name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",x:65,z:68,rot:0,w:94,d:118,h:0.35,color:'#e6dfd2',round:false,pattern:'gatling'},
-  {type:'mcmtable',name:'Mid-century table with sculpted base (63 x 34 in)',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',rect:true},
+  {type:'mcmtable',x:67,z:68,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
@@ -4540,7 +4540,7 @@ function normalizeDining(){
   var t=items.filter(function(c){return c.type==='mcmtable'||c.type==='table';}).filter(inD)[0];
   if(!t){t=addItem({type:'mcmtable',name:'x',x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423'});}
   items.filter(function(c){return (c.type==='mcmtable'||c.type==='table')&&inD(c)&&c!==t&&c.h>=24;}).slice().forEach(function(c){removeItem(c.id);});
-  Object.assign(t,{type:'mcmtable',rect:true,x:67,z:68,rot:0,w:34,d:63,h:30,color:'#6b4423',name:'Mid-century table with sculpted base (63 x 34 in)',leafIn:false});delete t.leaf;delete t._round;
+  Object.assign(t,{type:'mcmtable',x:67,z:68,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)',leafIn:false});delete t.leaf;delete t._round;
   var ch=items.filter(function(c){return (c.type==='mcmchair'||c.type==='chair')&&inD(c)&&!/desk/i.test(c.name);});
   ch.slice(4).forEach(function(c){removeItem(c.id);});ch=ch.slice(0,4);
   while(ch.length<4)ch.push(addItem({type:'mcmchair',name:'x',x:67,z:68}));
@@ -4639,6 +4639,7 @@ try{if(!localStorage.getItem('rp_gondola')){localStorage.setItem('rp_gondola','1
 try{if(!localStorage.getItem('rp_couch_orig')){localStorage.setItem('rp_couch_orig','1');items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x>=-4)return;if(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the (sofa|couch)/i.test(c.name))){delete c.hidden;if(c.type==='leathersofa')c.w=84;buildGroup(c);}else if(c.type==='noguchi'){c.x=-118.5;c.z=64;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_ldesk_chromex')){localStorage.setItem('rp_ldesk_chromex','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20});clampItem(_ld);buildGroup(_ld);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_dchair_out')){localStorage.setItem('rp_dchair_out','1');var _d2=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0],_c2=items.filter(function(c){return c.name==='Desk chair';})[0];if(_d2&&_c2){var a=_d2.rot||0,off=_d2.d/2+7;_c2.x=_d2.x+Math.sin(a)*off;_c2.z=_d2.z+Math.cos(a)*off;clampItem(_c2);buildGroup(_c2);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_tbl_weller')){localStorage.setItem('rp_tbl_weller','1');var _wt=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_wt){Object.assign(_wt,{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'});buildGroup(_wt);if(typeof seatChairs==='function')seatChairs(_wt);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
