@@ -3518,15 +3518,15 @@ BUILD.barcart=function(it){
     lv.forEach(function(y){var tr=new THREE.Mesh(new THREE.CylinderGeometry(R,R,0.35,40),svD);tr.position.y=y;tr.receiveShadow=true;g.add(tr);
       var rim=new THREE.Mesh(new THREE.TorusGeometry(R-0.15,0.32,8,40),sv);rim.rotation.x=Math.PI/2;rim.position.y=y+0.9;g.add(rim);
       var band=new THREE.Mesh(new THREE.CylinderGeometry(R,R,0.9,40,1,true),sv);band.position.y=y+0.45;g.add(band);});
-    /* top: two bottles and a pair of glasses; middle: a small brass ice bucket; bottom: the stacked placemats */
-    var top=lv[2]+0.2;
+    /* top: two bottles and a pair of glasses; middle: a small brass ice bucket; each tier sits on a placemat */
+    var top=lv[2]+1.4;
     [[-2.6,-1,0x6a3a12,11],[0.8,-3,0x2f5a3a,12]].forEach(function(b){var bm=new THREE.MeshStandardMaterial({color:b[2],roughness:0.15,transparent:true,opacity:0.9});
       var bt=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,b[3]*0.66,14),bm);bt.position.set(b[0],top+b[3]*0.33,b[1]);bt.castShadow=true;g.add(bt);
       var nk=new THREE.Mesh(new THREE.CylinderGeometry(0.45,1.1,b[3]*0.34,10),bm);nk.position.set(b[0],top+b[3]*0.66+b[3]*0.17,b[1]);g.add(nk);});
     [[2.8,2],[-0.6,3.4]].forEach(function(q){var gl=new THREE.Mesh(new THREE.CylinderGeometry(1.15,0.95,3.4,14),new THREE.MeshStandardMaterial({color:0xe8f0f0,transparent:true,opacity:0.45,roughness:0.05}));gl.position.set(q[0],top+1.7,q[1]);g.add(gl);});
-    var ib=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.2,5,18),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.55,roughness:0.3}));ib.position.set(0,lv[1]+0.2+2.5,0);g.add(ib);
-    /* bottom tier: your four 15 in round terracotta placemats, stacked (they rest on the rim and overhang the 14 in tier a little) */
-    var pmM=new THREE.MeshStandardMaterial({color:0x9a4a26,roughness:0.85});for(var pm=0;pm<4;pm++){var mt=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,0.16,40),pmM);mt.position.set(0,lv[0]+1.3+pm*0.17,0);mt.castShadow=true;mt.receiveShadow=true;g.add(mt);}
+    var ib=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.2,5,18),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.55,roughness:0.3}));ib.position.set(0,lv[1]+1.4+2.5,0);g.add(ib);
+    /* your 15 in round terracotta placemats, one per tier (they rest on the rims and overhang the 14 in tiers a little) */
+    var pmM=new THREE.MeshStandardMaterial({color:0x9a4a26,roughness:0.85});lv.forEach(function(y){var mt=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,0.16,40),pmM);mt.position.set(0,y+1.3,0);mt.castShadow=true;mt.receiveShadow=true;g.add(mt);}); /* one placemat on each tier, resting on the rim */
     return g;}
   /* three-tier mid-century bar cart: brass tube frame, walnut shelves with brass gallery rails, handle at one end, small casters (front = +z) */
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),br=new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.55,roughness:0.3}),wood=woodMat(it.color,0.4);
