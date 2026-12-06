@@ -3587,6 +3587,16 @@ BUILD.narrowbook=function(it){
   var R=rng(it.id||11),cols=['#e8e1d0','#2f6f6a','#d19a2a','#b5632c','#3a2a22','#7a2a2a','#4a6a8a'];
   for(var q=0;q<rows;q++){var y0=lg+t+q*rh,x=-w/2+t+0.4,mx=w/2-t-0.4-(q%2?6:0);while(x<mx){var bw=0.8+R()*1.2,bh=Math.max(4,rh-2-R()*3);B(g,bw,bh,d*0.7,cols[(R()*cols.length)|0],x+bw/2,y0,0.2);x+=bw+0.05;}
     if(q%2){var v=new THREE.Mesh(new THREE.CylinderGeometry(1.4,2,5,12),new THREE.MeshStandardMaterial({color:q===1?0xd19a2a:0x2f6f6a,roughness:0.35}));v.position.set(w/2-t-3.4,y0+2.5,0.2);g.add(v);}}
+  if(it.decor){ /* on top of the bookcase: a small brass-and-opal mushroom lamp (about 13 in) and a little trailing plant in a mustard pot */
+    var br=new THREE.MeshStandardMaterial({color:0xb08d48,metalness:0.6,roughness:0.35}),op=new THREE.MeshStandardMaterial({color:0xfaf3e6,emissive:0xffdca8,emissiveIntensity:0.6,roughness:0.5});
+    var lb=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.8,0.7,24),br);lb.position.set(-6,h+0.35,0);g.add(lb);
+    var ls=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.45,8,12),br);ls.position.set(-6,h+4.6,0);g.add(ls);
+    var dm=new THREE.Mesh(new THREE.SphereGeometry(4.2,28,14,0,Math.PI*2,0,Math.PI/2),op);dm.scale.y=0.8;dm.position.set(-6,h+8.4,0);dm.castShadow=true;g.add(dm);
+    var lp=new THREE.PointLight(0xffd8a0,0.3,90,1.6);lp.position.set(-6,h+8,3);g.add(lp);
+    var pm=new THREE.MeshStandardMaterial({color:0xc9962e,roughness:0.4}),pot=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.1,4.2,20),pm);pot.position.set(6,h+2.1,0);g.add(pot);
+    var lm2=new THREE.MeshStandardMaterial({color:0x4f8a46,roughness:0.7,side:THREE.DoubleSide}),rr=rng(5);
+    for(var lf=0;lf<16;lf++){var an=rr()*Math.PI*2,rad=1+rr()*3.2,lfm=new THREE.Mesh(new THREE.SphereGeometry(1.1,8,6),lm2);lfm.scale.set(1,0.35,0.75);var dy=lf<10?4.6+rr()*2.5:4.2-rr()*5;lfm.position.set(6+Math.cos(an)*rad,h+dy,Math.sin(an)*rad*0.8);lfm.rotation.set(rr(),an,rr()*0.6);g.add(lfm);}
+  }
   if(it.art==='atocha'){var ag=atochaArt();ag.position.set(0,h+17,-d/2-0.6);g.add(ag);
   } else if(it.art){
     /* framed mid-century print on the wall above: olive arch, rust sun, mustard half-moon, teal lines */
@@ -3801,7 +3811,7 @@ var PRESET=[
   {type:'plant',name:'Tall plant (window corner)',x:121,z:20,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',x:-20,z:-2,rot:-Math.PI/2,w:48,d:24,h:30,color:'#9a5a2e',style:'chromex'},
   {type:'mcmchair',name:'Desk chair',x:-39,z:-2,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
-  {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:118.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f'},
+  {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:118.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',decor:true},
   /* living room */
   {type:'rug',name:"Modern green abstract rug (7' x 9', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
@@ -4741,6 +4751,7 @@ try{if(!localStorage.getItem('rp_dining_swap1')){localStorage.setItem('rp_dining
 try{if(!localStorage.getItem('rp_atocha')){localStorage.setItem('rp_atocha','1');items.forEach(function(c){if(c.type==='narrowbook'&&c.x>0&&c.x<130&&c.art){c.art='atocha';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_atocha_chest')){localStorage.setItem('rp_atocha_chest','1');items.forEach(function(c){if(c.type==='narrowbook'&&c.art==='atocha'){c.art=true;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_bk_noart')){localStorage.setItem('rp_bk_noart','1');items.forEach(function(c){if(c.type==='narrowbook'&&c.x>0&&c.x<130&&c.art){delete c.art;buildGroup(c);}});save();}}catch(e){}
+try{if(!localStorage.getItem('rp_bk_decor')){localStorage.setItem('rp_bk_decor','1');items.forEach(function(c){if(c.type==='narrowbook'&&c.x>0&&c.x<130){c.decor=true;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
