@@ -3725,8 +3725,8 @@ var PRESET=[
   {type:'mcmchair',name:'Coronet folding chair',x:90,z:68,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:40,z:68,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'barcart',name:'Round silver bar cart',x:121,z:20,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
-  {type:'plant',name:'Tall plant (window corner)',x:14,z:13,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
+  {type:'barcart',name:'Round silver bar cart',x:14,z:13,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
+  {type:'plant',name:'Tall plant (window corner)',x:121,z:20,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',x:-20,z:-2,rot:-Math.PI/2,w:48,d:24,h:30,color:'#9a5a2e',style:'chromex'},
   {type:'mcmchair',name:'Desk chair',x:-39,z:-2,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
   {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:118.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',art:true},
@@ -3746,7 +3746,8 @@ var PRESET=[
   {type:'globelamp',name:'Globe floor lamp',x:-66,z:-4,rot:0,w:22,d:22,h:66,color:'#d4d8db'},
   {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e',hidden:true},
   {type:'plant',name:'Plant',x:-218,z:-10,rot:0,w:16,d:16,h:48,color:'#3f7a45'},
-  {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f'},
+  {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f',hidden:true},
+  {type:'chest',name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20,color:'#2b241e'},
   {type:'daybed',name:'Walnut daybed (under front window)',x:-207.5,z:47.5,rot:Math.PI/2,w:75,d:32,h:17,color:'#80461f'}
 ];
 
@@ -4654,6 +4655,17 @@ try{if(!localStorage.getItem('rp_couch_orig')){localStorage.setItem('rp_couch_or
 try{if(!localStorage.getItem('rp_ldesk_chromex')){localStorage.setItem('rp_ldesk_chromex','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20});clampItem(_ld);buildGroup(_ld);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_dchair_out')){localStorage.setItem('rp_dchair_out','1');var _d2=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0],_c2=items.filter(function(c){return c.name==='Desk chair';})[0];if(_d2&&_c2){var a=_d2.rot||0,off=_d2.d/2+7;_c2.x=_d2.x+Math.sin(a)*off;_c2.z=_d2.z+Math.cos(a)*off;clampItem(_c2);buildGroup(_c2);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_tbl_weller')){localStorage.setItem('rp_tbl_weller','1');var _wt=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_wt){Object.assign(_wt,{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'});buildGroup(_wt);if(typeof seatChairs==='function')seatChairs(_wt);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_dining_swap1')){localStorage.setItem('rp_dining_swap1','1'); /* your layout: bar cart into the window corner by the living-room arch, tall plant into the cart's old corner by the right window, chest against the south wall where the hutch was (hutch parked) */
+  var _inD=function(c){return c.x>0&&c.x<130;};
+  var _bc=items.filter(function(c){return c.type==='barcart'&&_inD(c);})[0],_pl=items.filter(function(c){return c.type==='plant'&&/window corner/i.test(c.name);})[0];
+  if(_bc){_bc.x=14;_bc.z=13;delete _bc.hidden;buildGroup(_bc);}
+  if(_pl){_pl.x=121;_pl.z=20;delete _pl.hidden;buildGroup(_pl);}
+  var _hu=items.filter(function(c){return c.type==='hutch'&&_inD(c);})[0];if(_hu){_hu.hidden=true;buildGroup(_hu);}
+  var _chs=items.filter(function(c){return c.type==='chest'&&_inD(c);});
+  var _cs=_chs.filter(function(c){return !c.dspot;})[0]||_chs[0]||addItem({type:'chest',name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20,color:'#2b241e'});
+  _chs.forEach(function(c){if(c!==_cs)removeItem(c.id);});
+  Object.assign(_cs,{name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20});delete _cs.dspot;delete _cs.hidden;buildGroup(_cs);
+  localStorage.setItem('rp_dstore','book');save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
