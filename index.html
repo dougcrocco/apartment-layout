@@ -2465,11 +2465,18 @@ var BUILD={
   },
   box:function(it){var g=new THREE.Group();B(g,it.w,it.h,it.d,it.color,0,0,0);return g;}
 };
-function tableSettings(g,w,d,h){ /* just the four 15 in round terracotta placemats, 1 in in from the edge, one facing each chair (user: mats only) */
+function tableSettings(g,w,d,h){ /* one 15 in round terracotta placemat at the end facing the windows, plus a vase of flowers in the middle (was four mats, one facing each chair (user: mats only) */
   var M=tableSettings.m||(tableSettings.m={mat:new THREE.MeshStandardMaterial({color:0x9a4a26,roughness:0.85}),plate:new THREE.MeshStandardMaterial({color:0xf4f0e8,roughness:0.35}),well:new THREE.MeshStandardMaterial({color:0xe7e1d6,roughness:0.4}),nap:new THREE.MeshStandardMaterial({color:0xd9a441,roughness:0.9}),steel:new THREE.MeshStandardMaterial({color:0xc9ccd0,metalness:0.6,roughness:0.3}),glass:new THREE.MeshStandardMaterial({color:0xdfeee9,transparent:true,opacity:0.35,roughness:0.05,depthWrite:false})});
-  [[-(w/2-8.5),0,-Math.PI/2],[w/2-8.5,0,Math.PI/2],[0,-(d/2-8.5),Math.PI],[0,d/2-8.5,0]].forEach(function(q){var s=new THREE.Group();s.position.set(q[0],h,q[1]);s.rotation.y=q[2];
+  [[0,d/2-8.5,0]].forEach(function(q){var s=new THREE.Group();s.position.set(q[0],h,q[1]);s.rotation.y=q[2];
     var pm=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,0.15,40),M.mat);pm.position.y=0.08;pm.receiveShadow=true;s.add(pm);
-    g.add(s);});}
+    g.add(s);});
+  /* centrepiece: squat teal ceramic vase with a loose bunch of flowers (orange and cream blooms, a couple of yellow) on green stems */
+  var vg=new THREE.Group();vg.position.set(0,h,0);
+  var vs=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(2.2,0),new THREE.Vector2(2.9,1.5),new THREE.Vector2(2.6,3.6),new THREE.Vector2(1.2,5.2),new THREE.Vector2(1.3,6)],28),new THREE.MeshStandardMaterial({color:0x2f7f7a,roughness:0.35}));vs.castShadow=true;vg.add(vs);
+  var stM=new THREE.MeshStandardMaterial({color:0x4f7a36,roughness:0.8}),bl=[0xe8742c,0xf3eadb,0xe8742c,0xf2c230,0xf3eadb,0xd9532b,0xf2c230];var rr=rng(9);
+  bl.forEach(function(c,i){var a=i/bl.length*Math.PI*2+rr()*0.5,lean=0.15+rr()*0.3,len=7+rr()*4;var st=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,len,6),stM);st.geometry.translate(0,len/2,0);st.position.y=5.4;st.rotation.z=Math.cos(a)*lean;st.rotation.x=Math.sin(a)*lean;vg.add(st);
+    var tip=new THREE.Vector3(0,len,0).applyEuler(st.rotation);var fh=new THREE.Mesh(new THREE.SphereGeometry(0.9+rr()*0.5,10,8),new THREE.MeshStandardMaterial({color:c,roughness:0.8}));fh.scale.y=0.7;fh.position.set(tip.x,5.4+tip.y,tip.z);vg.add(fh);});
+  g.add(vg);}
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
   if(it.weller){ /* Wayfair "Weller" dining table, dark walnut finish (the one you'd buy), 60 x 35 x 30: rectangular walnut-veneer top with a bevelled underside edge, slim recessed apron, four round tapered dowel legs that flare outward (mid-century) */
