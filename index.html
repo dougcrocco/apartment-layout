@@ -4375,7 +4375,8 @@ function startOver(){setView('walk');px=-75;pz=104;yaw=-0.5;pitch=-0.05;
   if(bc)bc.addEventListener('click',function(e){e.preventDefault();toggleCurtains();bc.blur();});
   if(bn)bn.addEventListener('click',function(e){e.preventDefault();setNight(!night);bn.blur();});
   var bw=document.getElementById('btnNow');if(bw)bw.addEventListener('click',function(e){e.preventDefault();setNowColours(!nowCols);bw.blur();});})();
-function frame(now){
+function frame(now){try{frameBody(now);}catch(err){if(!frame.warned){frame.warned=1;try{console.error(err);toast('Something glitched - press Start over if the view looks wrong');}catch(e2){}}requestAnimationFrame(frame);}}
+function frameBody(now){
   var dt=Math.min(0.05,(now-last)/1000);last=now;
   if(tapWalk>0){tapWalk-=dt;keys.TapW=tapWalk>0;}
   step(dt);updateDoors(dt);updateCurtains(dt);
