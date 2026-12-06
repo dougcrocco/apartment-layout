@@ -2465,10 +2465,10 @@ var BUILD={
   },
   box:function(it){var g=new THREE.Group();B(g,it.w,it.h,it.d,it.color,0,0,0);return g;}
 };
-function tableSettings(g,w,d,h){ /* just the four round terracotta placemats, one facing each chair (user: mats only) */
+function tableSettings(g,w,d,h){ /* just the four 15 in round terracotta placemats, 1 in in from the edge, one facing each chair (user: mats only) */
   var M=tableSettings.m||(tableSettings.m={mat:new THREE.MeshStandardMaterial({color:0x9a4a26,roughness:0.85}),plate:new THREE.MeshStandardMaterial({color:0xf4f0e8,roughness:0.35}),well:new THREE.MeshStandardMaterial({color:0xe7e1d6,roughness:0.4}),nap:new THREE.MeshStandardMaterial({color:0xd9a441,roughness:0.9}),steel:new THREE.MeshStandardMaterial({color:0xc9ccd0,metalness:0.6,roughness:0.3}),glass:new THREE.MeshStandardMaterial({color:0xdfeee9,transparent:true,opacity:0.35,roughness:0.05,depthWrite:false})});
-  [[-(w/2-7.5),0,-Math.PI/2],[w/2-7.5,0,Math.PI/2],[0,-(d/2-7.5),Math.PI],[0,d/2-7.5,0]].forEach(function(q){var s=new THREE.Group();s.position.set(q[0],h,q[1]);s.rotation.y=q[2];
-    var pm=new THREE.Mesh(new THREE.CylinderGeometry(7,7,0.15,40),M.mat);pm.position.y=0.08;pm.receiveShadow=true;s.add(pm);
+  [[-(w/2-8.5),0,-Math.PI/2],[w/2-8.5,0,Math.PI/2],[0,-(d/2-8.5),Math.PI],[0,d/2-8.5,0]].forEach(function(q){var s=new THREE.Group();s.position.set(q[0],h,q[1]);s.rotation.y=q[2];
+    var pm=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,0.15,40),M.mat);pm.position.y=0.08;pm.receiveShadow=true;s.add(pm);
     g.add(s);});}
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
