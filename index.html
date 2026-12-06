@@ -134,6 +134,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
         <button class="row" id="btnLDesk" title="Compare living-room desks">Desk</button>
       </div></details>
       <details class="acc" data-k="dining"><summary>Dining room</summary><div class="accb">
+        <button class="row" id="btnDChairs" title="Your Coronet chairs, or a mock-up of chairs to buy later">Chairs: Your Coronets</button>
         <button class="row" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Table</button>
         <button class="row" id="btnDStore" title="Bookcase or the antique chest by the living-room arch">Bookcase spot: Bookcase</button>
         <button class="row" id="btnHutch" title="Compare dining hutches">Hutch: Current</button>
@@ -1792,6 +1793,12 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 (function(){ /* keep the dining pendant (and its ceiling canopy) centred over the table wherever the table sits */
   function sync(){try{var t=diningTable();if(!t||!window.__pend)return;window.__pend.position.x=t.x;window.__pend.position.z=t.z;if(window.__pendCanopy){window.__pendCanopy.position.x=t.x;window.__pendCanopy.position.z=t.z;}}catch(e){}}
   setTimeout(sync,100);setInterval(sync,500);})();
+(function(){ /* dining chairs: your vintage Coronet folding chairs (what you own), or a mock-up of walnut wishbone chairs for later */
+  function chs(){return items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});}
+  function cur(){var k='own';try{k=localStorage.getItem('rp_dchairs')||'own';}catch(e){}return k;}
+  function apply(k){chs().forEach(function(c){if(k==='wish')c.wish=true;else delete c.wish;buildGroup(c);});var b=document.getElementById('btnDChairs');if(b)b.textContent='Chairs: '+(k==='wish'?'Wishbone walnut (later)':'Your Coronets');}
+  var b=document.getElementById('btnDChairs');if(b)b.addEventListener('click',function(e){e.preventDefault();var k=cur()==='wish'?'own':'wish';try{localStorage.setItem('rp_dchairs',k);}catch(err){}apply(k);save();});
+  setTimeout(function(){try{apply(cur());}catch(e){}},60);})();
 (function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
   set(true);/* always load with the buttons folded away */
@@ -2626,6 +2633,20 @@ BUILD.mcmtable=function(it){
   return g;
 };
 BUILD.mcmchair=function(it){
+  if(it.wish){ /* future pick (mock-up only): Wegner-style wishbone chair in walnut - round tapered legs, the back legs rise and curve into a steam-bent half-hoop top rail, Y-shaped back splat, natural paper-cord seat. Front faces +z */
+    var g=new THREE.Group(),W=Math.max(it.w,21),sh=17.5,wal=new THREE.MeshStandardMaterial({color:0x6e3e20,roughness:0.42});
+    var cc=mkCanvas(128,128),cx=cc.getContext('2d');cx.fillStyle='#c9ad7a';cx.fillRect(0,0,128,128);cx.strokeStyle='rgba(120,92,52,0.55)';cx.lineWidth=2;for(var q=0;q<128;q+=5){cx.beginPath();cx.moveTo(0,q);cx.lineTo(128,q+3);cx.stroke();cx.beginPath();cx.moveTo(q,0);cx.lineTo(q+3,128);cx.stroke();}
+    var cord=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cc),roughness:0.95});
+    function rod(a,b,r0,r1){var va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]),L=va.distanceTo(vb),m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,L,12),wal);m.position.copy(va).add(vb).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vb.clone().sub(va).normalize());m.castShadow=true;g.add(m);return m;}
+    var fx=W/2-1.6,fz=7.5,bx=W/2-2.4,bz=-7;
+    [-1,1].forEach(function(s){rod([s*fx,0,fz],[s*fx,sh,fz-0.5],0.7,0.95);rod([s*(bx+0.6),0,bz-1.2],[s*bx,sh,bz],0.7,0.95);rod([s*bx,sh,bz],[s*(bx-0.3),27,bz-0.8],0.95,0.9);});
+    var seat=new THREE.Mesh(new THREE.BoxGeometry(W-2.4,1.4,16),cord);seat.position.set(0,sh+0.4,0.2);seat.castShadow=true;g.add(seat);
+    BM(g,W-2.2,1.4,1.2,wal,0,sh-0.7,fz-0.4);BM(g,W-2.2,1.4,1.2,wal,0,sh-0.7,bz+0.4);
+    var hoop=new THREE.Mesh(new THREE.TorusGeometry(bx-0.3,0.85,10,28,Math.PI),wal);hoop.rotation.x=Math.PI/2;hoop.position.set(0,27,bz-0.8);hoop.scale.y=0.55;hoop.castShadow=true;g.add(hoop);
+    var yb=new THREE.Mesh(new THREE.BoxGeometry(1.6,6,0.7),wal);yb.position.set(0,sh+4,bz-0.2);g.add(yb);
+    [-1,1].forEach(function(s){var a=new THREE.Mesh(new THREE.BoxGeometry(1.3,6.6,0.6),wal);a.position.set(s*2.2,sh+9.3,bz-0.6);a.rotation.z=-s*0.5;g.add(a);});
+    BM(g,W-2.6,0.8,0.8,wal,0,6,fz-0.6);[-1,1].forEach(function(s){BM(g,0.8,0.8,14,wal,s*(fx-0.3),6,0.3);});
+    return g;}
   if(it.coronet){ /* your Coronet (Norquist / Stakmore) folding chairs, c. 1960s: walnut A-frame (one long member runs from the front foot up to the top of the back, a short rear leg meets it at a round hinge), black leather seat and wing-shaped back with four buttons (front = +z) */
     var g=new THREE.Group(),W=it.w,H=it.h,sh=17;
     var wal=new THREE.MeshStandardMaterial({color:0x7a4626,roughness:0.42}),vin=new THREE.MeshStandardMaterial({color:0x1c1a19,roughness:0.36,metalness:0.05}),btn=new THREE.MeshStandardMaterial({color:0x0e0d0c,roughness:0.3,metalness:0.2});
