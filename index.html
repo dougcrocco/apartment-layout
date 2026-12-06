@@ -1406,7 +1406,18 @@ B(room,24,0.3,40,'#8f7566',322,0.06,84,{roughness:1});
     var kh=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.2,10),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.7,roughness:0.3}));kh.rotation.x=Math.PI/2;kh.position.set(dx,lg+0.7+5*dh+dh*0.62,fz-0.65);room.add(kh);
     var pl=new THREE.Mesh(new THREE.SphereGeometry(3.2,12,10),new THREE.MeshStandardMaterial({color:0x3f7a45,roughness:0.9}));pl.position.set(dx-9,h+5.2,dz);room.add(pl);B(room,4,3.2,4,'#e8e1d0',dx-9,h,dz);
   })();
-  /* white louvered art piece: on the wall between the closet door and the bed */B(room,27,37,1.2,'#f7f5ee',519.5,38.5,RZ1-0.6);for(var ls=0;ls<12;ls++)B(room,23,1.3,1.4,'#e3e0d6',519.5,40.1+ls*2.9,RZ1-0.8);B(room,2.8,4.5,0.4,'#efe7d8',409.5,48.75,RZ1-0.3);
+  /* white louvered art piece ('blinds'): on the wall between the closet door and the bed */(function(){ /* reads as a little window with half-open mini blinds: white frame, a sunny outdoor view (sky, treetops, a neighbour's roofline) seen through the gaps between tilted white slats */
+    var fz=RZ1-0.6,cx=519.5,cy=57,W2=27,H2=37,c=mkCanvas(270,370),x=c.getContext('2d'),R=rng(77);
+    var sk=x.createLinearGradient(0,0,0,370);sk.addColorStop(0,'#8fbbe0');sk.addColorStop(0.55,'#d6e8f2');sk.addColorStop(1,'#f3efe2');x.fillStyle=sk;x.fillRect(0,0,270,370);
+    x.fillStyle='rgba(255,255,255,0.75)';[[60,70,40],[190,110,55]].forEach(function(cl){x.beginPath();x.ellipse(cl[0],cl[1],cl[2],cl[2]*0.35,0,0,7);x.fill();});
+    x.fillStyle='#c9b8a2';x.beginPath();x.moveTo(140,250);x.lineTo(200,210);x.lineTo(270,250);x.lineTo(270,370);x.lineTo(140,370);x.fill();x.fillStyle='#e9e2d4';x.fillRect(150,250,120,120);
+    for(var t=0;t<30;t++){x.fillStyle=['#5f8a4a','#4f7a3e','#6f9a55','#7aa35e'][t%4];x.beginPath();x.arc(R()*270,215+R()*160,22+R()*30,0,7);x.fill();}x.fillStyle='rgba(60,80,40,0.25)';x.fillRect(0,330,270,40);
+    var sun=x.createRadialGradient(40,40,5,40,40,140);sun.addColorStop(0,'rgba(255,248,215,0.8)');sun.addColorStop(1,'rgba(255,248,215,0)');x.fillStyle=sun;x.fillRect(0,0,270,370);
+    var view=new THREE.Mesh(new THREE.PlaneGeometry(W2-3,H2-3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));view.rotation.y=Math.PI;view.position.set(cx,cy,fz-0.1);room.add(view);
+    var fr='#f7f5ee';B(room,W2,1.5,1.6,fr,cx,cy+H2/2-1.5,fz-0.4);B(room,W2,1.5,1.6,fr,cx,cy-H2/2,fz-0.4);B(room,1.5,H2,1.6,fr,cx-W2/2+0.75,cy-H2/2,fz-0.4);B(room,1.5,H2,1.6,fr,cx+W2/2-0.75,cy-H2/2,fz-0.4);
+    var slM=new THREE.MeshStandardMaterial({color:0xf4f2ec,roughness:0.45,metalness:0.1});for(var ls=0;ls<38;ls++){var sl=new THREE.Mesh(new THREE.BoxGeometry(W2-3.2,1.0,0.05),slM);sl.rotation.x=1.05;sl.position.set(cx,cy-H2/2+2.0+ls*0.88,fz-0.9);room.add(sl);} /* mini blinds: 1 in aluminium slats, tilted half open */
+    B(room,0.1,H2-3,0.1,'#e6e1d6',cx-6,cy-H2/2+1.5,fz-1.25);B(room,0.1,H2-3,0.1,'#e6e1d6',cx+6,cy-H2/2+1.5,fz-1.25);B(room,W2-3,1.4,1.2,'#f4f2ec',cx,cy+H2/2-3.6,fz-0.9); /* ladder cords and the headrail */
+  })();B(room,2.8,4.5,0.4,'#efe7d8',409.5,48.75,RZ1-0.3);
 
   /* entry (open door) and closet door, both on the south wall; closet sits behind it, north of the main hall */
   mkDoor(room,{x:444.6,z:112.8,w:29.6,a0:Math.PI,a1:Math.PI/2,open:true,block:[371,401,86,100]});
