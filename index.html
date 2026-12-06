@@ -1858,16 +1858,17 @@ function cycleHutch(){var hu=diningHutch();if(!hu)return;var i=hu.style==='glass
 (function(){var b=document.getElementById('btnHutch');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleHutch();});setTimeout(function(){var hu=diningHutch();b.textContent='Hutch: '+(hu&&hu.style==='glass50'?'Walnut glass 50':'Current');},0);}})();
 /* ---------- dining table options (Dining table button) ---------- */
 var DTBL=[
-  {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,glassA:false,ellipse:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
-  {key:'oval',label:'Danish oval 64x48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,w:48,d:64,h:29.5,name:'Danish teak extendable table, leaf in (64 x 48 in)'}},
-  {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
-  {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
-  {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
-  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,ellipse:false,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}},
-  {key:'ovalT',label:'Walnut oval 66x38, tapered legs',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,base:'tapered',w:38,d:66,h:29.5,name:'Mid-century walnut oval table on splayed tapered legs (66 x 38 in)'}},
-  {key:'ovalP',label:'Walnut oval 66x40, pedestal base',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,base:'tulip',w:40,d:66,h:29.5,name:'Mid-century walnut oval table on a walnut pedestal base (66 x 40 in)'}}];
+  {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,glassA:false,ellipse:false,weller:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
+  {key:'oval',label:'Danish oval 64x48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,weller:false,w:48,d:64,h:29.5,name:'Danish teak extendable table, leaf in (64 x 48 in)'}},
+  {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,weller:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
+  {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,weller:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
+  {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,weller:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
+  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,ellipse:false,weller:false,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}},
+  {key:'ovalT',label:'Walnut oval 66x38, tapered legs',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,base:'tapered',w:38,d:66,h:29.5,name:'Mid-century walnut oval table on splayed tapered legs (66 x 38 in)'}},
+  {key:'ovalP',label:'Walnut oval 66x40, pedestal base',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,base:'tulip',w:40,d:66,h:29.5,name:'Mid-century walnut oval table on a walnut pedestal base (66 x 40 in)'}},
+  {key:'weller',label:'Weller walnut 60x35',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,name:'Weller dining table, walnut (60 x 35 in, Wayfair)'}}];
 function diningTable(){return items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];}
-function dtblIndex(t){if(!t)return 0;if(t.ellipse)return t.base==='tulip'?7:6;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
+function dtblIndex(t){if(!t)return 0;if(t.weller)return 8;if(t.ellipse)return t.base==='tulip'?7:6;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
 function seatChairs(t){var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});var ow=t.w/2+1,od=t.d/2+1;
   ch.forEach(function(c){var r=((c.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(Math.abs(r-Math.PI/2)<0.3){c.x=t.x-ow;c.z=t.z;}else if(Math.abs(r-3*Math.PI/2)<0.3){c.x=t.x+ow;c.z=t.z;}else if(r<0.3||r>2*Math.PI-0.3){c.x=t.x;c.z=t.z-od;}else{c.x=t.x;c.z=t.z+od;}buildGroup(c);});try{_tst[t.id]=tstate(t);}catch(e){}}
 function cycleTable(){var t=diningTable();if(!t)return;var o=DTBL[(dtblIndex(t)+1)%DTBL.length];Object.assign(t,o.set);buildGroup(t);seatChairs(t);save();
@@ -2466,6 +2467,15 @@ var BUILD={
 };
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
+  if(it.weller){ /* Wayfair "Weller" dining table, walnut, 60 x 35 x 30: rectangular walnut-veneer top with a bevelled underside edge, slim recessed apron, four round tapered dowel legs that flare outward (mid-century) */
+    var wv=woodMat('#7a4521',0.4),th=1.1;
+    var top=new THREE.Mesh(new THREE.BoxGeometry(w-1.2,th*0.55,d-1.2),wv);top.position.y=h-th*0.275;top.castShadow=true;top.receiveShadow=true;g.add(top);
+    var lip=new THREE.Mesh(new THREE.BoxGeometry(w,th*0.45,d),wv);lip.position.y=h-th*0.55-th*0.225+th*0.45;g.add(lip);
+    var bev=new THREE.Mesh(new THREE.BoxGeometry(w-2.6,th*0.5,d-2.6),wv);bev.position.y=h-th-0.25+0.25;g.add(bev);
+    var ax=w/2-6,az=d/2-4.5,ah=3;
+    BM(g,2*ax,ah,0.75,wv,0,h-th-ah,az);BM(g,2*ax,ah,0.75,wv,0,h-th-ah,-az);BM(g,0.75,ah,2*az,wv,-ax,h-th-ah,0);BM(g,0.75,ah,2*az,wv,ax,h-th-ah,0);
+    var LL=h-th-0.3;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){var l=new THREE.Mesh(new THREE.CylinderGeometry(0.95,0.55,LL,16),wv);l.position.set(q[0]*(ax+0.9),LL/2,q[1]*(az+0.9));l.rotation.z=-q[0]*0.12;l.rotation.x=q[1]*0.1;l.castShadow=true;g.add(l);});
+    return g;}
   if(it.ellipse){ /* true-ellipse mid-century dining tables: 'tapered' = walnut oval top, slim apron, four round tapered legs splayed outward; 'tulip' = walnut oval top on a turned walnut pedestal that flares to a wide oval foot (no white bases - user) */
     var ew=w/2,ed=d/2,th=1.0,sh=new THREE.Shape();sh.absellipse(0,0,ew,ed,0,Math.PI*2,false,0);
     var k3=6,cv3=mkCanvas(Math.round(w*k3),Math.round(d*k3)),c3=cv3.getContext('2d'),R3=rng(it.base==='tulip'?71:73);c3.fillStyle=it.base==='tulip'?'#7a4422':'#83491f';c3.fillRect(0,0,cv3.width,cv3.height);
