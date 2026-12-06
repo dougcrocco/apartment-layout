@@ -3812,10 +3812,10 @@ var CATALOG=[
 var PRESET=[
   {type:'rug',name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",x:65,z:70,rot:0,w:94,d:118,h:0.35,color:'#e6dfd2',round:false,pattern:'gatling'},
   {type:'mcmtable',x:67,z:70,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'},
-  {type:'mcmchair',name:'Coronet folding chair',x:65,z:43,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'mcmchair',name:'Coronet folding chair',x:90,z:70,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'mcmchair',name:'Coronet folding chair',x:65,z:93,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
-  {type:'mcmchair',name:'Coronet folding chair',x:40,z:70,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:67,z:39,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:85.5,z:70,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:67,z:101,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
+  {type:'mcmchair',name:'Coronet folding chair',x:48.5,z:70,rot:Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'barcart',name:'Round silver bar cart',x:14,z:13,rot:0,w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'plant',name:'Tall plant (window corner)',x:121,z:20,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',x:-20,z:-2,rot:-Math.PI/2,w:48,d:24,h:30,color:'#9a5a2e',style:'chromex'},
@@ -4650,7 +4650,7 @@ function normalizeDining(){
   var ch=items.filter(function(c){return (c.type==='mcmchair'||c.type==='chair')&&inD(c)&&!/desk/i.test(c.name);});
   ch.slice(4).forEach(function(c){removeItem(c.id);});ch=ch.slice(0,4);
   while(ch.length<4)ch.push(addItem({type:'mcmchair',name:'x',x:67,z:70}));
-  var spots=[[49,68,Math.PI/2],[85,68,-Math.PI/2],[67,36,0],[67,100,Math.PI]];
+  var spots=[[48.5,70,Math.PI/2],[85.5,70,-Math.PI/2],[67,39,0],[67,101,Math.PI]];
   ch.forEach(function(c,i){Object.assign(c,{type:'mcmchair',name:'Coronet folding chair',coronet:true,w:19.5,d:19.5,h:31,color:'#1c1a19',x:spots[i][0],z:spots[i][1],rot:spots[i][2]});delete c.extraRect;delete c.extraLeaf;buildGroup(c);});
   var rugs=items.filter(function(c){return c.type==='rug'&&inD(c)&&c.z<150;});
   rugs.slice(1).forEach(function(c){removeItem(c.id);});
@@ -4763,6 +4763,7 @@ try{if(!localStorage.getItem('rp_bk_noart')){localStorage.setItem('rp_bk_noart',
 try{if(!localStorage.getItem('rp_bk_decor')){localStorage.setItem('rp_bk_decor','1');items.forEach(function(c){if(c.type==='narrowbook'&&c.x>0&&c.x<130){c.decor=true;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_tbl_arch70')){localStorage.setItem('rp_tbl_arch63','1'); /* re-centre the table and rug on the living-room arch (arch centre now z 70) */var _t=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_t){_t.z=70;buildGroup(_t);if(typeof seatChairs==='function')seatChairs(_t);}var _rg=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130&&!c.hidden;})[0];if(_rg){_rg.z=70;buildGroup(_rg);}save();}}catch(e){}
 try{if(!localStorage.getItem('rp_rug70b')){localStorage.setItem('rp_rug70b','1');var _rg2=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130&&!c.hidden;})[0];if(_rg2){_rg2.z=70;buildGroup(_rg2);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_chairs_sym')){localStorage.setItem('rp_chairs_sym','1'); /* dining chairs evenly placed around the table: the window and chest chairs the same distance in from each end of the rug */var _tb=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_tb){var _ow=_tb.w/2+1,_od=_tb.d/2+1;items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;}).forEach(function(c){var r=((c.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(Math.abs(r-Math.PI/2)<0.4){c.x=_tb.x-_ow;c.z=_tb.z;}else if(Math.abs(r-3*Math.PI/2)<0.4){c.x=_tb.x+_ow;c.z=_tb.z;}else if(r<0.4||r>2*Math.PI-0.4){c.x=_tb.x;c.z=_tb.z-_od;}else{c.x=_tb.x;c.z=_tb.z+_od;}buildGroup(c);});save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
