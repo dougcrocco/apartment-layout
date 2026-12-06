@@ -1857,14 +1857,16 @@ function cycleHutch(){var hu=diningHutch();if(!hu)return;var i=hu.style==='glass
 (function(){var b=document.getElementById('btnHutch');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleHutch();});setTimeout(function(){var hu=diningHutch();b.textContent='Hutch: '+(hu&&hu.style==='glass50'?'Walnut glass 50':'Current');},0);}})();
 /* ---------- dining table options (Dining table button) ---------- */
 var DTBL=[
-  {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,glassA:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
-  {key:'oval',label:'Danish oval 64x48',set:{rect:false,oval:true,flip:false,glassA:false,w:48,d:64,h:29.5,name:'Danish teak extendable table, leaf in (64 x 48 in)'}},
-  {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
-  {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
-  {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
-  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}}];
+  {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,glassA:false,ellipse:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
+  {key:'oval',label:'Danish oval 64x48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,w:48,d:64,h:29.5,name:'Danish teak extendable table, leaf in (64 x 48 in)'}},
+  {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
+  {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
+  {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
+  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,ellipse:false,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}},
+  {key:'ovalT',label:'Walnut oval 66x38, tapered legs',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,base:'tapered',w:38,d:66,h:29.5,name:'Mid-century walnut oval table on splayed tapered legs (66 x 38 in)'}},
+  {key:'ovalP',label:'Tulip oval 66x40, white base',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,base:'tulip',w:40,d:66,h:29.5,name:'Walnut oval top on a white tulip pedestal, Saarinen-style (66 x 40 in)'}}];
 function diningTable(){return items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];}
-function dtblIndex(t){if(!t)return 0;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
+function dtblIndex(t){if(!t)return 0;if(t.ellipse)return t.base==='tulip'?7:6;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
 function seatChairs(t){var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});var ow=t.w/2+1,od=t.d/2+1;
   ch.forEach(function(c){var r=((c.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(Math.abs(r-Math.PI/2)<0.3){c.x=t.x-ow;c.z=t.z;}else if(Math.abs(r-3*Math.PI/2)<0.3){c.x=t.x+ow;c.z=t.z;}else if(r<0.3||r>2*Math.PI-0.3){c.x=t.x;c.z=t.z-od;}else{c.x=t.x;c.z=t.z+od;}buildGroup(c);});try{_tst[t.id]=tstate(t);}catch(e){}}
 function cycleTable(){var t=diningTable();if(!t)return;var o=DTBL[(dtblIndex(t)+1)%DTBL.length];Object.assign(t,o.set);buildGroup(t);seatChairs(t);save();
@@ -2463,6 +2465,23 @@ var BUILD={
 };
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
+  if(it.ellipse){ /* true-ellipse mid-century dining tables: 'tapered' = walnut oval top, slim apron, four round tapered legs splayed outward; 'tulip' = walnut oval top on a white cast pedestal that flares to a wide oval foot (Saarinen-style) */
+    var ew=w/2,ed=d/2,th=1.0,sh=new THREE.Shape();sh.absellipse(0,0,ew,ed,0,Math.PI*2,false,0);
+    var k3=6,cv3=mkCanvas(Math.round(w*k3),Math.round(d*k3)),c3=cv3.getContext('2d'),R3=rng(it.base==='tulip'?71:73);c3.fillStyle=it.base==='tulip'?'#7a4422':'#83491f';c3.fillRect(0,0,cv3.width,cv3.height);
+    for(var q3=0;q3<190;q3++){c3.strokeStyle='rgba(40,18,6,'+(0.05+R3()*0.13)+')';c3.lineWidth=0.8+R3()*2.6;var x3=R3()*cv3.width;c3.beginPath();c3.moveTo(x3,0);c3.bezierCurveTo(x3+(R3()-0.5)*50,cv3.height*0.33,x3+(R3()-0.5)*50,cv3.height*0.66,x3+(R3()-0.5)*24,cv3.height);c3.stroke();}
+    var tx3=new THREE.CanvasTexture(cv3);tx3.anisotropy=8;
+    var g3=new THREE.ExtrudeGeometry(sh,{depth:th,bevelEnabled:true,bevelThickness:0.2,bevelSize:0.3,bevelSegments:2,curveSegments:64});g3.rotateX(Math.PI/2);g3.translate(0,h,0);
+    var p3=g3.attributes.position,uv3=[];for(var i3=0;i3<p3.count;i3++){uv3.push((p3.getX(i3)+w/2)/w,1-(p3.getZ(i3)+d/2)/d);}g3.setAttribute('uv',new THREE.Float32BufferAttribute(uv3,2));
+    var top3=new THREE.Mesh(g3,new THREE.MeshStandardMaterial({map:tx3,roughness:0.4}));top3.castShadow=true;top3.receiveShadow=true;g.add(top3);
+    if(it.base==='tulip'){var wm3=new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:0.35}),prof=[];
+      for(var s3=0;s3<=24;s3++){var t3=s3/24,yy=t3*(h-th-0.2),rr=t3<0.12?9.5-t3/0.12*6.5:(t3<0.8?3+Math.pow((t3-0.12)/0.68,2)*0.4:3.4+Math.pow((t3-0.8)/0.2,2)*4.5);prof.push(new THREE.Vector2(rr,yy));}
+      var ped=new THREE.Mesh(new THREE.LatheGeometry(prof,48),wm3);ped.scale.z=1.35;ped.castShadow=true;g.add(ped);
+      var foot=new THREE.Mesh(new THREE.CylinderGeometry(9.6,10,0.6,48),wm3);foot.scale.z=1.35;foot.position.y=0.3;g.add(foot);}
+    else{var lm3=woodMat('#7d4320',0.45),ah=3.2;
+      var ap=new THREE.Shape();ap.absellipse(0,0,ew-5,ed-6,0,Math.PI*2,false,0);var hole=new THREE.Path();hole.absellipse(0,0,ew-5.8,ed-6.8,0,Math.PI*2,true,0);ap.holes.push(hole);
+      var ag=new THREE.ExtrudeGeometry(ap,{depth:ah,bevelEnabled:false,curveSegments:48});ag.rotateX(Math.PI/2);ag.translate(0,h-th,0);g.add(new THREE.Mesh(ag,lm3));
+      var LL3=h-th-0.5;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){var lx=q[0]*(ew-7)*0.7,lz=q[1]*(ed-8)*0.72,l=new THREE.Mesh(new THREE.CylinderGeometry(1.0,0.55,LL3,14),lm3);l.position.set(lx+q[0]*1.4,LL3/2,lz+q[1]*1.6);l.rotation.z=-q[0]*0.09;l.rotation.x=q[1]*0.09;l.castShadow=true;g.add(l);});}
+    return g;}
   if(it.glassA){ /* glass-top trestle table: 3/8 in tempered glass on a light oak base - a long centre beam, a crossbar at each end, four legs splaying out lengthwise and four braces angling from the middle of the beam down to the legs */
     var oak=woodMat('#b98a56',0.5),gl=new THREE.MeshStandardMaterial({color:0xcfe9df,transparent:true,opacity:0.28,roughness:0.05,metalness:0.1,depthWrite:false}),ge=new THREE.MeshStandardMaterial({color:0x9fd0bf,transparent:true,opacity:0.7,roughness:0.1});
     var top=new THREE.Mesh(new THREE.BoxGeometry(w,0.4,d),[ge,ge,gl,gl,ge,ge]);top.position.y=h-0.2;g.add(top);
