@@ -599,7 +599,7 @@ var ceilInner=new THREE.Mesh(new THREE.PlaneGeometry(90,140),ceilMat);ceilInner.
 });
 /* no flush ceiling light in the dining room: just a small canopy for the paper drum pendant's cord */
 var fix=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,1.2,20),new THREE.MeshStandardMaterial({color:0xf3eee6,roughness:0.6}));
-fix.position.set(65,H+1.4,68);ceilGroup.add(fix);
+fix.position.set(67,H+1.4,68);ceilGroup.add(fix);window.__pendCanopy=fix;
 /* beveled tray edge + coved wall-to-ceiling band (same style as the living room) */
 (function(){
   var A=[[18,18],[112,18],[112,162],[18,162]],Bq=[[20,20],[110,20],[110,160],[20,160]],pos=[],idx=[];
@@ -1652,7 +1652,7 @@ B(room,0.6,8,14,'#ece8e0',129.7,5,108);
 })();
 /* paper drum pendant over the dining table: your 20 in ribbed drum, bottom 32 in above the tabletop, glowing warm, on a black cord */
 (function(){
-  var g=new THREE.Group();g.position.set(67,0,68);ceilGroup.add(g);
+  var g=new THREE.Group();g.position.set(67,0,68);ceilGroup.add(g);window.__pend=g; /* follows the dining table (see pendOverTable) */
   var bot=62,dr=10,dh=12;
   var cord=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,120-(bot+dh),6),new THREE.MeshStandardMaterial({color:0x151515}));cord.position.y=(bot+dh)+(120-(bot+dh))/2;g.add(cord);
   var c=mkCanvas(256,96),cg=c.getContext('2d');cg.fillStyle='#fbf3df';cg.fillRect(0,0,256,96);
@@ -1789,6 +1789,9 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
     save();var btn=document.getElementById('btnDStore');if(btn)btn.textContent='Bookcase spot: '+(k==='chest'?'Antique chest':'Bookcase');}
   var btn=document.getElementById('btnDStore');if(btn)btn.addEventListener('click',function(e){e.preventDefault();var k=cur()==='chest'?'book':'chest';try{localStorage.setItem('rp_dstore',k);}catch(err){}apply(k);});
   setTimeout(function(){try{apply(cur());}catch(e){}},50);})();
+(function(){ /* keep the dining pendant (and its ceiling canopy) centred over the table wherever the table sits */
+  function sync(){try{var t=diningTable();if(!t||!window.__pend)return;window.__pend.position.x=t.x;window.__pend.position.z=t.z;if(window.__pendCanopy){window.__pendCanopy.position.x=t.x;window.__pendCanopy.position.z=t.z;}}catch(e){}}
+  setTimeout(sync,100);setInterval(sync,500);})();
 (function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
   set(true);/* always load with the buttons folded away */
