@@ -2471,7 +2471,7 @@ function tableSettings(g,w,d,h){ /* no placemats now - just a round linen cloth 
     var pm=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,0.15,40),M.mat);pm.position.y=0.08;pm.receiveShadow=true;s.add(pm);
     g.add(s);});
   /* centrepiece: squat teal ceramic vase with a loose bunch of flowers (orange and cream blooms, a couple of yellow) on green stems */
-  var cl=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.12,48),new THREE.MeshStandardMaterial({color:0xe9e0cf,roughness:0.95}));cl.position.set(0,h+0.06,0);cl.receiveShadow=true;g.add(cl); /* round linen cloth under the vase, about 16 in */
+  var cl=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.12,48),new THREE.MeshStandardMaterial({color:0xc7932c,roughness:0.95}));cl.position.set(0,h+0.06,0);cl.receiveShadow=true;g.add(cl); /* round mustard linen cloth under the vase, about 16 in */
   var vg=new THREE.Group();vg.position.set(0,h+0.12,0);
   var vs=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(2.2,0),new THREE.Vector2(2.9,1.5),new THREE.Vector2(2.6,3.6),new THREE.Vector2(1.2,5.2),new THREE.Vector2(1.3,6)],28),new THREE.MeshStandardMaterial({color:0x2f7f7a,roughness:0.35}));vs.castShadow=true;vg.add(vs);
   var stM=new THREE.MeshStandardMaterial({color:0x4f7a36,roughness:0.8}),bl=[0xe8742c,0xf3eadb,0xe8742c,0xf2c230,0xf3eadb,0xd9532b,0xf2c230];var rr=rng(9);
