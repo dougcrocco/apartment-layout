@@ -1624,6 +1624,37 @@ mkDoor(room,{x:-1,z:169,w:29,h:79.5,color:'#8d9f80',flat:true,knob:0xc9a24a,a0:M
 })();
 /* dining light switch: 5 in from the hall arch (arch edge at z 140) */B(room,0.6,4.6,2.8,'#efe7d8',129.7,47,133.6);
 B(room,0.6,8,14,'#ece8e0',129.7,5,108);
+/* your two pieces (drawn, not photographed): the 18 x 18 movie-poster collage mirror above the bar cart (west wall, window corner), and the antique devotional print (Santo Niño de Atocha) in its carved brown frame over the bookcase - see BUILD.narrowbook art:'atocha' */
+(function(){
+  var S=540,k=S/18,c=mkCanvas(S,S),x=c.getContext('2d'),R=rng(31);
+  x.fillStyle='#141210';x.fillRect(0,0,S,S);
+  function dots(x0,y0,w,h,step,r){x.fillStyle='rgba(205,205,195,0.85)';for(var u=x0+step/2;u<x0+w;u+=step)for(var v=y0+step/2;v<y0+h;v+=step){x.beginPath();x.arc(u+(R()-0.5)*2,v+(R()-0.5)*2,r,0,7);x.fill();}}
+  var pal=[['#d8434e','#f2d1b8','#3a2a24'],['#c9384a','#e9c9a4','#1e2a3a'],['#3d6fa8','#e8d6a8','#c43a3a'],['#e8c9a0','#c23b3b','#2b2b2b'],['#b9323e','#f0b7a4','#1b1b1b'],['#efe3c2','#4a6a8c','#b8342f'],['#6a2a2a','#e0a080','#e9d8b0'],['#d24c6a','#f3d6c0','#2a1e1a']];
+  function poster(px,py,pw,ph,i){var p=pal[i%pal.length],X=px*k,Y=py*k,W=pw*k,H=ph*k;x.fillStyle=p[0];x.fillRect(X,Y,W,H);
+    var g=x.createLinearGradient(X,Y,X,Y+H);g.addColorStop(0,'rgba(255,240,210,0.15)');g.addColorStop(1,'rgba(40,20,10,0.25)');x.fillStyle=g;x.fillRect(X,Y,W,H);
+    var lay=i%3,fx=X+W*(0.3+R()*0.35),fy=Y+H*(0.3+R()*0.12),fr2=W*(0.11+R()*0.07);
+    x.fillStyle='rgba(20,15,12,0.45)';x.beginPath();x.moveTo(X,Y+H*(0.55+R()*0.2));x.lineTo(X+W,Y+H*(0.35+R()*0.2));x.lineTo(X+W,Y+H*0.78);x.lineTo(X,Y+H*0.78);x.fill(); /* dramatic diagonal shadow */
+    x.fillStyle=p[2];x.beginPath();x.ellipse(fx+fr2*0.15,fy-fr2*0.35,fr2*1.15,fr2*0.9,0,0,7);x.fill(); /* hair */
+    x.fillStyle=p[1];x.beginPath();x.ellipse(fx,fy,fr2*0.85,fr2,R()*0.4-0.2,0,7);x.fill(); /* face */
+    x.beginPath();x.moveTo(fx-fr2*2.2,Y+H*0.78);x.quadraticCurveTo(fx,fy+fr2*0.6,fx+fr2*2.2,Y+H*0.78);x.fill(); /* shoulders */
+    if(lay>0){var gx=fx+(fx>X+W/2?-1:1)*W*0.28,gy=fy+H*0.06;x.fillStyle=p[2];x.beginPath();x.ellipse(gx,gy-fr2*0.3,fr2*0.95,fr2*0.8,0,0,7);x.fill();x.fillStyle='#'+lighten(p[1],-0.12).getHexString();x.beginPath();x.ellipse(gx,gy,fr2*0.75,fr2*0.9,0,0,7);x.fill();} /* second star */
+    x.fillStyle='#d23a3a';x.save();x.translate(X+W*0.5,Y+H*0.74);x.rotate(-0.12);x.fillRect(-W*0.36,-H*0.05,W*0.72,H*0.08);x.restore(); /* script title */
+    x.fillStyle=p[2];x.fillRect(X+W*0.12,Y+H*0.8,W*0.76,H*0.07);x.fillRect(X+W*0.2,Y+H*0.9,W*0.6,H*0.03);x.fillRect(X+W*0.15,Y+H*0.06,W*0.7,H*0.05); /* title bars */
+    x.strokeStyle='rgba(0,0,0,0.5)';x.lineWidth=2;x.strokeRect(X,Y,W,H);}
+  /* tiles laid out like the photo: three across the top with dotted panels between, two down each side, four across the bottom */
+  dots(0,0,S,S,0.75*k,0);
+  x.fillStyle='#141210';x.fillRect(0.5*k,0.5*k,17*k,17*k);
+  dots(5.4*k,0.5*k,1.2*k,5.6*k,0.6*k,3.2);dots(11.4*k,0.5*k,1.2*k,5.6*k,0.6*k,3.2);
+  [0,0.15*k,17.85*k].forEach(function(){});
+  x.fillStyle='rgba(205,205,195,0.85)';for(var e=0.25*k;e<S;e+=0.55*k){[[e,0.25*k],[e,S-0.25*k],[0.25*k,e],[S-0.25*k,e]].forEach(function(pt){x.beginPath();x.arc(pt[0],pt[1],2.6,0,7);x.fill();});}
+  var T=[[0.6,0.6,4.7,5.6],[6.7,0.6,4.6,5.4],[12.7,0.6,4.7,6.2],[0.6,6.4,4.0,4.6],[0.6,11.2,4.0,4.6],[13.3,7.0,4.1,4.3],[13.3,11.5,4.1,4.3],[4.8,13.0,3.3,3.9],[8.3,13.0,3.3,3.9]];
+  T.forEach(function(t,i){poster(t[0],t[1],t[2],t[3],i);});
+  x.fillStyle='#141210';x.fillRect(4.8*k,5.9*k,8.3*k,0.3*k);
+  var tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
+  var g=new THREE.Group();g.position.set(0.9,50,13);g.rotation.y=Math.PI/2;room.add(g);
+  var fr=new THREE.Mesh(new THREE.BoxGeometry(18,18,1.2),[new THREE.MeshStandardMaterial({color:0x141210}),new THREE.MeshStandardMaterial({color:0x141210}),new THREE.MeshStandardMaterial({color:0x141210}),new THREE.MeshStandardMaterial({color:0x141210}),new THREE.MeshStandardMaterial({map:tex,roughness:0.55}),new THREE.MeshStandardMaterial({color:0x141210})]);fr.castShadow=true;g.add(fr);
+  var mir=new THREE.Mesh(new THREE.PlaneGeometry(7.6,6.9),new THREE.MeshStandardMaterial({color:0xf2f6f5,metalness:0.35,roughness:0.05,envMap:chromeEnv(),envMapIntensity:1.5}));mir.position.set(0,-0.6,0.62);g.add(mir);
+})();
 /* one horizontal framed mid-century print centred over the antique chest on the dining back wall (replaces the pair that flanked the hutch): 42 x 28 frame, centred 58 in like the other art in the room */
 (function(){
   var fw=40,fh=26,g=new THREE.Group();g.position.set(65,58,179.3);g.rotation.y=Math.PI;room.add(g);
@@ -3558,7 +3589,34 @@ BUILD.narrowbook=function(it){
   var R=rng(it.id||11),cols=['#e8e1d0','#2f6f6a','#d19a2a','#b5632c','#3a2a22','#7a2a2a','#4a6a8a'];
   for(var q=0;q<rows;q++){var y0=lg+t+q*rh,x=-w/2+t+0.4,mx=w/2-t-0.4-(q%2?6:0);while(x<mx){var bw=0.8+R()*1.2,bh=Math.max(4,rh-2-R()*3);B(g,bw,bh,d*0.7,cols[(R()*cols.length)|0],x+bw/2,y0,0.2);x+=bw+0.05;}
     if(q%2){var v=new THREE.Mesh(new THREE.CylinderGeometry(1.4,2,5,12),new THREE.MeshStandardMaterial({color:q===1?0xd19a2a:0x2f6f6a,roughness:0.35}));v.position.set(w/2-t-3.4,y0+2.5,0.2);g.add(v);}}
-  if(it.art){
+  if(it.art==='atocha'){ /* your antique devotional print (Santo Niño de Atocha) in a brown wood frame with dark carved corner ornaments, about 17 x 21 (drawn, not a photo) */
+    var aw=17,ah=21,ay=h+17,cv=mkCanvas(340,420),x=cv.getContext('2d');
+    x.fillStyle='#ecdcb8';x.fillRect(0,0,340,420);
+    x.fillStyle='#bcd0d6';x.beginPath();x.moveTo(40,400);x.lineTo(40,120);x.arc(170,120,130,Math.PI,0,false);x.lineTo(300,400);x.closePath();x.fill();
+    var hg=x.createRadialGradient(170,165,8,170,165,80);hg.addColorStop(0,'rgba(245,215,130,0.95)');hg.addColorStop(1,'rgba(245,215,130,0)');x.fillStyle=hg;x.fillRect(80,80,180,180);
+    x.strokeStyle='#5e7d48';x.lineWidth=3;x.beginPath();x.moveTo(28,410);x.lineTo(28,120);x.arc(170,120,142,Math.PI,0,false);x.lineTo(312,410);x.stroke();
+    for(var t=0;t<26;t++){var yy=400-t*12;if(yy>130){[[22,yy],[318,yy]].forEach(function(p){x.fillStyle='#b8452f';x.beginPath();x.arc(p[0],p[1],3.2,0,7);x.fill();});}}
+    [[50,45],[290,45]].forEach(function(p){x.fillStyle='#d7c79c';x.beginPath();x.arc(p[0],p[1],26,0,7);x.fill();x.strokeStyle='#8a6a3a';x.lineWidth=2;x.stroke();});
+    [[135,75],[205,72]].forEach(function(p){x.fillStyle='#f0d2b2';x.beginPath();x.arc(p[0],p[1],11,0,7);x.fill();x.fillStyle='rgba(250,250,245,0.8)';x.beginPath();x.ellipse(p[0]-14,p[1]+2,10,5,0.4,0,7);x.ellipse(p[0]+14,p[1]+2,10,5,-0.4,0,7);x.fill();});
+    x.fillStyle='#8e7a5a';x.fillRect(132,175,76,110); /* chair */
+    x.fillStyle='#5f78a8';x.beginPath();x.moveTo(140,205);x.lineTo(200,205);x.lineTo(222,345);x.lineTo(118,345);x.closePath();x.fill(); /* blue robe */
+    x.fillStyle='#6a4a30';x.beginPath();x.moveTo(132,200);x.quadraticCurveTo(170,185,208,200);x.lineTo(214,250);x.quadraticCurveTo(170,262,126,250);x.closePath();x.fill(); /* brown cape */
+    x.fillStyle='#f5efe2';x.beginPath();x.ellipse(170,196,24,8,0,0,7);x.fill(); /* lace collar */
+    x.fillStyle='#f0d2b2';x.beginPath();x.arc(170,176,15,0,7);x.fill();
+    x.fillStyle='#2b2a33';x.beginPath();x.ellipse(170,162,26,6,0,0,7);x.fill();x.fillRect(156,148,28,14); /* hat */
+    x.fillStyle='#f3efe6';x.beginPath();x.ellipse(176,146,9,5,0.4,0,7);x.fill(); /* plume */
+    x.strokeStyle='#8a6a3a';x.lineWidth=3;x.beginPath();x.moveTo(228,140);x.lineTo(212,345);x.stroke();x.fillStyle='#c9a24a';x.beginPath();x.arc(228,150,7,0,7);x.arc(229,134,5,0,7);x.fill(); /* staff with gourd */
+    x.strokeStyle='#9a7a4a';x.lineWidth=2;x.strokeRect(100,232,26,22); /* basket */
+    [[95,355],[245,355]].forEach(function(p){x.fillStyle='#b9a27a';x.beginPath();x.moveTo(p[0]-10,p[1]+40);x.lineTo(p[0]+10,p[1]+40);x.lineTo(p[0]+14,p[1]);x.lineTo(p[0]-14,p[1]);x.closePath();x.fill();
+      [[0,-8],[-9,-4],[9,-4],[-4,-14],[5,-15]].forEach(function(q,j){x.fillStyle=j%2?'#e8a4a0':'#d97f86';x.beginPath();x.arc(p[0]+q[0],p[1]+q[1],6,0,7);x.fill();});x.fillStyle='#6f8a52';x.fillRect(p[0]-12,p[1]-2,24,3);});
+    x.strokeStyle='rgba(120,100,70,0.35)';x.lineWidth=1;for(var fy=350;fy<400;fy+=10){x.beginPath();x.moveTo(40,fy);x.lineTo(300,fy);x.stroke();}
+    var ag=new THREE.Group();ag.position.set(0,ay,-d/2-0.6);g.add(ag);
+    var fm=new THREE.MeshStandardMaterial({color:0x6a3e22,roughness:0.5}),dk=new THREE.MeshStandardMaterial({color:0x2a1e18,roughness:0.6});
+    var fb=new THREE.Mesh(new THREE.BoxGeometry(aw+4,ah+4,1.4),fm);fb.castShadow=true;ag.add(fb);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){for(var n=0;n<9;n++){var along=n<5,t=along?n:n-4,o=new THREE.Mesh(new THREE.SphereGeometry(0.55+((n*7)%3)*0.12,8,6),dk);o.position.set(q[0]*(aw/2+1.2-(along?t*1.1:0)),q[1]*(ah/2+1.2-(along?0:t*1.1)),0.75);o.scale.set(1.3,0.8,0.35);o.rotation.z=n*0.7;ag.add(o);}}); /* carved leafy scrolls along each corner */
+    var pr=new THREE.Mesh(new THREE.PlaneGeometry(aw,ah),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv),roughness:0.8}));pr.position.z=0.72;ag.add(pr);
+    var gl=new THREE.Mesh(new THREE.PlaneGeometry(aw,ah),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.08,roughness:0.05,depthWrite:false}));gl.position.z=0.75;ag.add(gl);
+  } else if(it.art){
     /* framed mid-century print on the wall above: olive arch, rust sun, mustard half-moon, teal lines */
     var aw=18,ah=24,ay=h+9,c2=mkCanvas(360,480),x=c2.getContext('2d');
     x.fillStyle='#efe6d2';x.fillRect(0,0,360,480);
@@ -3771,7 +3829,7 @@ var PRESET=[
   {type:'plant',name:'Tall plant (window corner)',x:121,z:20,rot:0,w:20,d:20,h:64,color:'#3f7a45'},
   {type:'desk',name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',x:-20,z:-2,rot:-Math.PI/2,w:48,d:24,h:30,color:'#9a5a2e',style:'chromex'},
   {type:'mcmchair',name:'Desk chair',x:-39,z:-2,rot:Math.PI/2,w:18,d:19,h:32,color:'#d19a2a'},
-  {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:118.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',art:true},
+  {type:'narrowbook',name:'Narrow bookcase',x:5.6,z:118.9,rot:Math.PI/2,w:22,d:10,h:40,color:'#80461f',art:'atocha'},
   /* living room */
   {type:'rug',name:"Modern green abstract rug (7' x 9', bedroom)",x:374,z:24,rot:0,w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
   {type:'rug',name:'Living rug',x:-110,z:42,rot:0,w:120,d:96,h:0.5,color:'#d9cfbf',pattern:'mcm'},
@@ -4708,6 +4766,7 @@ try{if(!localStorage.getItem('rp_dining_swap1')){localStorage.setItem('rp_dining
   _chs.forEach(function(c){if(c!==_cs)removeItem(c.id);});
   Object.assign(_cs,{name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20});delete _cs.dspot;delete _cs.hidden;buildGroup(_cs);
   localStorage.setItem('rp_dstore','book');save();}}catch(e){}
+try{if(!localStorage.getItem('rp_atocha')){localStorage.setItem('rp_atocha','1');items.forEach(function(c){if(c.type==='narrowbook'&&c.x>0&&c.x<130&&c.art){c.art='atocha';buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
