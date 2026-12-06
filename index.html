@@ -130,6 +130,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
         <button class="row" id="btnSect" title="Compare a sectional with the sofa and daybed">Couch</button>
         <button class="row" id="btnDaybed" title="Compare daybed upholstery colours">Daybed</button>
         <button class="row" id="btnDbRun" title="Rust runner under the daybed on/off">Daybed runner</button>
+        <button class="row" id="btnTVs" title="TV stand options">TV stand: Walnut low console</button>
         <button class="row" id="btnLRug" title="Compare living room rugs">Rug</button>
         <button class="row" id="btnLDesk" title="Compare living-room desks">Desk</button>
       </div></details>
@@ -1799,6 +1800,15 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
   function apply(k){chs().forEach(function(c){if(k==='wish')c.wish=true;else delete c.wish;buildGroup(c);});var b=document.getElementById('btnDChairs');if(b)b.textContent='Chairs: '+(k==='wish'?'Wishbone walnut (later)':'Your Coronets');}
   var b=document.getElementById('btnDChairs');if(b)b.addEventListener('click',function(e){e.preventDefault();var k=cur()==='wish'?'own':'wish';try{localStorage.setItem('rp_dchairs',k);}catch(err){}apply(k);save();});
   setTimeout(function(){try{apply(cur());}catch(e){}},60);})();
+(function(){ /* living-room TV stand: the rosewood sideboard you didn't end up getting stays as an option; default is a plain low walnut console */
+  var TVS=[{k:'walnut',label:'Walnut low console',set:{rosewood:false,w:66,d:18,h:52,color:'#6b4423',name:'Low walnut TV console (66 in) + 59\u2033 TV'}},
+           {k:'rose',label:'Rosewood sideboard 88 (didn\u2019t get)',set:{rosewood:true,w:88,d:20,h:63,color:'#6b2e17',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59\u2033 TV'}}];
+  function tv(){return items.filter(function(c){return c.type==='tvconsole'&&c.x<-4;})[0];}
+  function idx(){var t=tv();return t&&t.rosewood?1:0;}
+  function label(){var b=document.getElementById('btnTVs');if(b)b.textContent='TV stand: '+TVS[idx()].label;}
+  setTimeout(function(){try{if(!localStorage.getItem('rp_tv_norose')){localStorage.setItem('rp_tv_norose','1');var t0=tv();if(t0){Object.assign(t0,TVS[0].set);buildGroup(t0);save();}}}catch(e){}label();},30);
+  var b=document.getElementById('btnTVs');if(b)b.addEventListener('click',function(e){e.preventDefault();var t=tv();if(!t)return;var o=TVS[(idx()+1)%TVS.length];Object.assign(t,o.set);buildGroup(t);save();label();toast(o.set.name);});
+  setTimeout(label,0);})();
 (function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
   set(true);/* always load with the buttons folded away */
@@ -3759,7 +3769,7 @@ var PRESET=[
   {type:'appot',name:'Architectural Pottery cylinder on walnut stand',x:-51,z:122,rot:0,w:10,d:10,h:28,stand:14,color:'#f2efe8',style:'cyl'},
   {type:'appot',name:'Architectural Pottery bullet planter on iron stand',x:-152,z:124,rot:0,w:10,d:10,h:24,color:'#c4562f',style:'bullet'},
   {type:'lamp',name:'Floor lamp',x:-16,z:124,rot:0,w:14,d:14,h:62,color:'#f1e4c4'},
-  {type:'tvconsole',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59″ TV',x:-100,z:121,rot:Math.PI,w:88,d:20,h:63,color:'#6b2e17',rosewood:true},
+  {type:'tvconsole',name:'Low walnut TV console (66 in) + 59″ TV',x:-100,z:121,rot:Math.PI,w:66,d:18,h:52,color:'#6b4423',rosewood:false},
   {type:'leathersofa',name:'Brown leather sofa',x:-118.5,z:9,rot:0,w:84,d:40,h:32,color:'#6e4224'},
   {type:'noguchi',name:'Noguchi-style glass coffee table',x:-118.5,z:64,rot:-0.2,w:50,d:36,h:16,color:'#5a3118'},
   
