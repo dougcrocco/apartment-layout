@@ -1621,23 +1621,20 @@ mkDoor(room,{x:-1,z:169,w:29,h:79.5,color:'#8d9f80',flat:true,knob:0xc9a24a,a0:M
 })();
 /* dining light switch: 5 in from the hall arch (arch edge at z 140) */B(room,0.6,4.6,2.8,'#efe7d8',129.7,47,133.6);
 B(room,0.6,8,14,'#ece8e0',129.7,5,108);
-/* pair of framed mid-century prints either side of the hutch (dining back wall), centred 58 in */
+/* one horizontal framed mid-century print centred over the antique chest on the dining back wall (replaces the pair that flanked the hutch): 36 x 22 frame, bottom about 2 ft above the chest */
 (function(){
-  function print(px,draw){
-    var g=new THREE.Group();g.position.set(px,58,179.3);g.rotation.y=Math.PI;room.add(g);
-    var fw=18,fh=24,c=mkCanvas(300,400),x=c.getContext('2d');x.fillStyle='#f1e9d8';x.fillRect(0,0,300,400);draw(x);
-    var fr=new THREE.MeshStandardMaterial({color:0x3a2416,roughness:0.5});
-    var b=new THREE.Mesh(new THREE.BoxGeometry(fw+1.4,fh+1.4,1),fr);b.castShadow=true;g.add(b);
-    var m=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({color:0xf7f3ea,roughness:0.9}));m.position.z=0.52;g.add(m);
-    var pr=new THREE.Mesh(new THREE.PlaneGeometry(fw-4,fh-5),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:0.85}));pr.position.z=0.54;g.add(pr);}
-  print(25,function(x){ /* stacked arcs and a sun */
-    x.fillStyle='#d9a531';x.beginPath();x.arc(200,110,46,0,Math.PI*2);x.fill();
-    [['#2f6f6a',150],['#c4562f',115],['#3a2a20',80]].forEach(function(a,i){x.fillStyle=a[0];x.beginPath();x.arc(150,400,a[1]+40,Math.PI,0);x.fill();});
-    x.fillStyle='#f1e9d8';x.beginPath();x.arc(150,400,70,Math.PI,0);x.fill();});
-  print(105,function(x){ /* leaves on stems */
-    x.strokeStyle='#3a2a20';x.lineWidth=5;x.beginPath();x.moveTo(150,380);x.quadraticCurveTo(140,240,170,90);x.stroke();
-    [[120,300,'#2f6f6a',-0.6],[185,250,'#c4562f',0.6],[125,190,'#d9a531',-0.7],[185,140,'#2f6f6a',0.5],[150,85,'#c4562f',0]].forEach(function(l){x.save();x.translate(l[0],l[1]);x.rotate(l[3]);x.fillStyle=l[2];x.beginPath();x.ellipse(0,0,22,48,0,0,Math.PI*2);x.fill();x.restore();});
-    x.fillStyle='#3a2a20';x.fillRect(80,378,140,8);});
+  var fw=34,fh=20,g=new THREE.Group();g.position.set(65,52,179.3);g.rotation.y=Math.PI;room.add(g);
+  var c=mkCanvas(680,400),x=c.getContext('2d');x.fillStyle='#f1e9d8';x.fillRect(0,0,680,400);
+  x.fillStyle='#d9a531';x.beginPath();x.arc(500,120,58,0,Math.PI*2);x.fill();
+  [['#2f6f6a',220,0.0],['#c4562f',170,0.12],['#3a2a20',120,0.24]].forEach(function(a){x.fillStyle=a[0];x.beginPath();x.arc(230,400,a[1],Math.PI,0);x.fill();});
+  x.fillStyle='#f1e9d8';x.beginPath();x.arc(230,400,70,Math.PI,0);x.fill();
+  x.fillStyle='#8a8f4a';x.fillRect(430,250,200,150);x.fillStyle='#c4562f';x.beginPath();x.arc(530,250,100,Math.PI,0);x.fill();
+  x.strokeStyle='#3a2a20';x.lineWidth=5;x.beginPath();x.moveTo(380,60);x.lineTo(380,360);x.stroke();
+  [[380,120,-1],[380,190,1],[380,260,-1]].forEach(function(l){x.fillStyle='#2f6f6a';x.beginPath();x.ellipse(l[0]+l[2]*34,l[1],36,15,l[2]*-0.5,0,Math.PI*2);x.fill();});
+  var fr=new THREE.MeshStandardMaterial({color:0x3a2416,roughness:0.5});
+  var bx=new THREE.Mesh(new THREE.BoxGeometry(fw+2,fh+2,1),fr);bx.castShadow=true;g.add(bx);
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({color:0xf7f3ea,roughness:0.9}));m.position.z=0.52;g.add(m);
+  var pr=new THREE.Mesh(new THREE.PlaneGeometry(fw-5,fh-5),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:0.85}));pr.position.z=0.54;g.add(pr);
 })();
 /* living-room light switch: TV wall, just east of the door (keep it clear) */B(room,2.8,4.6,0.6,'#efe7d8',-167,46,130.6);
 /* starburst mirror over the walnut sideboard in the living room */
