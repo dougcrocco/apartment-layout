@@ -1866,7 +1866,7 @@ var DTBL=[
   {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,ellipse:false,weller:false,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}},
   {key:'ovalT',label:'Walnut oval 66x38, tapered legs',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,base:'tapered',w:38,d:66,h:29.5,name:'Mid-century walnut oval table on splayed tapered legs (66 x 38 in)'}},
   {key:'ovalP',label:'Walnut oval 66x40, pedestal base',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,base:'tulip',w:40,d:66,h:29.5,name:'Mid-century walnut oval table on a walnut pedestal base (66 x 40 in)'}},
-  {key:'weller',label:'Weller walnut 60x35',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,name:'Weller dining table, walnut (60 x 35 in, Wayfair)'}}];
+  {key:'weller',label:'Weller dark walnut 60x35',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'}}];
 function diningTable(){return items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];}
 function dtblIndex(t){if(!t)return 0;if(t.weller)return 8;if(t.ellipse)return t.base==='tulip'?7:6;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
 function seatChairs(t){var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});var ow=t.w/2+1,od=t.d/2+1;
@@ -2479,8 +2479,8 @@ function tableSettings(g,w,d,h){ /* four place settings, one facing each chair: 
     g.add(s);});}
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
-  if(it.weller){ /* Wayfair "Weller" dining table, walnut, 60 x 35 x 30: rectangular walnut-veneer top with a bevelled underside edge, slim recessed apron, four round tapered dowel legs that flare outward (mid-century) */
-    var wv=woodMat('#7a4521',0.4),th=1.1;
+  if(it.weller){ /* Wayfair "Weller" dining table, dark walnut finish (the one you'd buy), 60 x 35 x 30: rectangular walnut-veneer top with a bevelled underside edge, slim recessed apron, four round tapered dowel legs that flare outward (mid-century) */
+    var wv=woodMat('#4f2a17',0.38),th=1.1;
     var top=new THREE.Mesh(new THREE.BoxGeometry(w-1.2,th*0.55,d-1.2),wv);top.position.y=h-th*0.275;top.castShadow=true;top.receiveShadow=true;g.add(top);
     var lip=new THREE.Mesh(new THREE.BoxGeometry(w,th*0.45,d),wv);lip.position.y=h-th*0.55-th*0.225+th*0.45;g.add(lip);
     var bev=new THREE.Mesh(new THREE.BoxGeometry(w-2.6,th*0.5,d-2.6),wv);bev.position.y=h-th-0.25+0.25;g.add(bev);
@@ -4223,6 +4223,8 @@ function floorPoint(e){
 }
 var drag=null;
 var cv=renderer.domElement;
+/* if the phone/browser drops the 3D graphics (WebGL context lost, which freezes the view), reload by itself */
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();try{toast('3D view reset - reloading…');}catch(err){}setTimeout(function(){location.reload();},900);},false);
 /* two-finger pinch on phones/tablets: zoom the plan view around the fingers, and pan with the midpoint */
 var touches={},pinching=false,pinch0=null;
 function tList(){return Object.keys(touches).map(function(k){return touches[k];});}
