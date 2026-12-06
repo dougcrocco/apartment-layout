@@ -1820,12 +1820,13 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 (function(){ /* keep the dining pendant (and its ceiling canopy) centred over the table wherever the table sits */
   function sync(){try{var t=diningTable();if(!t||!window.__pend)return;window.__pend.position.x=t.x;window.__pend.position.z=t.z;if(window.__pendCanopy){window.__pendCanopy.position.x=t.x;window.__pendCanopy.position.z=t.z;}}catch(e){}}
   setTimeout(sync,100);setInterval(sync,500);})();
-(function(){ /* dining chairs: your vintage Coronet folding chairs (what you own), or a mock-up of walnut wishbone chairs for later */
+(function(){ /* dining chairs button: your vintage Coronet folding chairs or a walnut wishbone mock-up, each one-per-side or two-per-side */
+  var OPTS=[{c:'own',s:'around',l:'Your Coronets, one each side'},{c:'own',s:'pairs',l:'Your Coronets, two per side'},{c:'wish',s:'around',l:'Wishbone walnut (later), one each side'},{c:'wish',s:'pairs',l:'Wishbone walnut (later), two per side'}];
+  function cur(){var c='own',st='around';try{c=localStorage.getItem('rp_dchairs')||'own';st=localStorage.getItem('rp_seat')||'around';}catch(e){}var i=OPTS.findIndex(function(o){return o.c===c&&o.s===st;});return i<0?0:i;}
   function chs(){return items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});}
-  function cur(){var k='own';try{k=localStorage.getItem('rp_dchairs')||'own';}catch(e){}return k;}
-  function apply(k){chs().forEach(function(c){if(k==='wish')c.wish=true;else delete c.wish;buildGroup(c);});var b=document.getElementById('btnDChairs');if(b)b.textContent='Chairs: '+(k==='wish'?'Wishbone walnut (later)':'Your Coronets');}
-  var b=document.getElementById('btnDChairs');if(b)b.addEventListener('click',function(e){e.preventDefault();var k=cur()==='wish'?'own':'wish';try{localStorage.setItem('rp_dchairs',k);}catch(err){}apply(k);save();});
-  setTimeout(function(){try{apply(cur());}catch(e){}},60);})();
+  function apply(i,move){var o=OPTS[i];chs().forEach(function(c){if(o.c==='wish')c.wish=true;else delete c.wish;buildGroup(c);});if(move&&window.__seat)window.__seat(o.s);var b=document.getElementById('btnDChairs');if(b)b.textContent='Chairs: '+o.l;}
+  var b=document.getElementById('btnDChairs');if(b)b.addEventListener('click',function(e){e.preventDefault();var i=(cur()+1)%OPTS.length;try{localStorage.setItem('rp_dchairs',OPTS[i].c);localStorage.setItem('rp_seat',OPTS[i].s);}catch(err){}apply(i,true);save();});
+  setTimeout(function(){try{var i=cur();apply(i,OPTS[i].s==='pairs');}catch(e){}},90);})();
 (function(){ /* living-room TV stand: the rosewood sideboard you didn't end up getting stays as an option; default is a plain low walnut console */
   var TVS=[{k:'walnut',label:'Walnut low console',set:{rosewood:false,w:66,d:18,h:52,color:'#6b4423',name:'Low walnut TV console (66 in) + 59\u2033 TV'}},
            {k:'rose',label:'Rosewood sideboard 88 (didn\u2019t get)',set:{rosewood:true,w:88,d:20,h:63,color:'#6b2e17',name:'Rosewood sideboard as TV stand (88 x 20 x 32) + 59\u2033 TV'}}];
@@ -1848,6 +1849,11 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
       var p=new THREE.Vector3(),n=new THREE.Vector3(0,0,1);m.getWorldPosition(p);n.applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion()));c.cam.position.copy(p).addScaledVector(n,2.5);
       m.visible=false;c.cam.update(renderer,scene);m.visible=true;});}catch(e){}}
   setTimeout(cap,1500);setInterval(cap,5000);window.__mirrorCap=cap;})();
+(function(){ /* dining seating (part of the Chairs button): one chair on each side and end, or two on each long side (ends left open) */
+  window.__seat=function(k){var t=diningTable();if(!t)return;
+    var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;}).slice(0,4),ow=t.w/2+1,od=t.d/2+1,q=Math.min(14,t.d/4+0.5);
+    var spots=k==='pairs'?[[t.x-ow,t.z-q,Math.PI/2],[t.x-ow,t.z+q,Math.PI/2],[t.x+ow,t.z-q,-Math.PI/2],[t.x+ow,t.z+q,-Math.PI/2]]:[[t.x-ow,t.z,Math.PI/2],[t.x+ow,t.z,-Math.PI/2],[t.x,t.z-od,0],[t.x,t.z+od,Math.PI]];
+    ch.forEach(function(c,i){c.x=spots[i][0];c.z=spots[i][1];c.rot=spots[i][2];buildGroup(c);});try{_tst[t.id]=tstate(t);}catch(e){}save();};})();
 (function(){var bar=document.querySelector('.bar'),b=document.getElementById('btnBar');if(!bar||!b)return;
   function set(c){bar.classList.toggle('collapsed',c);b.textContent=c?'☰ Buttons':'×';b.setAttribute('aria-label',c?'Show buttons':'Hide buttons');try{localStorage.setItem('rp_barcol',c?'1':'0');}catch(e){}}
   set(true);/* always load with the buttons folded away */
