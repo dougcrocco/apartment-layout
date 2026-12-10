@@ -1944,23 +1944,26 @@ function cycleHutch(){var hu=diningHutch();if(!hu)return;var i=hu.style==='glass
 (function(){var b=document.getElementById('btnHutch');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleHutch();});setTimeout(function(){var hu=diningHutch();b.textContent='Hutch: '+(hu&&hu.style==='glass50'?'Walnut glass 50':'Current');},0);}})();
 /* ---------- dining table options (Dining table button) ---------- */
 var DTBL=[
-  {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,glassA:false,ellipse:false,weller:false,mcleaf:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
-  {key:'oval',label:'Danish oval 64x48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,weller:false,mcleaf:false,w:48,d:64,h:29.5,name:'Danish teak extendable table, leaf in (64 x 48 in)'}},
-  {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,weller:false,mcleaf:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
-  {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,weller:false,mcleaf:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
-  {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,weller:false,mcleaf:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
-  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,ellipse:false,weller:false,mcleaf:false,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}},
-  {key:'ovalT',label:'Walnut oval 66x38, tapered legs',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,mcleaf:false,base:'tapered',w:38,d:66,h:29.5,name:'Mid-century walnut oval table on splayed tapered legs (66 x 38 in)'}},
-  {key:'ovalP',label:'Walnut oval 66x40, pedestal base',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,mcleaf:false,base:'tulip',w:40,d:66,h:29.5,name:'Mid-century walnut oval table on a walnut pedestal base (66 x 40 in)'}},
-  {key:'weller',label:'Weller dark walnut 60x35',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,mcleaf:false,w:35,d:60,h:30,name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'}},
-  {key:'mcleaf',label:'Vintage walnut 60x36 (leaf in)',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:false,mcleaf:true,w:36,d:60,h:30,name:'Vintage walnut extension table, book-matched top, carved apron (60 x 36 with leaf)'}}];
+  {key:'mine',label:'Sculpted 63x34',set:{rect:true,oval:false,flip:false,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:34,d:63,h:30,name:'Mid-century table with sculpted base (63 x 34 in)'}},
+  {key:'oval',label:'Danish oval 64x48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:48,d:64,h:29.5,name:'Danish teak extendable table, leaf in (64 x 48 in)'}},
+  {key:'round',label:'Danish round 48',set:{rect:false,oval:true,flip:false,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:48,d:48,h:29.5,name:'Danish teak extendable table, round (48 in)'}},
+  {key:'flip3',label:'Flip-top 36x36',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:36,d:36,h:29.5,name:'Mid-century flip-top table, closed (36 x 36 in)'}},
+  {key:'flip6',label:'Flip-top 36x72',set:{rect:false,oval:false,flip:true,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:36,d:72,h:29.5,name:'Mid-century flip-top table, open (36 x 72 in)'}},
+  {key:'glassA',label:'Glass + oak 51x27',set:{rect:false,oval:false,flip:false,glassA:true,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:27,d:51,h:29.5,name:'Glass-top table on an oak trestle base (51 x 27 in)'}},
+  {key:'ovalT',label:'Walnut oval 66x38, tapered legs',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,base:'tapered',w:38,d:66,h:29.5,name:'Mid-century walnut oval table on splayed tapered legs (66 x 38 in)'}},
+  {key:'ovalP',label:'Walnut oval 66x40, pedestal base',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:true,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:false,base:'tulip',w:40,d:66,h:29.5,name:'Mid-century walnut oval table on a walnut pedestal base (66 x 40 in)'}},
+  {key:'weller',label:'Weller dark walnut 60x35',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,espresso:false,bartlow:false,mcmw:false,mcleaf:false,w:35,d:60,h:30,name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'}},
+  {key:'espresso',label:'Marketplace espresso 59x35',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:false,espresso:true,bartlow:false,mcmw:false,mcleaf:false,w:35,d:59,h:29,name:'Espresso Shaker-style dining table (59 x 35 x 29 in, Marketplace, Arts District)'}},
+  {key:'bartlow',label:'Bartlow chestnut 47x30',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:true,mcmw:false,mcleaf:false,w:29.5,d:47.25,h:30,color:'#6a3d22',name:'Bartlow chestnut table (47.25 x 29.5 x 30 in, Wayfair, Pasadena Marketplace - look guessed)'}},
+  {key:'mcmwal',label:'MCM walnut 59x35 ($200)',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:true,mcmw:true,mcleaf:false,w:35.4,d:59.1,h:29.7,color:'#57331d',name:'Mid-century walnut table, $200 Marketplace (59.1 x 35.4 x 29.7 in)'}},
+  {key:'mcleaf',label:'Vintage walnut 60x36 (leaf in)',set:{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:false,espresso:false,bartlow:false,mcmw:false,mcleaf:true,w:36,d:60,h:30,name:'Vintage walnut extension table, book-matched top, carved apron (60 x 36 with leaf)'}}];
 function diningTable(){return items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];}
-function dtblIndex(t){if(!t)return 0;if(t.mcleaf)return 9;if(t.weller)return 8;if(t.ellipse)return t.base==='tulip'?7:6;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
+function dtblIndex(t){if(!t)return 0;if(t.mcleaf)return 12;if(t.bartlow)return t.mcmw?11:10;if(t.espresso)return 9;if(t.weller)return 8;if(t.ellipse)return t.base==='tulip'?7:6;if(t.glassA)return 5;if(t.flip)return t.d>t.w?4:3;if(!t.oval)return 0;return t.d>t.w?1:2;}
 function seatChairs(t){var ch=items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});var ow=t.w/2+1,od=t.d/2+1;
   ch.forEach(function(c){var r=((c.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(Math.abs(r-Math.PI/2)<0.3){c.x=t.x-ow;c.z=t.z;}else if(Math.abs(r-3*Math.PI/2)<0.3){c.x=t.x+ow;c.z=t.z;}else if(r<0.3||r>2*Math.PI-0.3){c.x=t.x;c.z=t.z-od;}else{c.x=t.x;c.z=t.z+od;}buildGroup(c);});try{_tst[t.id]=tstate(t);}catch(e){}}
-function cycleTable(){var t=diningTable();if(!t)return;var o=DTBL[(dtblIndex(t)+1)%DTBL.length];Object.assign(t,o.set);buildGroup(t);seatChairs(t);save();
+function cycleTable(){var t=diningTable();if(!t)return;var o=DTBL[(dtblIndex(t)+1)%DTBL.length];Object.assign(t,o.set);try{localStorage.setItem('rp_dtbl',o.key);}catch(e){}buildGroup(t);seatChairs(t);save();
   var b=document.getElementById('btnTable');if(b)b.textContent='Table: '+o.label;toast(o.set.name);}
-(function(){var b=document.getElementById('btnTable');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleTable();});setTimeout(function(){b.textContent='Table: '+DTBL[dtblIndex(diningTable())].label;},0);}})();
+(function(){var b=document.getElementById('btnTable');if(b){b.addEventListener('click',function(e){e.preventDefault();cycleTable();});setTimeout(function(){var t=diningTable();try{if(t&&!localStorage.getItem('rp_try_mcleaf')){localStorage.setItem('rp_try_mcleaf','1');localStorage.setItem('rp_try_mcmwal','1');localStorage.setItem('rp_try_espresso','1');localStorage.setItem('rp_dtbl','mcleaf');Object.assign(t,DTBL[12].set);buildGroup(t);seatChairs(t);save();}}catch(e){}b.textContent='Table: '+DTBL[dtblIndex(diningTable())].label;},0);}})();
 /* ---------- bedroom 1 rug options (Bedroom rug button) ---------- */
 var BRUGS=[
   {key:'greenmod',label:'Green modern',name:"Modern green abstract rug (7' x 9', bedroom)",w:84,d:108,h:0.5,color:'#8a9468',pattern:'greenmod'},
@@ -2569,6 +2572,32 @@ function tableSettings(g,w,d,h,it){ /* no placemats now - just a round linen clo
   g.add(vg);}
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
+  if(it.bartlow){ /* used for two tables: the $200 mid-century walnut table (mcmw, from its photos; 59.1 x 35.4 x 29.7 from the seller's diagram: 0.7 in top, 25.5 in floor-to-apron at the legs, feet 55.7 x 31.7 apart) and the Bartlow (Wade Logan, Wayfair, 47.25 x 29.5 x 30, chestnut; no photo, so it borrows this shape). From the walnut table's photos: warm walnut-finish rubberwood, a slim top with softly rounded corners and a bevel underneath so the edge reads thin, an apron whose lower edge arches up between the legs, and round tapered legs that rise into a cupped notch at each corner of the top, splaying slightly outward */
+    var bv=woodMat(it.color||'#6e4428',0.4),bth=0.7,br=2.2;
+    var rs=new THREE.Shape(),hw=w/2,hd=d/2;rs.moveTo(-hw+br,-hd);rs.lineTo(hw-br,-hd);rs.quadraticCurveTo(hw,-hd,hw,-hd+br);rs.lineTo(hw,hd-br);rs.quadraticCurveTo(hw,hd,hw-br,hd);rs.lineTo(-hw+br,hd);rs.quadraticCurveTo(-hw,hd,-hw,hd-br);rs.lineTo(-hw,-hd+br);rs.quadraticCurveTo(-hw,-hd,-hw+br,-hd);
+    var tg=new THREE.ExtrudeGeometry(rs,{depth:bth*0.45,bevelEnabled:true,bevelThickness:bth*0.55,bevelSize:-0.0001,bevelOffset:-0.9,bevelSegments:1,curveSegments:8});
+    tg.rotateX(Math.PI/2);var btop=new THREE.Mesh(tg,bv);btop.position.y=h-bth*0.55;btop.castShadow=true;btop.receiveShadow=true;g.add(btop);
+    var ins=1.5,ax=hw-ins,az=hd-ins,ahE=h-bth-25.5,ahM=2.0,yT=h-bth;
+    function apron(len){var sh=new THREE.Shape();sh.moveTo(-len/2,0);sh.lineTo(len/2,0);sh.lineTo(len/2,-ahE);sh.quadraticCurveTo(0,-(2*ahM-ahE),-len/2,-ahE);sh.lineTo(-len/2,0);var ge=new THREE.ExtrudeGeometry(sh,{depth:0.8,bevelEnabled:false,curveSegments:12});ge.translate(0,0,-0.4);return ge;}
+    var a1=new THREE.Mesh(apron(2*az),bv);a1.rotation.y=Math.PI/2;a1.position.set(ax,yT,0);g.add(a1);
+    var a2=a1.clone();a2.position.x=-ax;g.add(a2);
+    var a3=new THREE.Mesh(apron(2*ax),bv);a3.position.set(0,yT,az);g.add(a3);var a4=a3.clone();a4.position.z=-az;g.add(a4);
+    [a1,a2,a3,a4].forEach(function(m){m.castShadow=true;});
+    var LL=yT-0.1;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){
+      var l=new THREE.Mesh(new THREE.CylinderGeometry(1.05,0.6,LL,18),bv);l.geometry.translate(0,-LL/2,0);l.position.set(q[0]*(ax+0.2),yT+0.05,q[1]*(az+0.2));l.rotation.z=-q[0]*0.031;l.rotation.x=q[1]*0.031; /* feet sit about 1.7 in in from the edge of the top (55.7 x 31.7 apart) */l.castShadow=true;g.add(l);
+      var cap=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.05,ahE,18),bv);cap.position.set(q[0]*(ax+0.2),yT-ahE/2,q[1]*(az+0.2));g.add(cap);});
+    tableSettings(g,w,d,h,it);
+    return g;}
+  if(it.espresso){ /* Marketplace table (Sohana, Arts District), 59 x 35 x 29: dark espresso Shaker style from the listing photos - a plain 1 in slab top with square edges overhanging the apron about 1 in, a plain 3.5 in apron, and four square legs (2.25 in) that taper on the inside faces to about 1.4 in at the floor */
+    var ev=woodMat('#2b1a12',0.32),th=1;
+    var top=new THREE.Mesh(new THREE.BoxGeometry(w,th,d),ev);top.position.y=h-th/2;top.castShadow=true;top.receiveShadow=true;g.add(top);
+    var ls=2.25,lf=1.4,ox=w/2-1-ls/2,oz=d/2-1-ls/2,ah=3.5;
+    BM(g,2*ox,ah,0.8,ev,0,h-th-ah,oz-ls/2+0.4);BM(g,2*ox,ah,0.8,ev,0,h-th-ah,-(oz-ls/2+0.4));BM(g,0.8,ah,2*oz,ev,ox-ls/2+0.4,h-th-ah,0);BM(g,0.8,ah,2*oz,ev,-(ox-ls/2+0.4),h-th-ah,0);
+    var LL=h-th;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){var geo=new THREE.BoxGeometry(ls,LL,ls),pa=geo.attributes.position;
+      for(var i=0;i<pa.count;i++){if(pa.getY(i)<0){var x=pa.getX(i),z=pa.getZ(i);/* pull the inside faces in toward the outer corner */if(x*q[0]<0)pa.setX(i,x+q[0]*(ls-lf));if(z*q[1]<0)pa.setZ(i,z+q[1]*(ls-lf));}}
+      geo.computeVertexNormals();var l=new THREE.Mesh(geo,ev);l.position.set(q[0]*ox,LL/2,q[1]*oz);l.castShadow=true;l.receiveShadow=true;g.add(l);});
+    tableSettings(g,w,d,h,it);
+    return g;}
   if(it.mcleaf){ /* vintage walnut extension table (36 x 60 with the leaf in): book-matched walnut veneer with the grain fanning to the centre of each end half, a straight-grain centre leaf, softly rounded corners, a carved laurel-leaf apron and slim, slightly curved tapered legs set at the corners */
     var th=1.0,rc=5,lw=12,R=rng(41);
     function grainTex(pw,pd,mode){var k=8,cv=mkCanvas(Math.round(pw*k),Math.round(pd*k)),x=cv.getContext('2d'),W=cv.width,H=cv.height;x.fillStyle='#7a4421';x.fillRect(0,0,W,H);
@@ -3865,7 +3894,7 @@ var CATALOG=[
 ];
 var PRESET=[
   {type:'rug',name:"Beachcrest Home Gatling bordered rug, brown/cream (7'10\" x 9'10\")",x:65,z:66.5,rot:0,w:94,d:118,h:0.35,color:'#e6dfd2',round:false,pattern:'gatling'},
-  {type:'mcmtable',x:67,z:66.5,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'},
+  {type:'mcmtable',x:67,z:66.5,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,espresso:false,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'},
   {type:'mcmchair',name:'Coronet folding chair',x:67,z:35.5,rot:0,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:85.5,z:66.5,rot:-Math.PI/2,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
   {type:'mcmchair',name:'Coronet folding chair',x:67,z:97.5,rot:Math.PI,w:19.5,d:19.5,h:31,color:'#1c1a19',coronet:true},
@@ -4700,7 +4729,8 @@ function normalizeDining(){
   var t=items.filter(function(c){return c.type==='mcmtable'||c.type==='table';}).filter(inD)[0];
   if(!t){t=addItem({type:'mcmtable',name:'x',x:67,z:66.5,rot:0,w:34,d:63,h:30,color:'#6b4423'});}
   items.filter(function(c){return (c.type==='mcmtable'||c.type==='table')&&inD(c)&&c!==t&&c.h>=24;}).slice().forEach(function(c){removeItem(c.id);});
-  Object.assign(t,{type:'mcmtable',x:67,z:66.5,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)',leafIn:false});delete t.leaf;delete t._round;
+  Object.assign(t,{type:'mcmtable',x:67,z:66.5,rot:0,rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,espresso:false,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)',leafIn:false});delete t.leaf;delete t._round;
+  try{var _dk=localStorage.getItem('rp_dtbl');DTBL.forEach(function(o){if(o.key===_dk)Object.assign(t,o.set);});}catch(e){} /* keep whichever table was last picked on the Table button */
   var ch=items.filter(function(c){return (c.type==='mcmchair'||c.type==='chair')&&inD(c)&&!/desk/i.test(c.name);});
   ch.slice(4).forEach(function(c){removeItem(c.id);});ch=ch.slice(0,4);
   while(ch.length<4)ch.push(addItem({type:'mcmchair',name:'x',x:67,z:66.5}));
@@ -4799,7 +4829,7 @@ try{if(!localStorage.getItem('rp_gondola')){localStorage.setItem('rp_gondola','1
 try{if(!localStorage.getItem('rp_couch_orig')){localStorage.setItem('rp_couch_orig','1');items.filter(function(c){return c.type==='lsect'||c.couchAdd;}).slice().forEach(function(c){removeItem(c.id);});items.forEach(function(c){if(c.x>=-4)return;if(c.type==='leathersofa'||c.type==='daybed'||(c.type==='plant'&&/end of the (sofa|couch)/i.test(c.name))){delete c.hidden;if(c.type==='leathersofa')c.w=84;buildGroup(c);}else if(c.type==='noguchi'){c.x=-118.5;c.z=64;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_ldesk_chromex')){localStorage.setItem('rp_ldesk_chromex','1');var _ld=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0];if(_ld){Object.assign(_ld,{name:'Walnut desk with two drawers on chrome legs (48 x 24, $100)',w:48,d:24,h:30,color:'#9a5a2e',style:'chromex',x:-20});clampItem(_ld);buildGroup(_ld);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_dchair_out')){localStorage.setItem('rp_dchair_out','1');var _d2=items.filter(function(c){return c.type==='desk'&&c.x<-4;})[0],_c2=items.filter(function(c){return c.name==='Desk chair';})[0];if(_d2&&_c2){var a=_d2.rot||0,off=_d2.d/2+7;_c2.x=_d2.x+Math.sin(a)*off;_c2.z=_d2.z+Math.cos(a)*off;clampItem(_c2);buildGroup(_c2);save();}}}catch(e){}
-try{if(!localStorage.getItem('rp_tbl_weller')){localStorage.setItem('rp_tbl_weller','1');var _wt=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_wt){Object.assign(_wt,{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'});buildGroup(_wt);if(typeof seatChairs==='function')seatChairs(_wt);save();}}}catch(e){}
+try{if(!localStorage.getItem('rp_tbl_weller')){localStorage.setItem('rp_tbl_weller','1');var _wt=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_wt){Object.assign(_wt,{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:true,espresso:false,w:35,d:60,h:30,color:'#4f2a17',name:'Weller dining table, dark walnut (60 x 35 in, Wayfair)'});buildGroup(_wt);if(typeof seatChairs==='function')seatChairs(_wt);save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_dining_swap1')){localStorage.setItem('rp_dining_swap1','1'); /* your layout: bar cart into the window corner by the living-room arch, tall plant into the cart's old corner by the right window, chest against the south wall where the hutch was (hutch parked) */
   var _inD=function(c){return c.x>0&&c.x<130;};
   var _bc=items.filter(function(c){return c.type==='barcart'&&_inD(c);})[0],_pl=items.filter(function(c){return c.type==='plant'&&/window corner/i.test(c.name);})[0];
@@ -4820,7 +4850,6 @@ try{if(!localStorage.getItem('rp_rug70b')){localStorage.setItem('rp_rug70b','1')
 try{if(!localStorage.getItem('rp_chairs_sym')){localStorage.setItem('rp_chairs_sym','1'); /* dining chairs evenly placed around the table: the window and chest chairs the same distance in from each end of the rug */var _tb=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_tb){var _ow=_tb.w/2+1,_od=_tb.d/2+1;items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;}).forEach(function(c){var r=((c.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(Math.abs(r-Math.PI/2)<0.4){c.x=_tb.x-_ow;c.z=_tb.z;}else if(Math.abs(r-3*Math.PI/2)<0.4){c.x=_tb.x+_ow;c.z=_tb.z;}else if(r<0.4||r>2*Math.PI-0.4){c.x=_tb.x;c.z=_tb.z-_od;}else{c.x=_tb.x;c.z=_tb.z+_od;}buildGroup(c);});save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_arch73c')){localStorage.setItem('rp_arch73c','1'); /* 73 in arch (centre z 66.5): table, rug and chairs re-centred on it; bookcase or chest spot re-centred on the 40 in wall */var _t3=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];var _dz=_t3?66.5-_t3.z:0;if(_t3){_t3.z=66.5;buildGroup(_t3);items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;}).forEach(function(c){c.z+=_dz;buildGroup(c);});}var _r3=items.filter(function(c){return c.type==='rug'&&c.x>0&&c.x<130&&!c.hidden;})[0];if(_r3){_r3.z=66.5;buildGroup(_r3);}items.forEach(function(c){if((c.type==='narrowbook'||(c.type==='chest'&&c.dspot))&&c.x>0&&c.x<20){c.z=121.9;buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_chest_books')){localStorage.setItem('rp_chest_books','1');items.forEach(function(c){if(c.type==='chest'&&c.x>0&&c.x<130&&!c.dspot){c.books=true;buildGroup(c);}});save();}}catch(e){}
-try{if(!localStorage.getItem('rp_tbl_mcleaf')){localStorage.setItem('rp_tbl_mcleaf','1');var _mt=items.filter(function(c){return c.type==='mcmtable'&&c.x>0&&c.x<130;})[0];if(_mt){Object.assign(_mt,{rect:false,oval:false,flip:false,glassA:false,ellipse:false,weller:false,mcleaf:true,w:36,d:60,h:30,name:'Vintage walnut extension table, book-matched top, carved apron (60 x 36 with leaf)'});buildGroup(_mt);if(window.__seat){try{window.__seat(localStorage.getItem('rp_seat')||'around');}catch(e){}}save();}}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_barcabk')){localStorage.setItem('rp_daybed_barcabk','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1e1d1c';c.dstyle='barcelona';c.w=78;c.d=39;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_mcbench')){localStorage.setItem('rp_daybed_mcbench','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#1f1e1d';c.dstyle='mcbench';c.w=68;c.d=24.5;clampItem(c);buildGroup(c);}});save();}}catch(e){}
 try{if(!localStorage.getItem('rp_daybed_stockholm')){localStorage.setItem('rp_daybed_stockholm','1');items.forEach(function(c){if(c.type==='daybed'&&c.x<-4){c.fab='#b36d38';c.dstyle='stockholm';c.w=74.4;c.d=26;clampItem(c);buildGroup(c);}});save();}}catch(e){}
