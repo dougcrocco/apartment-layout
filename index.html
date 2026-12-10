@@ -2598,8 +2598,8 @@ BUILD.mcmtable=function(it){
       geo.computeVertexNormals();var l=new THREE.Mesh(geo,ev);l.position.set(q[0]*ox,LL/2,q[1]*oz);l.castShadow=true;l.receiveShadow=true;g.add(l);});
     tableSettings(g,w,d,h,it);
     return g;}
-  if(it.mcleaf){ /* vintage walnut extension table (36 x 60 with the leaf in): book-matched walnut veneer with the grain fanning to the centre of each end half, a straight-grain centre leaf, softly rounded corners, a carved laurel-leaf apron and slim, slightly curved tapered legs set at the corners */
-    var th=1.0,rc=5,lw=12,R=rng(41);
+  if(it.mcleaf){ /* vintage walnut extension table (36 x 60 with the leaf in): book-matched walnut veneer with the grain fanning to the centre of each end half, a straight-grain centre leaf, softly rounded corners, a carved laurel-leaf apron, a plain bowed apron panel at each rounded corner with a leg at each end of it (eight slim tapered legs) */
+    var th=1.0,rc=7,lw=12,R=rng(41);
     function grainTex(pw,pd,mode){var k=8,cv=mkCanvas(Math.round(pw*k),Math.round(pd*k)),x=cv.getContext('2d'),W=cv.width,H=cv.height;x.fillStyle='#7a4421';x.fillRect(0,0,W,H);
       function strokes(ang,cx,cy,n){for(var i=0;i<n;i++){var off=(i/n-0.5)*Math.max(W,H)*2.2;x.save();x.translate(cx,cy);x.rotate(ang);x.strokeStyle='rgba('+(R()<0.5?'60,28,10,':'190,120,60,')+(0.08+R()*0.16)+')';x.lineWidth=1+R()*3.5;x.beginPath();x.moveTo(off,-H*2);x.bezierCurveTo(off+(R()-0.5)*20,-H*0.6,off+(R()-0.5)*20,H*0.6,off+(R()-0.5)*10,H*2);x.stroke();x.restore();}}
       if(mode==='leaf'){strokes(Math.PI/2,W/2,H/2,160);}
@@ -2619,12 +2619,17 @@ BUILD.mcmtable=function(it){
     var ac=mkCanvas(512,40),ax=ac.getContext('2d');ax.fillStyle='#7a4a26';ax.fillRect(0,0,512,40);ax.strokeStyle='rgba(40,20,8,0.7)';ax.lineWidth=2;ax.beginPath();ax.moveTo(0,20);ax.lineTo(512,20);ax.stroke();
     for(var q=0;q<512;q+=22){[[-1],[1]].forEach(function(s2){ax.fillStyle='rgba(55,28,10,0.55)';ax.beginPath();ax.ellipse(q+8,20+s2[0]*7,9,4,s2[0]*-0.55,0,7);ax.fill();ax.fillStyle='rgba(200,140,80,0.35)';ax.beginPath();ax.ellipse(q+7,19+s2[0]*7,6,2,s2[0]*-0.55,0,7);ax.fill();});}
     var at=new THREE.CanvasTexture(ac);at.wrapS=THREE.RepeatWrapping;
-    var ah=3.2,ex=w/2-1.2,ez=d/2-1.2,am=function(len){var t2=at.clone();t2.needsUpdate=true;t2.repeat.set(len/24,1);return new THREE.MeshStandardMaterial({map:t2,roughness:0.6});};
-    [[2*ex,0.7,0,ez],[2*ex,0.7,0,-ez]].forEach(function(a){var m=new THREE.Mesh(new THREE.BoxGeometry(a[0],ah,a[1]),am(a[0]));m.position.set(a[2],h-th-ah/2,a[3]);g.add(m);});
-    [[0.7,2*ez,ex,0],[0.7,2*ez,-ex,0]].forEach(function(a){var m=new THREE.Mesh(new THREE.BoxGeometry(a[0],ah,a[1]),am(a[1]));m.position.set(a[2],h-th-ah/2,a[3]);m.rotation.y=0;g.add(m);});
-    /* legs: square-ish tops at the apron corners, tapering and curving very slightly outward to small feet */
-    var lm=woodMat('#7d4a24',0.45),LL=h-th;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){var lg=new THREE.Group();lg.position.set(c[0]*(ex-0.6),LL,c[1]*(ez-0.6));g.add(lg);
-      var sg=new THREE.Mesh(new THREE.CylinderGeometry(1.05,0.6,LL,4),lm);sg.geometry.translate(0,-LL/2,0);sg.rotation.order='YXZ';sg.rotation.y=Math.PI/4;sg.rotation.z=c[0]*0.05;sg.rotation.x=-c[1]*0.035;sg.castShadow=true;lg.add(sg);});
+    var ah=3.2,ex=w/2-1.2,ez=d/2-1.2,cr=rc-1.0,am=function(len){var t2=at.clone();t2.needsUpdate=true;t2.repeat.set(len/24,1);return new THREE.MeshStandardMaterial({map:t2,roughness:0.6});},yA=h-th-ah/2;
+    /* straight carved runs between the corners */
+    [-1,1].forEach(function(sz){var L1=2*(ex-cr),m=new THREE.Mesh(new THREE.BoxGeometry(L1,ah,0.7),am(L1));m.position.set(0,yA,sz*ez);g.add(m);});
+    [-1,1].forEach(function(sx){var L2=2*(ez-cr),m=new THREE.Mesh(new THREE.BoxGeometry(0.7,ah,L2),am(L2));m.position.set(sx*ex,yA,0);g.add(m);});
+    /* each rounded corner: a plain bowed apron panel with a moulded band top and bottom, and a leg at each end of the curve - eight legs in all (from the seller's photos) */
+    var cm=new THREE.MeshStandardMaterial({color:0x8a5a32,roughness:0.55,side:THREE.DoubleSide}),lm=woodMat('#7d4a24',0.45),LL=h-th;
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){var cx=c[0]*(ex-cr),cz=c[1]*(ez-cr);
+      var arc=new THREE.Mesh(new THREE.CylinderGeometry(cr,cr,ah,18,1,true,0,Math.PI/2),cm);arc.scale.set(c[0],1,c[1]);arc.position.set(cx,yA,cz);g.add(arc);
+      [ah/2-0.35,-ah/2+0.35].forEach(function(dy){var tr=new THREE.Mesh(new THREE.TorusGeometry(cr+0.05,0.28,6,18,Math.PI/2),cm);tr.rotation.x=Math.PI/2;var hold=new THREE.Group();hold.add(tr);hold.scale.set(c[0],1,c[1]);hold.position.set(cx,yA+dy,cz);g.add(hold);});
+      [[c[0]*ex,cz,c[0],0],[cx,c[1]*ez,0,c[1]]].forEach(function(L){var lg=new THREE.Mesh(new THREE.CylinderGeometry(0.95,0.55,LL,4),lm);lg.geometry.translate(0,-LL/2,0);lg.rotation.order='YXZ';lg.rotation.y=Math.PI/4;
+        lg.position.set(L[0]-c[0]*0.3,LL,L[1]-c[1]*0.3);lg.rotation.z=c[0]*(L[2]?0.06:0.03);lg.rotation.x=-c[1]*(L[3]?0.06:0.03);lg.castShadow=true;g.add(lg);});});
     return g;}
   if(it.weller){ /* Wayfair "Weller" dining table, dark walnut finish (the one you'd buy), 60 x 35 x 30: rectangular walnut-veneer top with a bevelled underside edge, slim recessed apron, four round tapered dowel legs that flare outward (mid-century) */
     var wv=woodMat('#4f2a17',0.38),th=1.1;
