@@ -1831,11 +1831,11 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
 (function(){ /* keep the dining pendant (and its ceiling canopy) centred over the table wherever the table sits */
   function sync(){try{var t=diningTable();if(!t||!window.__pend)return;window.__pend.position.x=t.x;window.__pend.position.z=t.z;if(window.__pendCanopy){window.__pendCanopy.position.x=t.x;window.__pendCanopy.position.z=t.z;}}catch(e){}}
   setTimeout(sync,100);setInterval(sync,500);})();
-(function(){ /* dining chairs button: your vintage Coronet folding chairs or a walnut wishbone mock-up, each one-per-side or two-per-side */
-  var OPTS=[{c:'own',s:'around',l:'Your Coronets, one each side'},{c:'own',s:'pairs',l:'Your Coronets, two per side'},{c:'wish',s:'around',l:'Wishbone walnut (later), one each side'},{c:'wish',s:'pairs',l:'Wishbone walnut (later), two per side'}];
+(function(){ /* dining chairs button: your vintage Coronet folding chairs or a comfortable mid-century mock-up (Danish upholstered, shell, chrome-and-cane cantilever), each one-per-side or two-per-side */
+  var OPTS=[{c:'own',s:'around',l:'Your Coronets, one each side'},{c:'own',s:'pairs',l:'Your Coronets, two per side'},{c:'danish',s:'around',l:'Danish upholstered (later), one each side'},{c:'danish',s:'pairs',l:'Danish upholstered (later), two per side'},{c:'shell',s:'around',l:'Shell chair, walnut legs (later), one each side'},{c:'shell',s:'pairs',l:'Shell chair, walnut legs (later), two per side'},{c:'cesca',s:'around',l:'Chrome + cane cantilever (later), one each side'},{c:'cesca',s:'pairs',l:'Chrome + cane cantilever (later), two per side'},{c:'wish',s:'around',l:'Wishbone walnut (later), one each side'},{c:'wish',s:'pairs',l:'Wishbone walnut (later), two per side'}];
   function cur(){var c='own',st='around';try{c=localStorage.getItem('rp_dchairs')||'own';st=localStorage.getItem('rp_seat')||'around';}catch(e){}var i=OPTS.findIndex(function(o){return o.c===c&&o.s===st;});return i<0?0:i;}
   function chs(){return items.filter(function(c){return c.type==='mcmchair'&&c.coronet&&c.x>0&&c.x<130;});}
-  function apply(i,move){var o=OPTS[i];chs().forEach(function(c){if(o.c==='wish')c.wish=true;else delete c.wish;buildGroup(c);});if(move&&window.__seat)window.__seat(o.s);var b=document.getElementById('btnDChairs');if(b)b.textContent='Chairs: '+o.l;}
+  function apply(i,move){var o=OPTS[i];chs().forEach(function(c){delete c.wish;if(o.c!=='own')c.style=o.c;else delete c.style;buildGroup(c);});if(move&&window.__seat)window.__seat(o.s);var b=document.getElementById('btnDChairs');if(b)b.textContent='Chairs: '+o.l;}
   var b=document.getElementById('btnDChairs');if(b)b.addEventListener('click',function(e){e.preventDefault();var i=(cur()+1)%OPTS.length;try{localStorage.setItem('rp_dchairs',OPTS[i].c);localStorage.setItem('rp_seat',OPTS[i].s);}catch(err){}apply(i,true);save();});
   setTimeout(function(){try{var i=cur();apply(i,OPTS[i].s==='pairs');}catch(e){}},90);})();
 (function(){ /* living-room TV stand: the rosewood sideboard you didn't end up getting stays as an option; default is a plain low walnut console */
@@ -2764,7 +2764,43 @@ BUILD.mcmtable=function(it){
   return g;
 };
 BUILD.mcmchair=function(it){
-  if(it.wish){ /* future pick (mock-up only): Wegner-style wishbone chair in walnut - round tapered legs, the back legs rise and curve into a steam-bent half-hoop top rail, Y-shaped back splat, natural paper-cord seat. Front faces +z */
+  if(it.style==='danish'||it.style==='shell'||it.style==='cesca'){ /* comfortable mid-century mock-ups (to buy later): Danish upholstered, molded shell on walnut dowel legs, chrome-and-cane cantilever. Front faces +z */
+    var g=new THREE.Group(),wal=new THREE.MeshStandardMaterial({color:0x6e3e20,roughness:0.42});
+    function rod(a,b,r0,r1,m){var va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]),L=va.distanceTo(vb),me=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,L,12),m||wal);me.position.copy(va).add(vb).multiplyScalar(0.5);me.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vb.clone().sub(va).normalize());me.castShadow=true;g.add(me);return me;}
+    function rrect(w,d,r){var s=new THREE.Shape();s.moveTo(-w/2+r,-d/2);s.lineTo(w/2-r,-d/2);s.quadraticCurveTo(w/2,-d/2,w/2,-d/2+r);s.lineTo(w/2,d/2-r);s.quadraticCurveTo(w/2,d/2,w/2-r,d/2);s.lineTo(-w/2+r,d/2);s.quadraticCurveTo(-w/2,d/2,-w/2,d/2-r);s.lineTo(-w/2,-d/2+r);s.quadraticCurveTo(-w/2,-d/2,-w/2+r,-d/2);return s;}
+    function pad(w,d,t,r,m,y,z){var me=new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(w,d,r),{depth:t,bevelEnabled:true,bevelThickness:0.7,bevelSize:0.7,bevelSegments:4,curveSegments:8}),m);me.rotation.x=-Math.PI/2;me.position.set(0,y,z);me.castShadow=true;g.add(me);return me;}
+    function bent(w,h,t,bow,m){var bg=new THREE.BoxGeometry(w,h,t,24,6,1),p=bg.attributes.position;for(var i=0;i<p.count;i++){var u=p.getX(i)/(w/2);p.setZ(i,p.getZ(i)+bow*u*u);}bg.computeVertexNormals();var me=new THREE.Mesh(bg,m);me.castShadow=true;return me;}
+    if(it.style==='danish'){ /* Danish dining chair (Moller / Kristiansen style): tapered walnut legs, the back legs sweep up into posts, a deep padded oatmeal wool seat and a curved padded back that wraps the sitter */
+      var sh=18,wool=new THREE.MeshStandardMaterial({color:0xcbbd9f,roughness:0.95});
+      [-1,1].forEach(function(s){rod([s*8,0,7.6],[s*8.1,sh-1.5,7],0.5,0.85);rod([s*7.9,0,-8.8],[s*8.1,sh-1.5,-7.2],0.5,0.85);rod([s*8.1,sh-1.5,-7.2],[s*7.4,31,-9.4],0.85,0.7);rod([s*8.1,6,7.2],[s*8.1,6,-7.6],0.45,0.45);});
+      BM(g,16.6,2.2,15,wal,0,sh-2.4,0);
+      pad(17.2,16.5,1.6,2.5,wool,sh-0.4,0.3);
+      var bk=bent(15.6,6.4,1.6,1.6,wool);bk.position.set(0,26.6,-8.6);bk.rotation.x=-0.12;g.add(bk);
+      var sh2=bent(16.2,7,0.5,1.6,wal);sh2.position.set(0,26.6,-9.6);sh2.rotation.x=-0.12;g.add(sh2);
+      return g;}
+    if(it.style==='shell'){ /* molded shell side chair on walnut dowel legs with black wire bracing (Eames DSW style): one-piece sage shell, dished seat flowing up into a curved back */
+      var sh=17.5,col=new THREE.MeshStandardMaterial({color:0x8f9a7c,roughness:0.5,side:THREE.DoubleSide}),wire=new THREE.MeshStandardMaterial({color:0x1a1a1a,metalness:0.6,roughness:0.4});
+      var pts=[];for(var k=0;k<=24;k++){var tt=k/24,y,z;if(tt<0.55){var a=tt/0.55;z=8-a*14;y=sh+1.5*Math.pow(1-a,2)*0+(a*a)*0.6;}else{var a2=(tt-0.55)/0.45,ang=a2*Math.PI*0.5*0.9;z=-6-Math.sin(ang)*3.2;y=sh+0.6+(1-Math.cos(ang))*3.5+a2*11;}pts.push([z,y]);}
+      var W0=18.5,nx=20,pos=[],idx=[];for(var i=0;i<=24;i++)for(var j=0;j<=nx;j++){var u=j/nx*2-1,tt2=i/24,wf=tt2<0.55?1-0.06*Math.pow(1-tt2/0.55,3):1+0.02*(tt2-0.55);var x=u*W0/2*wf,lift=(tt2<0.55?1.6:2.2)*u*u*u*u;var z2=pts[i][0]+(tt2>0.55?lift*0.9:0),y2=pts[i][1]+(tt2<0.55?lift:0);pos.push(x,y2,z2);}
+      for(i=0;i<24;i++)for(j=0;j<nx;j++){var a3=i*(nx+1)+j,b3=a3+1,c3=a3+nx+1,d3=c3+1;idx.push(a3,c3,b3,b3,c3,d3);}
+      var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));sg.setIndex(idx);sg.computeVertexNormals();var shell=new THREE.Mesh(sg,col);shell.castShadow=true;g.add(shell);
+      var sg2=sg.clone();sg2.translate(0,-0.35,0);g.add(new THREE.Mesh(sg2,col));
+      [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(c){rod([c[0]*9,0,c[1]*8.5],[c[0]*4.2,sh-0.8,c[1]*4.2],0.45,0.6);});
+      rod([-6.6,7,6.3],[6.6,7,-6.3],0.12,0.12,wire);rod([-6.6,7,-6.3],[6.6,7,6.3],0.12,0.12,wire);rod([-6.6,7,6.3],[6.6,7,6.3],0.12,0.12,wire);rod([-6.6,7,-6.3],[6.6,7,-6.3],0.12,0.12,wire);
+      [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(c){rod([c[0]*4.2,sh-0.8,c[1]*4.2],[c[0]*1.2,sh-0.3,c[1]*1.2],0.15,0.15,wire);});
+      return g;}
+    /* cantilever chair (Cesca style): one bent chrome tube per side, no back legs, walnut-framed cane seat and back that flex a little as you sit */
+    var sh=18,chr=new THREE.MeshStandardMaterial({color:0xf2f4f6,metalness:1,roughness:0.14,envMap:chromeEnv(),envMapIntensity:1});
+    var cc=mkCanvas(128,128),cx=cc.getContext('2d');cx.fillStyle='#3b2a1a';cx.fillRect(0,0,128,128);cx.strokeStyle='#d8b878';cx.lineWidth=3;for(var q=-128;q<256;q+=8){cx.beginPath();cx.moveTo(q,0);cx.lineTo(q+128,128);cx.stroke();cx.beginPath();cx.moveTo(q,128);cx.lineTo(q+128,0);cx.stroke();}cx.lineWidth=2.4;for(q=0;q<128;q+=8){cx.beginPath();cx.moveTo(q+4,0);cx.lineTo(q+4,128);cx.stroke();cx.beginPath();cx.moveTo(0,q+4);cx.lineTo(128,q+4);cx.stroke();}
+    var ct=new THREE.CanvasTexture(cc);ct.wrapS=ct.wrapT=THREE.RepeatWrapping;ct.repeat.set(1.5,1.5);var cane=new THREE.MeshStandardMaterial({map:ct,roughness:0.85});
+    [-1,1].forEach(function(s){var x=s*8.6,cv=new THREE.CatmullRomCurve3([new THREE.Vector3(x,0.5,-6),new THREE.Vector3(x,0.5,6),new THREE.Vector3(x,1.5,8.6),new THREE.Vector3(x,9,9.4),new THREE.Vector3(x,sh-2.2,9),new THREE.Vector3(x,sh-0.8,6.5),new THREE.Vector3(x,sh-0.6,-5),new THREE.Vector3(x,sh+1,-7.4),new THREE.Vector3(x,31,-9.4)],false,'catmullrom',0.15);var tb=new THREE.Mesh(new THREE.TubeGeometry(cv,80,0.5,10,false),chr);tb.castShadow=true;g.add(tb);});
+    rod([-8.6,0.5,-6],[8.6,0.5,-6],0.5,0.5,chr);
+    var sf=new THREE.Mesh(new THREE.ExtrudeGeometry((function(){var o=rrect(17.6,15,1.6),hl=rrect(14.6,12,1);o.holes.push(hl);return o;})(),{depth:1,bevelEnabled:false}),wal);sf.rotation.x=-Math.PI/2;sf.position.set(0,sh,0.8);g.add(sf);
+    var sp=new THREE.Mesh(new THREE.PlaneGeometry(14.8,12.2),cane);sp.rotation.x=-Math.PI/2;sp.position.set(0,sh+0.6,0.8);g.add(sp);
+    var bf=bent(17.4,6.6,0.9,1.2,wal);bf.position.set(0,27,-8.8);bf.rotation.x=-0.1;g.add(bf);
+    var bp=bent(14.6,4.2,0.95,1.2,cane);bp.position.set(0,27,-8.75);bp.rotation.x=-0.1;g.add(bp);
+    return g;}
+  if(it.wish||it.style==='wish'){ /* future pick (mock-up only): Wegner-style wishbone chair in walnut - round tapered legs, the back legs rise and curve into a steam-bent half-hoop top rail, Y-shaped back splat, natural paper-cord seat. Front faces +z */
     var g=new THREE.Group(),W=Math.max(it.w,21),sh=17.5,wal=new THREE.MeshStandardMaterial({color:0x6e3e20,roughness:0.42});
     var cc=mkCanvas(128,128),cx=cc.getContext('2d');cx.fillStyle='#c9ad7a';cx.fillRect(0,0,128,128);cx.strokeStyle='rgba(120,92,52,0.55)';cx.lineWidth=2;for(var q=0;q<128;q+=5){cx.beginPath();cx.moveTo(0,q);cx.lineTo(128,q+3);cx.stroke();cx.beginPath();cx.moveTo(q,0);cx.lineTo(q+3,128);cx.stroke();}
     var cord=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cc),roughness:0.95});
@@ -2773,9 +2809,8 @@ BUILD.mcmchair=function(it){
     [-1,1].forEach(function(s){rod([s*fx,0,fz],[s*fx,sh,fz-0.5],0.7,0.95);rod([s*(bx+0.6),0,bz-1.2],[s*bx,sh,bz],0.7,0.95);rod([s*bx,sh,bz],[s*(bx-0.3),27,bz-0.8],0.95,0.9);});
     var seat=new THREE.Mesh(new THREE.BoxGeometry(W-2.4,1.4,16),cord);seat.position.set(0,sh+0.4,0.2);seat.castShadow=true;g.add(seat);
     BM(g,W-2.2,1.4,1.2,wal,0,sh-0.7,fz-0.4);BM(g,W-2.2,1.4,1.2,wal,0,sh-0.7,bz+0.4);
-    var hoop=new THREE.Mesh(new THREE.TorusGeometry(bx-0.3,0.85,10,28,Math.PI),wal);hoop.rotation.x=Math.PI/2;hoop.position.set(0,27,bz-0.8);hoop.scale.y=0.55;hoop.castShadow=true;g.add(hoop);
-    var yb=new THREE.Mesh(new THREE.BoxGeometry(1.6,6,0.7),wal);yb.position.set(0,sh+4,bz-0.2);g.add(yb);
-    [-1,1].forEach(function(s){var a=new THREE.Mesh(new THREE.BoxGeometry(1.3,6.6,0.6),wal);a.position.set(s*2.2,sh+9.3,bz-0.6);a.rotation.z=-s*0.5;g.add(a);});
+    var hoop=new THREE.Mesh(new THREE.TorusGeometry(bx-0.3,0.85,10,28,Math.PI),wal);hoop.rotation.x=-Math.PI/2;hoop.position.set(0,27,bz-0.8);hoop.scale.y=0.55;hoop.castShadow=true;g.add(hoop);
+    /* Y splat: short stem off the back seat rail, two arms leaning back to meet the top rail */var ry=bz-0.8-(bx-0.3)*0.55*Math.sqrt(1-Math.pow(2.8/(bx-0.3),2));rod([0,sh+0.6,bz-0.2],[0,sh+4.6,bz-1.4],0.55,0.6);[-1,1].forEach(function(s){rod([0,sh+4.6,bz-1.4],[s*2.8,27,ry],0.55,0.5);});
     BM(g,W-2.6,0.8,0.8,wal,0,6,fz-0.6);[-1,1].forEach(function(s){BM(g,0.8,0.8,14,wal,s*(fx-0.3),6,0.3);});
     return g;}
   if(it.coronet){ /* your Coronet (Norquist / Stakmore) folding chairs, c. 1960s: walnut A-frame (one long member runs from the front foot up to the top of the back, a short rear leg meets it at a round hinge), black leather seat and wing-shaped back with four buttons (front = +z) */
