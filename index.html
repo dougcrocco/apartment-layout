@@ -41,6 +41,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu button.q,.menu .seg button{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit}
 .menu .seg button{border:0;border-radius:0}
 .menu .seg button.on{background:var(--on);color:var(--on-text)}
+.menu .quick{flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto}
+.menu .quick button.q,.menu .quick .seg button{padding:5px 7px;white-space:nowrap;font-size:13px}
+.menu .quick .seg{flex:0 0 auto;padding:2px}
+.rooms{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding-top:8px}
+.rooms .tabs{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;width:118px}
+.rooms .tabs button{text-align:left;padding:9px 10px;font-weight:600;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rooms .tabs button::after{content:"\25B8";color:var(--muted)}
+.rooms .tabs button.on::after{color:inherit}
+.rooms .pane{flex:1 1 auto;min-width:0}
+.rooms .pane .accb{padding:0}
+.rooms .pane .accb[hidden]{display:none}
+.menu.wide{width:min(480px,calc(100vw - 64px))}
 .acc{border-top:1px solid var(--line)}
 .acc>summary{cursor:pointer;list-style:none;padding:10px 2px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
 .acc>summary::-webkit-details-marker{display:none}
@@ -1807,10 +1819,15 @@ var rodI=0;try{if(!localStorage.getItem('rp_rods_ab')){localStorage.setItem('rp_
 function applyRods(){var o=RODS[rodI];ROD_MATS.forEach(function(m){m.color.setHex(o.c);m.metalness=o.m;m.roughness=o.r;m.needsUpdate=true;});var b=document.getElementById('btnRods');if(b)b.textContent='Curtain rods: '+o.label;}
 function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods',RODS[rodI].k);}catch(e){}applyRods();toast('Curtain rods: '+RODS[rodI].label);}
 (function(){var b=document.getElementById('btnRods');if(b)b.addEventListener('click',function(e){e.preventDefault();cycleRods();});setTimeout(applyRods,0);})();
-/* ---------- collapse / expand the top button bar ---------- */
-(function(){var st={living:true};try{st=JSON.parse(localStorage.getItem('rp_acc')||'{"living":true}');}catch(e){}
-  document.querySelectorAll('.acc').forEach(function(d){var k=d.getAttribute('data-k');d.open=!!st[k];
-    d.addEventListener('toggle',function(){st[k]=d.open;try{localStorage.setItem('rp_acc',JSON.stringify(st));}catch(e){}});});})();
+/* ---------- room menu: rooms listed down the left; the open room's buttons in a column beside them; one room open at a time ---------- */
+(function(){var menu=document.querySelector('.menu');if(!menu)return;var acc=[].slice.call(menu.querySelectorAll('details.acc'));if(!acc.length)return;
+  var cur='living';try{var v=localStorage.getItem('rp_room');if(v!==null)cur=v;else{var o=JSON.parse(localStorage.getItem('rp_acc')||'{}');cur=Object.keys(o).filter(function(k){return o[k];})[0]||'living';}}catch(e){}
+  var wrap=document.createElement('div');wrap.className='rooms';var tabs=document.createElement('div');tabs.className='tabs';var pane=document.createElement('div');pane.className='pane';wrap.appendChild(tabs);wrap.appendChild(pane);
+  acc[0].parentNode.insertBefore(wrap,acc[0]);var map={};
+  acc.forEach(function(d){var k=d.getAttribute('data-k'),b=document.createElement('button');b.type='button';b.textContent=d.querySelector('summary').textContent;var body=d.querySelector('.accb');pane.appendChild(body);map[k]={b:b,body:body};tabs.appendChild(b);
+    b.addEventListener('click',function(e){e.preventDefault();show(cur===k?'':k);});d.remove();});
+  function show(k){cur=k;Object.keys(map).forEach(function(q){var on=q===k;map[q].b.classList.toggle('on',on);map[q].body.hidden=!on;});pane.style.display=k?'':'none';menu.classList.toggle('wide',!!k);try{localStorage.setItem('rp_room',k);}catch(e){}}
+  show(map[cur]?cur:'');})();
 (function(){var BD=[{k:'bed',l:'Walnut (current)'},{k:'chromex',l:'Walnut + chrome legs ($100)'},{k:'mcm',l:'MCM double pedestal 56" (3 drawers each side)'},{k:'onedrawer',l:'Honey one-drawer 47x18'},{k:'wemc',l:'Mid-century 51x24, Katharina Grosse spray paint'}];
   function cur(){var k='bed';try{k=localStorage.getItem('rp_bdesk')||'bed';}catch(e){}return BD.some(function(o){return o.k===k;})?k:'bed';}
   function apply(k){var d=window.__bdesk;if(d){d.g=d.g||{};if(k!=='bed'&&!d.g[k])d.g[k]=d.mk(k);d.a.visible=(k==='bed');Object.keys(d.g).forEach(function(q){d.g[q].visible=(q===k);});}var b=document.getElementById('btnBDesk');if(b)b.textContent='Desk: '+(BD.filter(function(o){return o.k===k;})[0]||BD[0]).l;}
