@@ -1840,14 +1840,14 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
   var b=document.getElementById('btnBDesk');if(b)b.addEventListener('click',function(e){e.preventDefault();var i=BD.findIndex(function(o){return o.k===cur();}),k=BD[(i+1)%BD.length].k;try{localStorage.setItem('rp_bdesk',k);}catch(err){}apply(k);});
   setTimeout(function(){apply(cur());},0);})();
 (function(){ /* dining: the bookcase spot (west wall, the 40 in between the living-room arch and the closet door): your tall Billy-style bookcase, the narrow walnut bookcase, or the antique metal chest (38 w x 19 d x 20 h) */
-  var DS=[{k:'billy',l:'Tall bookcase (yours)'},{k:'book',l:'Narrow walnut bookcase'},{k:'chest',l:'Antique chest'}];
+  var DS=[{k:'billy',l:'Tall bookcase (yours)'},{k:'walbk',l:'Walnut bookcase 30" (idea)'},{k:'book',l:'Narrow walnut bookcase'},{k:'chest',l:'Antique chest'}];
   function bk(){return items.filter(function(c){return c.type==='narrowbook'&&c.x>0&&c.x<130;})[0];}
   function ch(){return items.filter(function(c){return c.type==='chest'&&c.dspot;})[0];}
   function cur(){var k='billy';try{if(!localStorage.getItem('rp_billy')){localStorage.setItem('rp_billy','1');localStorage.setItem('rp_dstore','billy');}k=localStorage.getItem('rp_dstore')||'billy';}catch(e){}return DS.some(function(o){return o.k===k;})?k:'billy';}
   function apply(k){var b=bk(),c=ch();
     if(k==='chest'&&!c){c=addItem({type:'chest',name:'Antique metal chest (dining, by the arch)',x:10.5,z:121.9,rot:Math.PI/2,w:38,d:19,h:20,color:'#4a2c1b',dspot:true});}
     if(c){c.x=10.5;c.z=121.9;}
-    if(b){b.z=121.9;if(k==='billy')Object.assign(b,{billy:true,w:31.5,d:11,h:79.5,x:6.1,color:'#bd8650',name:'Tall bookcase, light cherry (31.5 x 11 x 79.5)'});else Object.assign(b,{billy:false,w:22,d:10,h:40,x:5.6,color:'#80461f',name:'Narrow bookcase'});
+    if(b){b.z=121.9;if(k==='walbk')Object.assign(b,{billy:false,walbk:true,w:30,d:12,h:72,x:6.6,color:'#6b3f22',name:'Walnut bookcase idea (30 x 12 x 72)'});else if(k==='billy')Object.assign(b,{walbk:false,billy:true,w:31.5,d:11,h:79.5,x:6.1,color:'#bd8650',name:'Tall bookcase, light cherry (31.5 x 11 x 79.5)'});else Object.assign(b,{billy:false,walbk:false,w:22,d:10,h:40,x:5.6,color:'#80461f',name:'Narrow bookcase'});
       if(k==='chest')b.hidden=true;else delete b.hidden;buildGroup(b);}
     if(c){if(k==='chest')delete c.hidden;else c.hidden=true;buildGroup(c);}
     save();var btn=document.getElementById('btnDStore');if(btn)btn.textContent='Bookcase spot: '+DS.filter(function(o){return o.k===k;})[0].l;}
@@ -3759,20 +3759,20 @@ BUILD.chest=function(it){
   var bowl=new THREE.Mesh(new THREE.SphereGeometry(2.6,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.6,roughness:0.3,side:THREE.DoubleSide}));bowl.position.set(bx,y+2.6,0.5);bowl.castShadow=true;g.add(bowl);
   return g;};})();
 BUILD.narrowbook=function(it){
-  if(it.billy){ /* your tall bookcase (IKEA Billy style, light cherry laminate): 31.5 w x 11 d x 79.5 h, sides run to the floor, recessed kick plate, open back (no back panel), a row of shelf-pin holes, adjustable shelves at the heights in your photo, a small stack of books on the middle shelf */
+  if(it.billy||it.walbk){ /* walbk = a 30 x 12 x 72 walnut bookcase idea built the same way, with a back panel and an overhanging top. Your tall bookcase (IKEA Billy style, light cherry laminate): 31.5 w x 11 d x 79.5 h, sides run to the floor, recessed kick plate, open back (no back panel), a row of shelf-pin holes, adjustable shelves at the heights in your photo, a small stack of books on the middle shelf */
     var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),t=0.6,col=it.color||'#bd8650',wd=woodMat(col,0.5),dk=new THREE.MeshStandardMaterial({color:lighten(col,-0.18),roughness:0.6});
     BM(g,t,h,d,wd,-w/2+t/2,0,0);BM(g,t,h,d,wd,w/2-t/2,0,0);BM(g,w,t,d,wd,0,h-t,0);
-    BM(g,w-2*t,5.5,t,dk,0,0,d/2-1.2);BM(g,w-2*t,t,d-0.3,wd,0,5.5,0.15); /* tall kick plate: the bottom shelf sits just above the baseboard */
+    var SH=it.walbk?[4,17,30,44,58]:[5.5,14.5,23.5,34,53];BM(g,w-2*t,SH[0],t,dk,0,0,d/2-1.2);BM(g,w-2*t,t,d-0.3,wd,0,SH[0],0.15);if(it.walbk){B(g,w-2*t,h-t-SH[0],0.3,'#4e2c17',0,SH[0],-d/2+0.15,{roughness:0.6});BM(g,w+0.5,0.8,d+0.3,wd,0,h-0.8,0.1);} /* tall kick plate: the bottom shelf sits just above the baseboard */
     /* no back panel: the wall shows through, as in your photo */
-    [14.5,23.5,34,53].forEach(function(y,i){BM(g,w-2*t-0.1,t,d-0.6,wd,0,y,0.3);});
-    var hm=new THREE.MeshBasicMaterial({color:0x5a3a20});[-1,1].forEach(function(s){[d/2-2,-d/2+2].forEach(function(z){for(var y=8;y<h-6;y+=1.25){var hp=new THREE.Mesh(new THREE.CircleGeometry(0.09,6),hm);hp.position.set(s*(w/2-t-0.01),y,z);hp.rotation.y=-s*Math.PI/2;g.add(hp);}});});
-    var bc=['#2d7ec4','#e07a3a','#d8c28a','#9aa7b0','#e8e4dc'];bc.forEach(function(c2,i){var bb=B(g,8.5-i*0.4,0.55+(i===4?0.2:0),9.5-i*0.6,c2,-1+i*0.25,34+t+i*0.62,0.5,{roughness:0.7});if(i===4&&bb)bb.rotation.y=0.12;});
+    SH.slice(1).forEach(function(y,i){BM(g,w-2*t-0.1,t,d-0.6,wd,0,y,0.3);});
+    var hm=new THREE.MeshBasicMaterial({color:0x5a3a20});if(it.billy)[-1,1].forEach(function(s){[d/2-2,-d/2+2].forEach(function(z){for(var y=8;y<h-6;y+=1.25){var hp=new THREE.Mesh(new THREE.CircleGeometry(0.09,6),hm);hp.position.set(s*(w/2-t-0.01),y,z);hp.rotation.y=-s*Math.PI/2;g.add(hp);}});});
+    var bc=['#2d7ec4','#e07a3a','#d8c28a','#9aa7b0','#e8e4dc'];bc.forEach(function(c2,i){var bb=B(g,8.5-i*0.4,0.55+(i===4?0.2:0),9.5-i*0.6,c2,-1+i*0.25,SH[3]+t+i*0.62,0.5,{roughness:0.7});if(i===4&&bb)bb.rotation.y=0.12;});
     /* more books: upright runs of mixed spines (a few leaning), flat stacks of big art books, a bowl and a little plant */
     var R=rng(77),sp=['#7a2a22','#2f4f6f','#d8c9a8','#3a3a36','#b5632c','#e8e1d0','#4f6b45','#c9962e','#8a3b5a','#1f2f3f','#a89f8a','#d0573a'];
     function run(y,x0,x1,hmax,lean){var x=x0;while(x<x1){var bw=0.7+R()*1.1,bh=Math.min(hmax,6.5+R()*(hmax-6.5)),bd=6+R()*2.5;if(x+bw>x1)break;B(g,bw,bh,bd,sp[(R()*sp.length)|0],x+bw/2,y,d/2-bd/2-0.6,{roughness:0.75});x+=bw+0.04;}
       if(lean){var lb=B(g,0.9,Math.min(hmax,8),7,sp[(R()*sp.length)|0],x+1.6,y,d/2-4.3,{roughness:0.75});lb.rotation.z=-0.32;lb.position.x+=0.4;lb.position.y-=0.3;}return x;}
     function stack(y,xc,n){var yy=y;for(var i=0;i<n;i++){var bh=0.7+R()*0.6,bw=8.5+R()*2;var m=B(g,bw,bh,8+R()*1.5,sp[(R()*sp.length)|0],xc+(R()-0.5)*0.8,yy,0.6,{roughness:0.7});m.rotation.y=(R()-0.5)*0.15;yy+=bh;}return yy;}
-    var iw=w/2-t-0.2,y1=5.5+t,y2=14.5+t,y3=23.5+t,y4=34+t,y5=53+t;
+    var iw=w/2-t-0.2,y1=SH[0]+t,y2=SH[1]+t,y3=SH[2]+t,y4=SH[3]+t,y5=SH[4]+t;
     stack(y1,-iw+6,3);run(y1,-iw+12.5,iw,7.8,false);                 /* bottom: art books flat + a row of tall ones */
     run(y2,-iw,iw-11,7.8,true);var bo=new THREE.Mesh(new THREE.CylinderGeometry(2.6,1.6,2.2,20),new THREE.MeshStandardMaterial({color:0x2f6f6a,roughness:0.35}));bo.position.set(iw-4.5,y2+1.1,0.6);g.add(bo);
     var e=run(y3,-iw+12.5,iw,9.3,false);stack(y3,-iw+6,2);
