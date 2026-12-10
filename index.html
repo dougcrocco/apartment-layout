@@ -169,6 +169,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
       <details class="acc" data-k="home"><summary>Whole apartment</summary><div class="accb">
         <button class="row" id="btnRods" title="Try curtain rod finishes in every room">Curtain rods: Black (now)</button>
         <button class="row" id="btnNow" title="Flip between today's wall colours and the planned ones">Planned colours</button>
+        <button class="row" id="btnAngel" title="Hang the angel print over the dining chest or beside the front door">Angel print: By the front door</button>
       </div></details>
       <details class="acc" data-k="save"><summary>Save &amp; tools</summary><div class="accb">
         <button class="row" id="btnSaveDef" title="Save everything as it looks now as your default">Save as default</button>
@@ -557,7 +558,7 @@ function plasterBump(){ /* soft hand-troweled plaster: overlapping pale and dark
   for(var k=0;k<5000;k++){var q=R()<0.5?255:0;g.fillStyle='rgba('+q+','+q+','+q+',0.05)';g.fillRect(R()*S,R()*S,1.5,1.5);}
   var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.5,1.6);return t;}
 var PLASTER=plasterBump();
-var wallMat=new THREE.MeshStandardMaterial({color:0x8d9f80,roughness:0.95,bumpMap:PLASTER,bumpScale:0.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});   /* dining walls: original sage (also tried BM Spanish Olive 0xc5c3ae, SW Grassland 0xc1bca7) */
+var wallMat=new THREE.MeshStandardMaterial({color:0x8d9f80,roughness:0.95,bumpMap:PLASTER,bumpScale:0.55,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});   /* dining walls: original sage (also tried BM Spanish Olive 0xc5c3ae, SW Grassland 0xc1bca7) */
 var creamMat=new THREE.MeshStandardMaterial({color:0xeee3cf,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
 
 function holePath(h){
@@ -1692,7 +1693,12 @@ B(room,0.6,8,14,'#ece8e0',129.7,5,108);
   var mir=new THREE.Mesh(new THREE.PlaneGeometry(7.8,7.8),new THREE.MeshStandardMaterial({color:0xc9d2d0,metalness:0.7,roughness:0.05,envMap:chromeEnv(),envMapIntensity:1.1}));mir.position.set(0.1,-0.4,0.62);mir.userData.mirror=true;g.add(mir);
 })();
 /* the antique devotional print (Santo Niño de Atocha) hangs over the chest on the dining back wall, centred 57 in (the horizontal mid-century print it replaced is retired) */
-(function(){var ag=atochaArt();ag.position.set(65,57,179.3);ag.rotation.y=Math.PI;room.add(ag);})();
+(function(){ /* Angel print button: over the dining chest, or beside the front door (TV wall, between the light switch and the TV), centred 57 in */
+  var a1=atochaArt();a1.position.set(65,57,179.3);a1.rotation.y=Math.PI;room.add(a1);
+  var a2=atochaArt();a2.position.set(-149.5,57,130.3);a2.rotation.y=Math.PI;room.add(a2);
+  function cur(){var k='door';try{k=localStorage.getItem('rp_angel')||'door';}catch(e){}return k;}
+  function apply(k){a1.visible=(k==='chest');a2.visible=(k==='door');var b=document.getElementById('btnAngel');if(b)b.textContent='Angel print: '+(k==='door'?'By the front door':'Over the dining chest');}
+  setTimeout(function(){var b=document.getElementById('btnAngel');if(b)b.addEventListener('click',function(e){e.preventDefault();var k=cur()==='door'?'chest':'door';try{localStorage.setItem('rp_angel',k);}catch(err){}apply(k);});apply(cur());},0);})();
 /* living-room light switch: TV wall, just east of the door (keep it clear) */B(room,2.8,4.6,0.6,'#efe7d8',-167,46,130.6);
 /* starburst mirror over the walnut sideboard in the living room */
 (function(){
