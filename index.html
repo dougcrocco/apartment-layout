@@ -2691,7 +2691,7 @@ BUILD.mcmtable=function(it){
     var ac=mkCanvas(512,40),ax=ac.getContext('2d');ax.fillStyle='#7a4a26';ax.fillRect(0,0,512,40);ax.strokeStyle='rgba(40,20,8,0.7)';ax.lineWidth=2;ax.beginPath();ax.moveTo(0,20);ax.lineTo(512,20);ax.stroke();
     for(var q=0;q<512;q+=22){[[-1],[1]].forEach(function(s2){ax.fillStyle='rgba(55,28,10,0.55)';ax.beginPath();ax.ellipse(q+8,20+s2[0]*7,9,4,s2[0]*-0.55,0,7);ax.fill();ax.fillStyle='rgba(200,140,80,0.35)';ax.beginPath();ax.ellipse(q+7,19+s2[0]*7,6,2,s2[0]*-0.55,0,7);ax.fill();});}
     var at=new THREE.CanvasTexture(ac);at.wrapS=THREE.RepeatWrapping;
-    var ah=3.2,ex=w/2-1.2,ez=d/2-1.2,cr=2.15,am=function(len){var t2=at.clone();t2.needsUpdate=true;t2.repeat.set(len/24,1);return new THREE.MeshStandardMaterial({map:t2,roughness:0.6});},yA=h-th-ah/2;
+    var ah=3.2,ex=w/2-1.2,ez=d/2-1.2,cr=2.85,am=function(len){var t2=at.clone();t2.needsUpdate=true;t2.repeat.set(len/24,1);return new THREE.MeshStandardMaterial({map:t2,roughness:0.6});},yA=h-th-ah/2;
     /* straight carved runs between the corners */
     [-1,1].forEach(function(sz){var L1=2*(ex-cr),m=new THREE.Mesh(new THREE.BoxGeometry(L1,ah,0.7),am(L1));m.position.set(0,yA,sz*ez);g.add(m);});
     [-1,1].forEach(function(sx){var L2=2*(ez-cr),m=new THREE.Mesh(new THREE.BoxGeometry(0.7,ah,L2),am(L2));m.position.set(sx*ex,yA,0);g.add(m);});
