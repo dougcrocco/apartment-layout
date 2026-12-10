@@ -1833,17 +1833,19 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
   function apply(k){var d=window.__bdesk;if(d){d.g=d.g||{};if(k!=='bed'&&!d.g[k])d.g[k]=d.mk(k);d.a.visible=(k==='bed');Object.keys(d.g).forEach(function(q){d.g[q].visible=(q===k);});}var b=document.getElementById('btnBDesk');if(b)b.textContent='Desk: '+(BD.filter(function(o){return o.k===k;})[0]||BD[0]).l;}
   var b=document.getElementById('btnBDesk');if(b)b.addEventListener('click',function(e){e.preventDefault();var i=BD.findIndex(function(o){return o.k===cur();}),k=BD[(i+1)%BD.length].k;try{localStorage.setItem('rp_bdesk',k);}catch(err){}apply(k);});
   setTimeout(function(){apply(cur());},0);})();
-(function(){ /* dining: the narrow bookcase spot (west wall, between the living-room arch and the closet door) can hold the antique metal chest (38 w x 19 d x 20 h) instead */
+(function(){ /* dining: the bookcase spot (west wall, the 40 in between the living-room arch and the closet door): your tall Billy-style bookcase, the narrow walnut bookcase, or the antique metal chest (38 w x 19 d x 20 h) */
+  var DS=[{k:'billy',l:'Tall bookcase (yours)'},{k:'book',l:'Narrow walnut bookcase'},{k:'chest',l:'Antique chest'}];
   function bk(){return items.filter(function(c){return c.type==='narrowbook'&&c.x>0&&c.x<130;})[0];}
   function ch(){return items.filter(function(c){return c.type==='chest'&&c.dspot;})[0];}
-  function cur(){var k='book';try{k=localStorage.getItem('rp_dstore')||'book';}catch(e){}return k;}
+  function cur(){var k='billy';try{if(!localStorage.getItem('rp_billy')){localStorage.setItem('rp_billy','1');localStorage.setItem('rp_dstore','billy');}k=localStorage.getItem('rp_dstore')||'billy';}catch(e){}return DS.some(function(o){return o.k===k;})?k:'billy';}
   function apply(k){var b=bk(),c=ch();
     if(k==='chest'&&!c){c=addItem({type:'chest',name:'Antique metal chest (dining, by the arch)',x:10.5,z:121.9,rot:Math.PI/2,w:38,d:19,h:20,color:'#2b241e',dspot:true});}
-    if(c){c.x=10.5;c.z=121.9;}if(b){b.z=121.9;}
-    if(b){if(k==='chest')b.hidden=true;else delete b.hidden;buildGroup(b);}
+    if(c){c.x=10.5;c.z=121.9;}
+    if(b){b.z=121.9;if(k==='billy')Object.assign(b,{billy:true,w:31.5,d:11,h:79.5,x:6.1,color:'#bd8650',name:'Tall bookcase, light cherry (31.5 x 11 x 79.5)'});else Object.assign(b,{billy:false,w:22,d:10,h:40,x:5.6,color:'#80461f',name:'Narrow bookcase'});
+      if(k==='chest')b.hidden=true;else delete b.hidden;buildGroup(b);}
     if(c){if(k==='chest')delete c.hidden;else c.hidden=true;buildGroup(c);}
-    save();var btn=document.getElementById('btnDStore');if(btn)btn.textContent='Bookcase spot: '+(k==='chest'?'Antique chest':'Bookcase');}
-  var btn=document.getElementById('btnDStore');if(btn)btn.addEventListener('click',function(e){e.preventDefault();var k=cur()==='chest'?'book':'chest';try{localStorage.setItem('rp_dstore',k);}catch(err){}apply(k);});
+    save();var btn=document.getElementById('btnDStore');if(btn)btn.textContent='Bookcase spot: '+DS.filter(function(o){return o.k===k;})[0].l;}
+  var btn=document.getElementById('btnDStore');if(btn)btn.addEventListener('click',function(e){e.preventDefault();var i=DS.findIndex(function(o){return o.k===cur();}),k=DS[(i+1)%DS.length].k;try{localStorage.setItem('rp_dstore',k);}catch(err){}apply(k);});
   setTimeout(function(){try{apply(cur());}catch(e){}},50);})();
 (function(){ /* keep the dining pendant (and its ceiling canopy) centred over the table wherever the table sits */
   function sync(){try{var t=diningTable();if(!t||!window.__pend)return;window.__pend.position.x=t.x;window.__pend.position.z=t.z;if(window.__pendCanopy){window.__pendCanopy.position.x=t.x;window.__pendCanopy.position.z=t.z;}}catch(e){}}
@@ -3751,6 +3753,15 @@ BUILD.chest=function(it){
   var bowl=new THREE.Mesh(new THREE.SphereGeometry(2.6,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.6,roughness:0.3,side:THREE.DoubleSide}));bowl.position.set(bx,y+2.6,0.5);bowl.castShadow=true;g.add(bowl);
   return g;};})();
 BUILD.narrowbook=function(it){
+  if(it.billy){ /* your tall bookcase (IKEA Billy style, light cherry laminate): 31.5 w x 11 d x 79.5 h, sides run to the floor, recessed kick plate, thin back, a row of shelf-pin holes, adjustable shelves at the heights in your photo, a small stack of books on the middle shelf */
+    var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),t=0.6,col=it.color||'#bd8650',wd=woodMat(col,0.5),dk=new THREE.MeshStandardMaterial({color:lighten(col,-0.18),roughness:0.6});
+    BM(g,t,h,d,wd,-w/2+t/2,0,0);BM(g,t,h,d,wd,w/2-t/2,0,0);BM(g,w,t,d,wd,0,h-t,0);
+    BM(g,w-2*t,3,t,dk,0,0,d/2-1.2);BM(g,w-2*t,t,d-0.3,wd,0,3,0.15);
+    B(g,w-2*t,h-t,0.2,'#a9784a',0,0,-d/2+0.1,{roughness:0.8});
+    [14.5,23.5,34,53].forEach(function(y,i){BM(g,w-2*t-0.1,t,d-0.6,wd,0,y,0.3);});
+    var hm=new THREE.MeshBasicMaterial({color:0x5a3a20});[-1,1].forEach(function(s){[d/2-2,-d/2+2].forEach(function(z){for(var y=8;y<h-6;y+=1.25){var hp=new THREE.Mesh(new THREE.CircleGeometry(0.09,6),hm);hp.position.set(s*(w/2-t-0.01),y,z);hp.rotation.y=-s*Math.PI/2;g.add(hp);}});});
+    var bc=['#2d7ec4','#e07a3a','#d8c28a','#9aa7b0','#e8e4dc'];bc.forEach(function(c2,i){var bb=B(g,8.5-i*0.4,0.55+(i===4?0.2:0),9.5-i*0.6,c2,-1+i*0.25,34+t+i*0.62,0.5,{roughness:0.7});if(i===4&&bb)bb.rotation.y=0.12;});
+    return g;}
   /* narrow open walnut bookcase on tiny tapered legs */
   var w=it.w,d=it.d,h=it.h,c=it.color,g=new THREE.Group(),lg=2.5,t=0.8;
   var wood=woodMat(c,0.42),woodL=woodMat(lighten(c,0.05),0.4),lm=new THREE.MeshStandardMaterial({color:lighten(c,-0.25),roughness:0.5});
