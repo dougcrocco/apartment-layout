@@ -3753,11 +3753,11 @@ BUILD.chest=function(it){
   var bowl=new THREE.Mesh(new THREE.SphereGeometry(2.6,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:0.6,roughness:0.3,side:THREE.DoubleSide}));bowl.position.set(bx,y+2.6,0.5);bowl.castShadow=true;g.add(bowl);
   return g;};})();
 BUILD.narrowbook=function(it){
-  if(it.billy){ /* your tall bookcase (IKEA Billy style, light cherry laminate): 31.5 w x 11 d x 79.5 h, sides run to the floor, recessed kick plate, thin back, a row of shelf-pin holes, adjustable shelves at the heights in your photo, a small stack of books on the middle shelf */
+  if(it.billy){ /* your tall bookcase (IKEA Billy style, light cherry laminate): 31.5 w x 11 d x 79.5 h, sides run to the floor, recessed kick plate, open back (no back panel), a row of shelf-pin holes, adjustable shelves at the heights in your photo, a small stack of books on the middle shelf */
     var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),t=0.6,col=it.color||'#bd8650',wd=woodMat(col,0.5),dk=new THREE.MeshStandardMaterial({color:lighten(col,-0.18),roughness:0.6});
     BM(g,t,h,d,wd,-w/2+t/2,0,0);BM(g,t,h,d,wd,w/2-t/2,0,0);BM(g,w,t,d,wd,0,h-t,0);
     BM(g,w-2*t,3,t,dk,0,0,d/2-1.2);BM(g,w-2*t,t,d-0.3,wd,0,3,0.15);
-    B(g,w-2*t,h-t,0.2,'#a9784a',0,0,-d/2+0.1,{roughness:0.8});
+    /* no back panel: the wall shows through, as in your photo */
     [14.5,23.5,34,53].forEach(function(y,i){BM(g,w-2*t-0.1,t,d-0.6,wd,0,y,0.3);});
     var hm=new THREE.MeshBasicMaterial({color:0x5a3a20});[-1,1].forEach(function(s){[d/2-2,-d/2+2].forEach(function(z){for(var y=8;y<h-6;y+=1.25){var hp=new THREE.Mesh(new THREE.CircleGeometry(0.09,6),hm);hp.position.set(s*(w/2-t-0.01),y,z);hp.rotation.y=-s*Math.PI/2;g.add(hp);}});});
     var bc=['#2d7ec4','#e07a3a','#d8c28a','#9aa7b0','#e8e4dc'];bc.forEach(function(c2,i){var bb=B(g,8.5-i*0.4,0.55+(i===4?0.2:0),9.5-i*0.6,c2,-1+i*0.25,34+t+i*0.62,0.5,{roughness:0.7});if(i===4&&bb)bb.rotation.y=0.12;});
