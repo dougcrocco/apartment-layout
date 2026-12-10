@@ -148,7 +148,7 @@ input[type=color]{padding:0;height:30px;width:100%;box-sizing:border-box;cursor:
       </div></details>
       <details class="acc" data-k="dining"><summary>Dining room</summary><div class="accb">
         <button class="row" id="btnDChairs" title="Your Coronet chairs, or a mock-up of chairs to buy later">Chairs: Your Coronets</button>
-        <button class="row" id="btnTCentre" title="Round cloth or a runner under the flowers">Table centre: Round cloth</button>
+        <button class="row" id="btnTCentre" title="Flowers, orchid, candlesticks, fruit bowl or nothing on the table">Table centre: Flowers + round cloth</button>
         <button class="row" id="btnTable" title="Try other dining tables (chairs re-seat around it)">Table</button>
         <button class="row" id="btnDStore" title="Bookcase or the antique chest by the living-room arch">Bookcase spot: Bookcase</button>
         <button class="row" id="btnHutch" title="Compare dining hutches">Hutch: Current</button>
@@ -1864,10 +1864,11 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
   setTimeout(function(){try{if(!localStorage.getItem('rp_tv_norose')){localStorage.setItem('rp_tv_norose','1');var t0=tv();if(t0){Object.assign(t0,TVS[0].set);buildGroup(t0);save();}}}catch(e){}label();},30);
   var b=document.getElementById('btnTVs');if(b)b.addEventListener('click',function(e){e.preventDefault();var t=tv();if(!t)return;var o=TVS[(idx()+1)%TVS.length];Object.assign(t,o.set);buildGroup(t);save();label();toast(o.set.name);});
   setTimeout(label,0);})();
-(function(){ /* dining table centre: round mustard cloth or a mustard runner under the flowers */
-  function cur(){var k='round';try{k=localStorage.getItem('rp_tcentre')||'round';}catch(e){}return k;}
-  function apply(k){var t=diningTable();if(t){if(k==='runner')t.runner=true;else delete t.runner;buildGroup(t);}var b=document.getElementById('btnTCentre');if(b)b.textContent='Table centre: '+(k==='runner'?'Runner':'Round cloth');}
-  var b=document.getElementById('btnTCentre');if(b)b.addEventListener('click',function(e){e.preventDefault();var k=cur()==='runner'?'round':'runner';try{localStorage.setItem('rp_tcentre',k);}catch(err){}apply(k);save();});
+(function(){ /* dining table centre: flowers on a round cloth or runner, an orchid, brass candlesticks, a fruit bowl, or nothing */
+  var TC=[{k:'round',l:'Flowers + round cloth'},{k:'runner',l:'Flowers + runner'},{k:'orchid',l:'White orchid'},{k:'orchidrun',l:'Orchid + runner'},{k:'candles',l:'Brass candlesticks + runner'},{k:'fruit',l:'Bowl of lemons'},{k:'bare',l:'Bare wood'}];
+  function cur(){var k='round';try{k=localStorage.getItem('rp_tcentre')||'round';}catch(e){}var i=TC.findIndex(function(o){return o.k===k;});return i<0?0:i;}
+  function apply(i){var o=TC[i],t=diningTable();if(t){t.centre=o.k;delete t.runner;buildGroup(t);}var b=document.getElementById('btnTCentre');if(b)b.textContent='Table centre: '+o.l;}
+  var b=document.getElementById('btnTCentre');if(b)b.addEventListener('click',function(e){e.preventDefault();var i=(cur()+1)%TC.length;try{localStorage.setItem('rp_tcentre',TC[i].k);}catch(err){}apply(i);save();});
   setTimeout(function(){try{apply(cur());}catch(e){}},70);})();
 /* live mirrors: each mirror surface (living-room leaner, poster mirror) gets its own cube-map snapshot of the room taken from where it hangs, refreshed every few seconds, so it reflects the real surroundings */
 (function(){var cams={};
@@ -2579,13 +2580,37 @@ function tableSettings(g,w,d,h,it){ /* no placemats now - just a round linen clo
     g.add(s);});
   /* centrepiece: squat teal ceramic vase with a loose bunch of flowers (orange and cream blooms, a couple of yellow) on green stems */
   var clM=new THREE.MeshStandardMaterial({color:0xc7932c,roughness:0.95});
-  if(it&&it.runner){ /* mustard linen runner, 14 in wide, down the length of the table and hanging 7 in over each end */var rw=14,rt=new THREE.Mesh(new THREE.BoxGeometry(rw,0.12,d+0.4),clM);rt.position.set(0,h+0.06,0);rt.receiveShadow=true;g.add(rt);[-1,1].forEach(function(e){var dr=new THREE.Mesh(new THREE.BoxGeometry(rw,7,0.12),clM);dr.position.set(0,h-3.4,e*(d/2+0.25));g.add(dr);});}
-  else{var cl=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.12,48),clM);cl.position.set(0,h+0.06,0);cl.receiveShadow=true;g.add(cl);} /* round mustard linen cloth under the vase, about 16 in */
+  var ck=(it&&it.centre)||(it&&it.runner?'runner':'round'),hasRun=/^(runner|orchidrun|candles)$/.test(ck);
+  if(hasRun){ /* mustard linen runner, 14 in wide, down the length of the table and hanging 7 in over each end */var rw=14,rt=new THREE.Mesh(new THREE.BoxGeometry(rw,0.12,d+0.4),clM);rt.position.set(0,h+0.06,0);rt.receiveShadow=true;g.add(rt);[-1,1].forEach(function(e){var dr=new THREE.Mesh(new THREE.BoxGeometry(rw,7,0.12),clM);dr.position.set(0,h-3.4,e*(d/2+0.25));g.add(dr);});}
+  else if(ck==='round'){var cl=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.12,48),clM);cl.position.set(0,h+0.06,0);cl.receiveShadow=true;g.add(cl);} /* round mustard linen cloth under the vase, about 16 in */
   var vg=new THREE.Group();vg.position.set(0,h+0.12,0);
+  if(ck==='orchid'||ck==='orchidrun'){ /* white phalaenopsis orchid in a cream glazed pot: broad glossy leaves at the base, one arching spike of white blooms with magenta throats */
+    var pot=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(2.3,0),new THREE.Vector2(2.7,0.4),new THREE.Vector2(2.9,4.6),new THREE.Vector2(2.6,4.8)],28),new THREE.MeshStandardMaterial({color:0xefe9dc,roughness:0.3}));pot.castShadow=true;vg.add(pot);
+    var moss=new THREE.Mesh(new THREE.CylinderGeometry(2.55,2.55,0.3,20),new THREE.MeshStandardMaterial({color:0x6e7a3e,roughness:1}));moss.position.y=4.5;vg.add(moss);
+    var lfM=new THREE.MeshStandardMaterial({color:0x3f6b2e,roughness:0.45});
+    [0,2.3,4.2].forEach(function(a,i){var lf=new THREE.Mesh(new THREE.SphereGeometry(1,14,8),lfM);lf.scale.set(1.6,0.25,4.2-i*0.4);lf.position.set(Math.sin(a)*2.6,5.1-i*0.1,Math.cos(a)*2.6);lf.rotation.y=a;lf.rotation.x=0.35;lf.castShadow=true;vg.add(lf);});
+    var spM=new THREE.MeshStandardMaterial({color:0x4a5a2a,roughness:0.6}),pts=[];for(var k=0;k<=12;k++){var t=k/12;pts.push(new THREE.Vector3(Math.sin(t*1.9)*7*t,4.8+Math.sin(t*1.6)*16,0.6*t));}
+    var cv=new THREE.CatmullRomCurve3(pts),sp=new THREE.Mesh(new THREE.TubeGeometry(cv,30,0.12,6,false),spM);vg.add(sp);
+    var stk=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,12,5),new THREE.MeshStandardMaterial({color:0x7a6040}));stk.position.set(0.3,10.5,0.1);vg.add(stk);
+    var pM=new THREE.MeshStandardMaterial({color:0xfbf8f4,roughness:0.5,side:THREE.DoubleSide}),thM=new THREE.MeshStandardMaterial({color:0xb5306a,roughness:0.6});
+    for(var f2=0;f2<8;f2++){var t2=0.42+f2*0.075,p=cv.getPoint(Math.min(t2,1)),fl=new THREE.Group();fl.position.copy(p);fl.position.y-=0.9;
+      for(var q=0;q<5;q++){var pe=new THREE.Mesh(new THREE.CircleGeometry(0.85,12),pM);pe.scale.set(q<2?1.25:0.8,q<2?0.95:1.05,1);var an=q*Math.PI*2/5;pe.position.set(Math.cos(an)*0.7,Math.sin(an)*0.7,0);pe.rotation.z=an;fl.add(pe);}
+      var th2=new THREE.Mesh(new THREE.SphereGeometry(0.35,8,6),thM);th2.position.z=0.15;fl.add(th2);fl.rotation.y=0.5+(f2%2?0.35:-0.25);fl.rotation.x=0.15;vg.add(fl);}
+  }else if(ck==='candles'){ /* three brass candlesticks of different heights with ivory tapers, staggered down the runner */
+    var brM=new THREE.MeshStandardMaterial({color:0xd4a64a,metalness:0.9,roughness:0.25,envMap:chromeEnv(),envMapIntensity:1}),cdM=new THREE.MeshStandardMaterial({color:0xf3ecdc,roughness:0.7}),flM=new THREE.MeshBasicMaterial({color:0xffc56a});
+    [[-0.6,-9,7],[0.7,0,10],[-0.4,9,8.5]].forEach(function(c){var hh=c[2],st=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(1.8,0),new THREE.Vector2(1.7,0.4),new THREE.Vector2(0.5,1.0),new THREE.Vector2(0.38,hh*0.5),new THREE.Vector2(0.7,hh*0.55),new THREE.Vector2(0.35,hh*0.62),new THREE.Vector2(0.4,hh-0.6),new THREE.Vector2(0.75,hh-0.3),new THREE.Vector2(0.75,hh),new THREE.Vector2(0,hh)],20),brM);st.position.set(c[0],0,c[1]);st.castShadow=true;vg.add(st);
+      var cd=new THREE.Mesh(new THREE.CylinderGeometry(0.38,0.45,8,12),cdM);cd.position.set(c[0],hh+4,c[1]);cd.castShadow=true;vg.add(cd);
+      if(typeof isNight!=='undefined'&&isNight){var fl=new THREE.Mesh(new THREE.SphereGeometry(0.25,8,6),flM);fl.scale.y=2;fl.position.set(c[0],hh+8.6,c[1]);vg.add(fl);}});
+  }else if(ck==='fruit'){ /* shallow turned teak bowl with lemons and a few oranges */
+    var bw=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(2.5,0),new THREE.Vector2(2.6,0.5),new THREE.Vector2(5,2.2),new THREE.Vector2(5.4,3),new THREE.Vector2(5.1,3.1),new THREE.Vector2(4.6,2.4),new THREE.Vector2(0,1.0)],32),new THREE.MeshStandardMaterial({color:0x9a5e2e,roughness:0.45,side:THREE.DoubleSide}));bw.castShadow=true;vg.add(bw);
+    var lm=new THREE.MeshStandardMaterial({color:0xf0cf3a,roughness:0.55}),om=new THREE.MeshStandardMaterial({color:0xe8822a,roughness:0.6}),R2=rng(17);
+    [[0,2.6,0,'o'],[2.2,2.4,0.8,'l'],[-2,2.4,1.2,'l'],[0.6,2.4,-2.3,'o'],[-1.4,2.5,-1.8,'l'],[2.1,2.5,-1.4,'l'],[-0.8,4.2,0.3,'l'],[0.9,4.1,0.4,'o']].forEach(function(f){var m=new THREE.Mesh(new THREE.SphereGeometry(f[3]==='o'?1.45:1.25,14,10),f[3]==='o'?om:lm);if(f[3]==='l')m.scale.set(1,1,1.3);m.rotation.y=R2()*3;m.position.set(f[0],f[1],f[2]);m.castShadow=true;vg.add(m);});
+  }else if(ck!=='bare'){
   var vs=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(2.2,0),new THREE.Vector2(2.9,1.5),new THREE.Vector2(2.6,3.6),new THREE.Vector2(1.2,5.2),new THREE.Vector2(1.3,6)],28),new THREE.MeshStandardMaterial({color:0x2f7f7a,roughness:0.35}));vs.castShadow=true;vg.add(vs);
   var stM=new THREE.MeshStandardMaterial({color:0x4f7a36,roughness:0.8}),bl=[0xe8742c,0xf3eadb,0xe8742c,0xf2c230,0xf3eadb,0xd9532b,0xf2c230];var rr=rng(9);
   bl.forEach(function(c,i){var a=i/bl.length*Math.PI*2+rr()*0.5,lean=0.15+rr()*0.3,len=7+rr()*4;var st=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,len,6),stM);st.geometry.translate(0,len/2,0);st.position.y=5.4;st.rotation.z=Math.cos(a)*lean;st.rotation.x=Math.sin(a)*lean;vg.add(st);
     var tip=new THREE.Vector3(0,len,0).applyEuler(st.rotation);var fh=new THREE.Mesh(new THREE.SphereGeometry(0.9+rr()*0.5,10,8),new THREE.MeshStandardMaterial({color:c,roughness:0.8}));fh.scale.y=0.7;fh.position.set(tip.x,5.4+tip.y,tip.z);vg.add(fh);});
+  }
   g.add(vg);}
 BUILD.mcmtable=function(it){
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group();
