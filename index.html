@@ -466,12 +466,12 @@ function wallTex(){
 }
 function floorTex(rx,ry){
   var S=512,c=mkCanvas(S,S),g=c.getContext('2d'),pw=18;
-  g.fillStyle='#b8712f';g.fillRect(0,0,S,S);
+  g.fillStyle='#a8743f';g.fillRect(0,0,S,S); /* calmer honey oak (was a brighter orange #b8712f) */
   for(var y=0;y<S;y+=pw){
     var x=-rnd(0,200);
     while(x<S){
       var len=rnd(120,400),tone=rnd(-14,14);
-      g.fillStyle='rgb('+Math.round(190+tone)+','+Math.round(116+tone*0.7)+','+Math.round(50+tone*0.4)+')';
+      g.fillStyle='rgb('+Math.round(178+tone)+','+Math.round(124+tone*0.75)+','+Math.round(70+tone*0.5)+')';
       g.fillRect(x,y,len,pw);
       for(var k=0;k<6;k++){
         g.strokeStyle='rgba(90,45,10,'+rnd(0.05,0.18)+')';g.lineWidth=1;g.beginPath();
@@ -551,7 +551,13 @@ function updateDoors(dt){DOORS.forEach(function(d){var df=d.target-d.cur;if(Math
 
 /* ---------- room shell ---------- */
 var room=new THREE.Group();scene.add(room);
-var wallMat=new THREE.MeshStandardMaterial({color:0x8d9f80,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});   /* dining walls: original sage (also tried BM Spanish Olive 0xc5c3ae, SW Grassland 0xc1bca7) */
+function plasterBump(){ /* soft hand-troweled plaster: overlapping pale and dark trowel swipes, used as a bump map on the painted walls */
+  var S=512,c=mkCanvas(S,S),g=c.getContext('2d'),R=rng(31);g.fillStyle='#808080';g.fillRect(0,0,S,S);
+  for(var i=0;i<900;i++){var x=R()*S,y=R()*S,rx=12+R()*46,ry=5+R()*16,a=R()*Math.PI;g.save();g.translate(x,y);g.rotate(a);var gr=g.createRadialGradient(0,0,0,0,0,rx);var v=R()<0.5?255:0;gr.addColorStop(0,'rgba('+v+','+v+','+v+','+(0.05+R()*0.07)+')');gr.addColorStop(1,'rgba('+v+','+v+','+v+',0)');g.fillStyle=gr;g.scale(1,ry/rx);g.beginPath();g.arc(0,0,rx,0,6.283);g.fill();g.restore();}
+  for(var k=0;k<5000;k++){var q=R()<0.5?255:0;g.fillStyle='rgba('+q+','+q+','+q+',0.05)';g.fillRect(R()*S,R()*S,1.5,1.5);}
+  var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.5,1.6);return t;}
+var PLASTER=plasterBump();
+var wallMat=new THREE.MeshStandardMaterial({color:0x8d9f80,roughness:0.95,bumpMap:PLASTER,bumpScale:0.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});   /* dining walls: original sage (also tried BM Spanish Olive 0xc5c3ae, SW Grassland 0xc1bca7) */
 var creamMat=new THREE.MeshStandardMaterial({color:0xeee3cf,roughness:0.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
 
 function holePath(h){
