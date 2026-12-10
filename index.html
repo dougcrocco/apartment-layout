@@ -2647,6 +2647,7 @@ BUILD.mcmtable=function(it){
       [ah/2-0.35,-ah/2+0.35].forEach(function(dy){var tr=new THREE.Mesh(new THREE.TorusGeometry(cr+0.05,0.28,6,18,Math.PI/2),cm);tr.rotation.x=Math.PI/2;var hold=new THREE.Group();hold.add(tr);hold.scale.set(c[0],1,c[1]);hold.position.set(cx,yA+dy,cz);g.add(hold);});
       [[c[0]*ex,cz,c[0],0],[cx,c[1]*ez,0,c[1]]].forEach(function(L){var lg=new THREE.Mesh(new THREE.CylinderGeometry(0.95,0.55,LL,4),lm);lg.geometry.translate(0,-LL/2,0);lg.rotation.order='YXZ';lg.rotation.y=Math.PI/4;
         lg.position.set(L[0]-c[0]*0.3,LL,L[1]-c[1]*0.3);lg.rotation.z=c[0]*(L[2]?0.06:0.03);lg.rotation.x=-c[1]*(L[3]?0.06:0.03);lg.castShadow=true;g.add(lg);});});
+    tableSettings(g,w,d,h+0.15,it); /* top's bevel sits 0.15 in above h */
     return g;}
   if(it.weller){ /* Wayfair "Weller" dining table, dark walnut finish (the one you'd buy), 60 x 35 x 30: rectangular walnut-veneer top with a bevelled underside edge, slim recessed apron, four round tapered dowel legs that flare outward (mid-century) */
     var wv=woodMat('#4f2a17',0.38),th=1.1;
