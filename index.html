@@ -1839,7 +1839,7 @@ function cycleRods(){rodI=(rodI+1)%RODS.length;try{localStorage.setItem('rp_rods
   function ch(){return items.filter(function(c){return c.type==='chest'&&c.dspot;})[0];}
   function cur(){var k='billy';try{if(!localStorage.getItem('rp_billy')){localStorage.setItem('rp_billy','1');localStorage.setItem('rp_dstore','billy');}k=localStorage.getItem('rp_dstore')||'billy';}catch(e){}return DS.some(function(o){return o.k===k;})?k:'billy';}
   function apply(k){var b=bk(),c=ch();
-    if(k==='chest'&&!c){c=addItem({type:'chest',name:'Antique metal chest (dining, by the arch)',x:10.5,z:121.9,rot:Math.PI/2,w:38,d:19,h:20,color:'#2b241e',dspot:true});}
+    if(k==='chest'&&!c){c=addItem({type:'chest',name:'Antique metal chest (dining, by the arch)',x:10.5,z:121.9,rot:Math.PI/2,w:38,d:19,h:20,color:'#4a2c1b',dspot:true});}
     if(c){c.x=10.5;c.z=121.9;}
     if(b){b.z=121.9;if(k==='billy')Object.assign(b,{billy:true,w:31.5,d:11,h:79.5,x:6.1,color:'#bd8650',name:'Tall bookcase, light cherry (31.5 x 11 x 79.5)'});else Object.assign(b,{billy:false,w:22,d:10,h:40,x:5.6,color:'#80461f',name:'Narrow bookcase'});
       if(k==='chest')b.hidden=true;else delete b.hidden;buildGroup(b);}
@@ -3712,37 +3712,37 @@ BUILD.barcart=function(it){
 };
 
 BUILD.chest=function(it){
-  /* your antique metal-clad trunk: dark patinated metal with silver dot-and-dash studding, two copper grid panels with dark filigree diamonds, three silver hasps, slightly domed lid, ring handles, block feet (front = +z) */
+  /* your antique metal-clad trunk: warm dark-brown patinated metal with tarnished-brass dot-and-dash studding, two copper grid panels with dark filigree diamonds, three dirty-brass hasps, slightly domed lid, ring handles, block feet (front = +z) */
   var w=it.w,d=it.d,h=it.h,g=new THREE.Group(),ft=1.4,lidH=3.2,bodyH=h-ft-lidH;
-  function studs(x,cx0,cy0,cw,ch,step,dash){x.fillStyle='rgba(205,205,195,0.85)';for(var u=cx0;u<cx0+cw;u+=step)for(var v=cy0;v<cy0+ch;v+=step){if(dash)x.fillRect(u,v,step*0.55,step*0.3);else{x.beginPath();x.arc(u+step/2,v+step/2,step*0.22,0,Math.PI*2);x.fill();}}}
+  function studs(x,cx0,cy0,cw,ch,step,dash){x.fillStyle='rgba(158,124,62,0.9)';for(var u=cx0;u<cx0+cw;u+=step)for(var v=cy0;v<cy0+ch;v+=step){if(dash)x.fillRect(u,v,step*0.55,step*0.3);else{x.beginPath();x.arc(u+step/2,v+step/2,step*0.22,0,Math.PI*2);x.fill();}}}
   function face(W,H,kind){var k=20,c=mkCanvas(Math.round(W*k),Math.round(H*k)),x=c.getContext('2d'),CW=c.width,CH=c.height;
-    x.fillStyle='#2b241e';x.fillRect(0,0,CW,CH);
-    var rr=rng(W*7+H);for(var q=0;q<1800;q++){x.fillStyle=rr()<0.5?'rgba(80,70,60,0.18)':'rgba(10,8,6,0.2)';x.fillRect(rr()*CW,rr()*CH,3+rr()*6,2);}
+    x.fillStyle='#4a2c1b';x.fillRect(0,0,CW,CH);
+    var rr=rng(W*7+H);for(var q=0;q<1800;q++){x.fillStyle=rr()<0.5?'rgba(120,80,50,0.18)':'rgba(25,14,8,0.2)';x.fillRect(rr()*CW,rr()*CH,3+rr()*6,2);}
     var b=1.6*k;studs(x,0,0,CW,b,0.55*k,false);studs(x,0,CH-b,CW,b,0.55*k,false);studs(x,0,0,b,CH,0.55*k,true);studs(x,CW-b,0,b,CH,0.55*k,true);
     if(kind==='front'){var mid=CW/2,sw=2.4*k;studs(x,mid-sw/2,b,sw,CH-2*b,0.5*k,true);
       [[b+0.6*k,mid-sw/2-0.6*k],[mid+sw/2+0.6*k,CW-b-0.6*k]].forEach(function(pn){var x0=pn[0],x1=pn[1],y0=b+0.6*k,y1=CH-b-0.6*k,pw=x1-x0,ph=y1-y0;
         x.fillStyle='#a8603f';x.fillRect(x0,y0,pw,ph);x.strokeStyle='rgba(40,28,20,0.85)';x.lineWidth=0.18*k;
         for(var gx=x0;gx<=x1;gx+=1.25*k){x.beginPath();x.moveTo(gx,y0);x.lineTo(gx,y1);x.stroke();}for(var gy=y0;gy<=y1;gy+=1.25*k){x.beginPath();x.moveTo(x0,gy);x.lineTo(x1,gy);x.stroke();}
-        var cx=x0+pw/2,cy=y0+ph/2,rd=Math.min(pw,ph)*0.48;x.fillStyle='#2b241e';x.beginPath();x.moveTo(cx,cy-rd);x.lineTo(cx+rd,cy);x.lineTo(cx,cy+rd);x.lineTo(cx-rd,cy);x.closePath();x.fill();
-        x.save();x.clip();x.strokeStyle='rgba(200,200,190,0.6)';x.lineWidth=0.12*k;for(var a=0;a<8;a++){x.beginPath();x.ellipse(cx,cy,rd*0.55,rd*0.22,a*Math.PI/4,0,Math.PI*2);x.stroke();}
-        x.fillStyle='rgba(205,205,195,0.7)';for(var a2=0;a2<60;a2++){var ang=a2/60*Math.PI*2,r3=rd*0.82;x.beginPath();x.arc(cx+Math.cos(ang)*r3*Math.abs(Math.cos(ang))/(Math.abs(Math.cos(ang))+Math.abs(Math.sin(ang))),cy+Math.sin(ang)*r3*Math.abs(Math.sin(ang))/(Math.abs(Math.cos(ang))+Math.abs(Math.sin(ang)))*1,0.12*k,0,Math.PI*2);x.fill();}x.restore();});}
-    else if(kind==='top'){var pw2=(CW-2*b)/3;for(var i=0;i<3;i++){var px0=b+i*pw2+0.5*k;x.fillStyle='#211b16';x.fillRect(px0,b+0.5*k,pw2-1*k,CH-2*b-1*k);studs(x,px0-0.5*k,b,0.9*k,CH-2*b,0.45*k,true);}}
+        var cx=x0+pw/2,cy=y0+ph/2,rd=Math.min(pw,ph)*0.48;x.fillStyle='#4a2c1b';x.beginPath();x.moveTo(cx,cy-rd);x.lineTo(cx+rd,cy);x.lineTo(cx,cy+rd);x.lineTo(cx-rd,cy);x.closePath();x.fill();
+        x.save();x.clip();x.strokeStyle='rgba(150,118,60,0.65)';x.lineWidth=0.12*k;for(var a=0;a<8;a++){x.beginPath();x.ellipse(cx,cy,rd*0.55,rd*0.22,a*Math.PI/4,0,Math.PI*2);x.stroke();}
+        x.fillStyle='rgba(158,124,62,0.8)';for(var a2=0;a2<60;a2++){var ang=a2/60*Math.PI*2,r3=rd*0.82;x.beginPath();x.arc(cx+Math.cos(ang)*r3*Math.abs(Math.cos(ang))/(Math.abs(Math.cos(ang))+Math.abs(Math.sin(ang))),cy+Math.sin(ang)*r3*Math.abs(Math.sin(ang))/(Math.abs(Math.cos(ang))+Math.abs(Math.sin(ang)))*1,0.12*k,0,Math.PI*2);x.fill();}x.restore();});}
+    else if(kind==='top'){var pw2=(CW-2*b)/3;for(var i=0;i<3;i++){var px0=b+i*pw2+0.5*k;x.fillStyle='#3a2214';x.fillRect(px0,b+0.5*k,pw2-1*k,CH-2*b-1*k);studs(x,px0-0.5*k,b,0.9*k,CH-2*b,0.45*k,true);}}
     else{studs(x,b+0.8*k,b+0.8*k,CW-2*b-1.6*k,CH-2*b-1.6*k,0.9*k,false);}
     var t=new THREE.CanvasTexture(c);t.anisotropy=8;return new THREE.MeshStandardMaterial({map:t,roughness:0.55,metalness:0.25});}
-  var plain=new THREE.MeshStandardMaterial({color:0x2b241e,roughness:0.6,metalness:0.25});
+  var plain=new THREE.MeshStandardMaterial({color:0x4a2c1b,roughness:0.6,metalness:0.25});
   var fF=face(w,bodyH,'front'),fS=face(d,bodyH,'side'),fT=face(w,d,'top'),lF=face(w,lidH,'side'),lS=face(d,lidH,'side');
   var body=new THREE.Mesh(new THREE.BoxGeometry(w,bodyH,d),[fS,fS,plain,plain,fF,plain]);body.position.y=ft+bodyH/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
   var lid=new THREE.Mesh(new THREE.BoxGeometry(w+0.6,lidH,d+0.6),[lS,lS,fT,plain,lF,plain]);lid.position.y=ft+bodyH+lidH/2;lid.castShadow=true;g.add(lid);
   /* gentle dome on the lid */
   var dome=new THREE.Mesh(new THREE.CylinderGeometry(d*2.2,d*2.2,w+0.6,40,1,false,-0.23,0.46),fT);dome.rotation.z=Math.PI/2;dome.rotation.x=0;dome.position.set(0,ft+bodyH+lidH-d*2.2*Math.cos(0.23)+0.05,0);dome.scale.set(1,1,1);g.add(dome);
   /* block feet */
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s2){B(g,3,ft,2.4,'#1e1914',s2[0]*(w/2-2),0,s2[1]*(d/2-1.6));});
-  /* three silver hasps hanging from the lid */
-  var sv=new THREE.MeshStandardMaterial({color:0xb9b4a6,metalness:0.6,roughness:0.4});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s2){B(g,3,ft,2.4,'#33200f',s2[0]*(w/2-2),0,s2[1]*(d/2-1.6));});
+  /* three dirty-brass hasps hanging from the lid */
+  var sv=new THREE.MeshStandardMaterial({color:0xa07e3c,metalness:0.6,roughness:0.55}); /* dirty, tarnished brass */
   [-7,0,7].forEach(function(hx){var hp=new THREE.Shape();hp.moveTo(-1.1,0);hp.lineTo(1.1,0);hp.lineTo(1.1,-2.2);hp.quadraticCurveTo(1.9,-3,1,-3.8);hp.lineTo(1.2,-5.6);hp.quadraticCurveTo(0,-6.6,-1.2,-5.6);hp.lineTo(-1,-3.8);hp.quadraticCurveTo(-1.9,-3,-1.1,-2.2);hp.closePath();
     var m=new THREE.Mesh(new THREE.ExtrudeGeometry(hp,{depth:0.25,bevelEnabled:false}),sv);m.position.set(hx,ft+bodyH+lidH*0.6,d/2+0.32);m.castShadow=true;g.add(m);});
   /* ring handles on the ends */
-  [-1,1].forEach(function(sx){var r=new THREE.Mesh(new THREE.TorusGeometry(1.6,0.28,8,20,Math.PI),plain);r.rotation.set(0,Math.PI/2,Math.PI);r.position.set(sx*(w/2+0.35),ft+bodyH-3,0);g.add(r);});
+  [-1,1].forEach(function(sx){var r=new THREE.Mesh(new THREE.TorusGeometry(1.6,0.28,8,20,Math.PI),sv);r.rotation.set(0,Math.PI/2,Math.PI);r.position.set(sx*(w/2+0.35),ft+bodyH-3,0);g.add(r);});
   return g;
 };
 (function(){var C=BUILD.chest;BUILD.chest=function(it){var g=C(it);if(!it.books)return g;
@@ -3979,7 +3979,7 @@ var CATALOG=[
   {type:'hutch',name:'MCM hutch',w:40,d:16,h:68,color:'#80461f'},
   {type:'mcmbook',name:'MCM bookcase',w:44,d:13,h:72,color:'#80461f'},
   {type:'narrowbook',name:'Narrow bookcase',w:22,d:10,h:60,color:'#80461f'},
-  {type:'chest',name:'Antique metal chest',w:38,d:19,h:20,color:'#2b241e'},
+  {type:'chest',name:'Antique metal chest',w:38,d:19,h:20,color:'#4a2c1b'},
   {type:'barcart',name:'Round silver bar cart',w:14,d:14,h:30,color:'#d4d8db',round:true},
   {type:'bench',name:'Slat bench',w:60,d:18,h:14,color:'#80461f'},
   {type:'daybed',name:'Walnut daybed',w:75,d:32,h:17,color:'#80461f'},
@@ -4024,10 +4024,10 @@ var PRESET=[
   
   
   {type:'globelamp',name:'Globe floor lamp',x:-66,z:-4,rot:0,w:22,d:22,h:66,color:'#d4d8db'},
-  {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e',hidden:true},
+  {type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#4a2c1b',hidden:true},
   {type:'plant',name:'Plant',x:-218,z:-10,rot:0,w:16,d:16,h:48,color:'#3f7a45'},
   {type:'hutch',name:'Walnut hutch (dining)',x:65,z:172,rot:Math.PI,w:40,d:16,h:68,color:'#80461f',hidden:true},
-  {type:'chest',name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20,color:'#2b241e',books:true},
+  {type:'chest',name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20,color:'#4a2c1b',books:true},
   {type:'daybed',name:'Walnut daybed (under front window)',x:-207.5,z:47.5,rot:Math.PI/2,w:75,d:32,h:17,color:'#80461f'}
 ];
 
@@ -4197,7 +4197,7 @@ function load(){
         try{localStorage.setItem('rp_mig_barcart_round','1');localStorage.setItem('roomplanner.v29',JSON.stringify(arr));}catch(e){}}
       /* antique chest under the dining windows (once) */
       var mgch=false;try{mgch=localStorage.getItem('rp_mig_chest')==='1';}catch(e){}
-      if(!mgch){if(!arr.some(function(a){return a.type==='chest';}))arr.push({type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#2b241e'});
+      if(!mgch){if(!arr.some(function(a){return a.type==='chest';}))arr.push({type:'chest',name:'Antique metal chest (under the window, left of the fireplace)',x:-189,z:-19.5,rot:0,w:38,d:19,h:20,color:'#4a2c1b'});
         try{localStorage.setItem('rp_mig_chest','1');localStorage.setItem('roomplanner.v29',JSON.stringify(arr));}catch(e){}}
       /* dining set back to the true centre of the room, 12 in further from the windows (once) */
       var mgdc=false;try{mgdc=localStorage.getItem('rp_mig_dining_centre')==='1';}catch(e){}
@@ -4943,7 +4943,7 @@ try{if(!localStorage.getItem('rp_dining_swap1')){localStorage.setItem('rp_dining
   if(_pl){_pl.x=121;_pl.z=20;delete _pl.hidden;buildGroup(_pl);}
   var _hu=items.filter(function(c){return c.type==='hutch'&&_inD(c);})[0];if(_hu){_hu.hidden=true;buildGroup(_hu);}
   var _chs=items.filter(function(c){return c.type==='chest'&&_inD(c);});
-  var _cs=_chs.filter(function(c){return !c.dspot;})[0]||_chs[0]||addItem({type:'chest',name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20,color:'#2b241e'});
+  var _cs=_chs.filter(function(c){return !c.dspot;})[0]||_chs[0]||addItem({type:'chest',name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20,color:'#4a2c1b'});
   _chs.forEach(function(c){if(c!==_cs)removeItem(c.id);});
   Object.assign(_cs,{name:'Antique metal chest (dining, south wall)',x:65,z:170,rot:Math.PI,w:38,d:19,h:20});delete _cs.dspot;delete _cs.hidden;buildGroup(_cs);
   localStorage.setItem('rp_dstore','book');save();}}catch(e){}
